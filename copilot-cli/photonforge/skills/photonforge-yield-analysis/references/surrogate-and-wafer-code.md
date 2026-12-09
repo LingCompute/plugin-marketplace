@@ -1,5 +1,7 @@
 # Variation-Aware Yield: Code
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Copy-adaptable building blocks. Verify APIs against the installed `photonforge`
 version; the model base class and per-reference update paths have changed across
 releases. All code assumes `import numpy as np` and `import photonforge as pf`.

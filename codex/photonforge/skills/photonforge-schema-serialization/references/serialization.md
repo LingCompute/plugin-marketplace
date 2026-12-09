@@ -1,5 +1,7 @@
 # PhotonForge Serialization And Schema
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Use this reference when saving/loading designs or explaining how PhotonForge represents them on disk. PhotonForge has two distinct schema surfaces: the full export format (save/load) and a lightweight frontend representation (Node/Netlist) used by the GUI.
 
 ## Contents

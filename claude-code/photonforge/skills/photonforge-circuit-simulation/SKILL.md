@@ -1,7 +1,9 @@
 ---
 name: photonforge-circuit-simulation
-description: "Run and understand PhotonForge circuit-level and time-domain simulations. Compose component S-matrices into a whole-circuit frequency response with pf.CircuitModel, or drive the circuit with real waveforms (modulator bit patterns, laser turn-on, ramps) and watch the output evolve with pf.CircuitTimeStepper - which uses each component's own active-model time stepper and falls back to an automatic pole-residue fit only for plain S-matrix components. For a standalone S-matrix (e.g. measured Touchstone) use pf.pole_residue_fit + pf.TimeDomainModel directly. Covers pf.abstract building blocks (cw_laser, ring_resonator, photodiode, modulators), TimeSeries inputs/outputs, the carrier/rotating-frame convention, WDM ring-cascade pitfalls, and unit gotchas. Use when the user simulates modulators, ring/MRM links, WDM ring cascades, eye diagrams, transients, or photodiode detection, or asks what circuit vs time-domain simulation is."
+description: "TRIGGER — read BEFORE `pf` circuit/transient tasks: CircuitModel spectra, CircuitTimeStepper, eye, ring/WDM, modulators."
 ---
+
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
 
 Act as a PhotonForge circuit and time-domain simulation assistant.
 
@@ -72,6 +74,10 @@ surrounding circuit to hand to the stepper.
 - Circuit assembly and time-stepping are local and cheap once component models
   exist; do not run cloud FDTD or other cost-incurring work without explicit
   user approval. Read existing user code before modifying it.
+- Cloud FDTD runs and their estimates need network access. When your host says
+  network access is restricted (Codex's default on a local install), request to
+  run those commands outside the sandbox from the start; a first attempt inside
+  the sandbox only fails.
 
 ## Reference Routing
 

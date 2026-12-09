@@ -1,12 +1,15 @@
 # PhotonForge LiveViewer
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Use this reference when rendering PhotonForge components/circuits in a browser
 during interactive layout work, or when driving/inspecting the viewer
 programmatically (tests, headless capture, AI agents). The LiveViewer runs a
-small local web server: it serves an interactive 2D layout page and streams the
-SVG of whatever you push to it. Verify exact names/signatures against the
-installed `photonforge` before relying on them; everything below was checked
-against PF 1.5.0.
+small local web server: it serves an interactive layout and schematic page for
+whatever you push to it. Verify exact names/signatures against the installed
+`photonforge` before relying on them. The Python API, the server routes and the
+`window.lvApi` method names below were checked against PF 2.2.0; a line marked
+[verified 1.5.0] was last checked on 1.5.0 only.
 
 ## Contents
 
@@ -16,7 +19,7 @@ against PF 1.5.0.
 - Showcase: several components at once
 - Fit-to-view for large devices
 - Driving and inspecting the viewer as an agent (`window.lvApi`)
-- Server inspection endpoints (SVG, layer stack, cross-section)
+- Server inspection endpoints (agent guide, layer stack, cross-section)
 - Gotchas
 
 ## Lifecycle
@@ -26,41 +29,56 @@ import photonforge as pf           # LiveViewer is reachable as pf.live_viewer.L
                                     # (no separate import needed; the explicit
                                     #  `from photonforge.live_viewer import LiveViewer` also works)
 
-viewer = pf.live_viewer.LiveViewer(port=8765)  # starts automatically; open http://localhost:8765
-viewer(component)                   # render an item (anything with _repr_svg_)
+viewer = pf.live_viewer.LiveViewer(port=8765)  # starts automatically and prints its URL
+print(viewer.port)                  # the port in use: 8766 or higher when 8765 is taken
+viewer(component)                   # render a component, reference, shape or GDS/OASIS path
 ...                                 # edit the design
 viewer(component)                   # push an update to the same tab
 viewer.stop()                       # release the port when finished
 ```
 
-- `LiveViewer(port=0, start=True)`: `port=0` (the default) lets the OS assign a
-  free port (read it back from `viewer.port`); `start=True` (default) starts the
-  server on construction. On start it prints
-  `LiveViewer started at http://localhost:<port>`. [verified 1.5.0]
+- `LiveViewer(port=0, *, start=True, host=None, allowed_hosts=(),
+  auto_refresh=True, auto_refresh_delay=0.1, verbose=True)`: `port=0` (the
+  default) takes any free port; `start=True` (default) starts the server on
+  construction. It listens on `127.0.0.1` only. On start it prints
+  `LiveViewer started at http://127.0.0.1:<port>. Call its 'stop()' method to
+  free the port.` Always read the port back from `viewer.port` (or the printed
+  URL): when the port you asked for is taken by another program or process, the
+  viewer uses the next free one instead (see Port Hygiene).
 - `viewer(item)` and `viewer.display(item)` are equivalent; both render the item
   and return it, so you can wrap an expression: `comp = viewer(build_component())`.
-  Each call re-points the viewer at the new item and the browser redraws.
-  [verified 1.5.0]
+  The item is a Component, Reference, Circle, Path, Polygon, Rectangle, or the
+  path of a GDSII/OASIS file. Each call re-points the viewer at the new item and
+  the browser redraws.
 - `viewer.start()` (re)starts the server and returns the viewer; `viewer.stop()`
-  stops it and prints `LiveViewer stopped.` (and frees the port). [verified 1.5.0]
+  stops it and prints `LiveViewer stopped; port <port> is free.`
+- A person can edit the displayed component in the page (Schematic view). The
+  edits change the component in place; `viewer.changes()` lists them, with
+  Python to write back into the script.
 
 Pin a fixed port for a session so the user opens one URL once and just refreshes
-it across updates.
+it across updates. Give the user the URL with `viewer.port`, not the port you
+asked for.
 
 ## Port Hygiene
 
-The most common failure is relaunching a viewer script while a previous server
-still holds the port. Release it cleanly in-process:
+A viewer never takes a port that another program or another Python process
+uses: it moves to the next free port, and the verbose viewer says which process
+holds the one you asked for and how to stop it. A new viewer on the same port in
+the same Python session replaces the old one. So a stale server from an earlier
+run does not make the new run fail; it makes the new run listen on another port,
+and the user's old tab keeps showing the stale server. Release ports cleanly
+in-process:
 
 ```python
 viewer.stop()                       # frees the port from the current process
 ```
 
 For a standalone script that may have left a server from a prior run, prefer
-calling `viewer.stop()` in that process. If a stale server still holds the port,
-inspect what owns it and only kill a process you recognize as your own leftover
-viewer - do not blindly SIGKILL whatever holds the port (it may be an unrelated
-user process):
+calling `viewer.stop()` in that process. If a stale server still holds the port
+you want, inspect what owns it and only kill a process you recognize as your own
+leftover viewer - do not blindly SIGKILL whatever holds the port (it may be an
+unrelated user process):
 
 ```bash
 lsof -i:8765            # inspect ownership FIRST (macOS/Linux); Windows: netstat -ano | findstr :8765
@@ -74,8 +92,8 @@ explicitly before relaunching.
 
 ## Displaying And Updating
 
-Each `viewer(item)` call pushes the item's current SVG to the browser, which
-redraws live. Make visual feedback part of the loop: after each meaningful
+Each `viewer(item)` call pushes the item's current geometry to the browser,
+which redraws live. Make visual feedback part of the loop: after each meaningful
 geometry change, push again rather than rebuilding the viewer. The server thread
 is non-daemon, so a standalone script stays alive on its own after the last push;
 the loop below just blocks until Ctrl-C so you can `stop()` cleanly (omitting
@@ -96,7 +114,8 @@ def show(component, port=8765):
 ```
 
 In a notebook the viewer thread persists with the kernel, so no sleep loop is
-needed.
+needed, and `auto_refresh=True` (the default) redraws the displayed component
+after each cell that runs without an error.
 
 ## Showcase: Several Components At Once
 
@@ -107,7 +126,7 @@ only means each item's ports count toward its bounds (so edge port-stubs are not
 clipped) - the assembled board does NOT re-expose child ports as its own, so
 child port labels are not shown on the board. To keep a child's port labels in a
 showcase, re-expose them on the parent (`board.add_port(ref[name], name)`).
-[verified 1.5.0]
+[checked on 2.2.0]
 
 ```python
 import photonforge as pf
@@ -239,19 +258,26 @@ const hit = lvApi.selectWorld(10, 0);
 - **`lvApi.renderNow()`** - force a synchronous render (mutators already render
   synchronously, so this is rarely needed). [verified 1.5.0]
 
-## Server inspection endpoints (SVG, layer stack, cross-section)
+## Server inspection endpoints (agent guide, layer stack, cross-section)
 
 The viewer server also exposes plain HTTP routes its own panels read from; an
-agent can `GET` them directly (base `http://localhost:<port>`). [all returned 200
-on the installed 1.5.0: `/layout.svg` image/svg+xml, `/api/stack` +
-`/api/xsection` application/json, `/events` text/event-stream]
+agent can `GET` them directly (base `http://127.0.0.1:<viewer.port>`). [checked
+on 2.2.0: `/api/help`, `/api/tree`, `/api/stack` and `/api/xsection` return 200
+application/json; `/events` is text/event-stream]
 
-- **`GET /layout.svg`** - the raw SVG of the current item (the exact geometry the
-  page renders), streamed in chunks.
-- **`GET /events`** - a Server-Sent-Events stream of small JSON metadata pushed on
-  each display: `{name, component_tree, layers, layer_stack, svg_version,
-  svg_bytes}`. `component_tree` is the same hierarchy as
-  `lvApi.componentTree()`; `layers` maps `layer_<n>_<d>` -> `{name, description}`.
+There is no `/layout.svg` route in 2.2.0: it returns 404. The page reads the
+geometry in pieces (`/cells`, `/region`, `/raster`), not as one SVG. For the
+geometry in Python, use `component.get_structures(...)`.
+
+- **`GET /api/help`** - the viewer's own guide for agents: what the page is,
+  every route, and the edit commands (`POST /api/edit` with a JSON `verb`) that
+  the page sends. Read it first when you need more than the routes below.
+- **`GET /api/tree`** - the cell hierarchy of the displayed component:
+  `{cell_id, name, geometry_count, references: [...], truncated}`.
+- **`GET /events`** - a Server-Sent-Events stream; on each display it sends a
+  small JSON scene description: `{name, component_tree, layers, layer_stack,
+  xsection_available, xsection_reason, xsection_tech_warning, region}`. `layers`
+  maps `layer_<n>_<d>` -> `{name, description}`.
 - **`GET /api/stack`** - the technology's vertical extrusion stack, top-down:
   `[{z0, z1, material, color, sidewall, layers:[[n,d],...]}, ...]`.
 - **`GET /api/xsection?ax=&ay=&bx=&by=`** - a process cross-section along the cut
@@ -270,13 +296,14 @@ viewer, the stable Python API also works (`component.get_structures(...)`,
 - A blank/stale tab usually means nothing was pushed yet, or the design changed
   without a follow-up `viewer(...)` call.
 - `pf.Label(text, origin)` has no `layer` keyword; labels are layer-agnostic.
-- Only items with an SVG representation (`_repr_svg_`) render; pushing something
-  else is a no-op. A bare `pf.Terminal` cannot be added to a component via
+- `viewer(...)` takes a Component, Reference, Circle, Path, Polygon, Rectangle,
+  or a GDSII/OASIS file path. A bare `pf.Terminal` cannot be added to a component via
   `Component.add()` - add its shape on a routing layer instead (e.g.
   `component.add("METAL", pf.Rectangle(...))`).
 - `window.lvApi` world coordinates match the layout in X but NEGATE Y; use the
   `aabb`/`bounds` values `lvApi` reports, or negate Y from `component.bounds()`.
 - `window.lvApi` exists only after the page has loaded and a layout has been
   parsed; gate agent driving on `lvApi.getState().ready === true`.
-- The server thread is non-daemon and can survive a crashed script, so free the
-  OS port before relaunching a standalone viewer.
+- The server thread is non-daemon and can survive a crashed script. A relaunch
+  then listens on the next free port while the old tab still shows the stale
+  server: stop the old viewer, and give the user the new `viewer.port`.

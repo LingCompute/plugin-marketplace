@@ -1,9 +1,11 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("all", "tidy3d", "photonforge", "flex-rf")]
-    [string]$Plugin = "all",
+    # One name or several: all, tidy3d, photonforge, flexcompute-rf, flex-rf, or flow360. Pass several as
+    # an array (-Plugin tidy3d,photonforge) or as one comma-separated string
+    # (-Plugin "tidy3d,photonforge"). Resolve-PluginSelection checks the names.
+    [string[]]$Plugin = @("all"),
 
-    [ValidateSet("prompt", "auto", "codex", "claude", "copilot", "cursor", "none")]
+    [ValidateSet("prompt", "auto", "codex", "claude", "copilot", "cursor", "opencode", "none")]
     [string]$Client = "prompt",
 
     [switch]$InstallUv
@@ -12,7 +14,6 @@ param(
 $ErrorActionPreference = "Stop"
 $MarketplaceSource = if ($env:FLEXCOMPUTE_MARKETPLACE_SOURCE) { $env:FLEXCOMPUTE_MARKETPLACE_SOURCE } else { "flexcompute/plugin-marketplace" }
 $MarketplaceName = "flexcompute"
-$SelectedPlugins = if ($Plugin -eq "all") { @("tidy3d", "photonforge", "flex-rf") } else { @($Plugin) }
 $BootstrapHome = if ($env:HOME) { $env:HOME } else { $HOME }
 if (-not $env:UV_INSTALL_DIR) {
     $env:UV_INSTALL_DIR = Join-Path $BootstrapHome ".local\bin"
@@ -39,7 +40,8 @@ function Write-Warn {
 function Write-Intro {
     Write-Section "Flexcompute plugin setup"
     Write-Host @"
-This installs Tidy3D, PhotonForge, and Flex RF for your AI coding tool.
+This installs Flexcompute plugins for your AI coding tool: Tidy3D, PhotonForge,
+Flex RF, and Flow360 by default, or the plugins that you choose with -Plugin.
 If uvx is missing, you will be asked before uv is installed.
 "@
 
@@ -50,6 +52,34 @@ function Stop-Bootstrap {
     param([string]$Message)
     [Console]::Error.WriteLine("ERROR: $Message")
     exit 1
+}
+
+function Resolve-PluginSelection {
+    param([string[]]$Requested)
+
+    $expected = "expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+    $raw = (@($Requested) -join ",")
+    $names = @(foreach ($value in @($Requested)) { ([string]$value).Split(",") })
+    $selected = New-Object System.Collections.Generic.List[string]
+    foreach ($entry in $names) {
+        $name = $entry.Trim().ToLowerInvariant()
+        $add = switch ($name) {
+            "" { Stop-Bootstrap "empty plugin name in plugin selection '$raw'; $expected" }
+            "all" { @("tidy3d", "photonforge", "flexcompute-rf", "flow360") }
+            "tidy3d" { @("tidy3d") }
+            "photonforge" { @("photonforge") }
+            "flexcompute-rf" { @("flexcompute-rf") }
+            "flex-rf" { @("flexcompute-rf") }
+            "flow360" { @("flow360") }
+            default { Stop-Bootstrap "unknown plugin selection '$name'; $expected" }
+        }
+        foreach ($item in $add) {
+            if (-not $selected.Contains($item)) {
+                $selected.Add($item)
+            }
+        }
+    }
+    return $selected.ToArray()
 }
 
 function Test-CommandExists {
@@ -76,22 +106,65 @@ function Invoke-CommandOrPrint {
 
     Write-Host "+ $(Format-Command $Command)"
     $exe = $Command[0]
-    $arguments = if ($Command.Count -gt 1) { $Command[1..($Command.Count - 1)] } else { @() }
+    # @() keeps one argument an array: "@arguments" would pass a lone string one character at a time.
+    $arguments = @(if ($Command.Count -gt 1) { $Command[1..($Command.Count - 1)] })
     & $exe @arguments
     if ($LASTEXITCODE -ne 0) {
         Stop-Bootstrap "command failed: $(Format-Command $Command)"
     }
 }
 
+# Runs a command whose failure must not stop the setup, such as the update of a plugin that is already installed:
+# when the update fails, the installed version stays and keeps working.
+function Invoke-CommandOrWarn {
+    param(
+        [string[]]$Command,
+        [string]$Warning
+    )
+
+    # PowerShell 7.4 and later can turn a nonzero exit into an error: a user can set
+    # $PSNativeCommandUseErrorActionPreference to $true (the default is $false). With "Stop", that error would end the
+    # installer before the warning. The setting is local to this function.
+    $PSNativeCommandUseErrorActionPreference = $false
+    Write-Host "+ $(Format-Command $Command)"
+    $exe = $Command[0]
+    # @() keeps one argument an array: "@arguments" would pass a lone string one character at a time.
+    $arguments = @(if ($Command.Count -gt 1) { $Command[1..($Command.Count - 1)] })
+    & $exe @arguments
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warn $Warning
+    }
+}
+
+# FLEXCOMPUTE_MARKETPLACE_SOURCE can name a local folder (CI does). Each AI coding tool keeps its own copy of a
+# Git marketplace, and that copy stays old until the tool refreshes it.
+function Test-MarketplaceIsLocalFolder {
+    return Test-Path -LiteralPath $MarketplaceSource -PathType Container
+}
+
 function Get-ExternalOutput {
-    param([string[]]$Command)
+    param(
+        [string[]]$Command,
+        # Gives the command empty input, so a command that asks a question gets no answer and does not wait.
+        [switch]$NoInput
+    )
 
     $exe = $Command[0]
-    $arguments = if ($Command.Count -gt 1) { $Command[1..($Command.Count - 1)] } else { @() }
+    # @() keeps one argument an array: "@arguments" would pass a lone string one character at a time.
+    $arguments = @(if ($Command.Count -gt 1) { $Command[1..($Command.Count - 1)] })
     $stdoutPath = [System.IO.Path]::GetTempFileName()
     $stderrPath = [System.IO.Path]::GetTempFileName()
     try {
-        & $exe @arguments > $stdoutPath 2> $stderrPath
+        # Windows PowerShell 5.1 turns each stderr line of a redirected program into an error record. With "Stop",
+        # the first such line would end the installer. This function reports the exit code instead. The setting
+        # is local to this function.
+        $ErrorActionPreference = "Continue"
+        if ($NoInput) {
+            @() | & $exe @arguments > $stdoutPath 2> $stderrPath
+        }
+        else {
+            & $exe @arguments > $stdoutPath 2> $stderrPath
+        }
         $exitCode = if ($null -eq $LASTEXITCODE) { 0 } else { $LASTEXITCODE }
         $stdout = if ((Get-Item -LiteralPath $stdoutPath).Length -gt 0) { Get-Content -LiteralPath $stdoutPath -Raw } else { "" }
         $stderr = if ((Get-Item -LiteralPath $stderrPath).Length -gt 0) { Get-Content -LiteralPath $stderrPath -Raw } else { "" }
@@ -132,13 +205,15 @@ function Confirm-YesNo {
     }
 }
 
+# Returns the client mode: -Client when it was given, else the menu's choice. The caller stores it in $Client; a
+# $script:Client set here would not reach the rest of the run when the README's script-block form runs this file.
 function Select-ClientMode {
     if ($Client -ne "prompt") {
-        return
+        return $Client
     }
 
     if (-not [Environment]::UserInteractive) {
-        Stop-Bootstrap "no interactive terminal available; pass -Client auto, -Client codex, -Client claude, -Client copilot, -Client cursor, or -Client none"
+        Stop-Bootstrap "no interactive terminal available; pass -Client auto, -Client codex, -Client claude, -Client copilot, -Client cursor, -Client opencode, or -Client none"
     }
 
     Write-Section "Choose your AI coding tool"
@@ -148,14 +223,15 @@ function Select-ClientMode {
     [void]$choices.Add((New-Object System.Management.Automation.Host.ChoiceDescription "Claude &Code", "Configure Claude Code."))
     [void]$choices.Add((New-Object System.Management.Automation.Host.ChoiceDescription "GitHub &Copilot CLI", "Configure GitHub Copilot CLI."))
     [void]$choices.Add((New-Object System.Management.Automation.Host.ChoiceDescription "C&ursor", "Show Cursor plugin installation command."))
+    [void]$choices.Add((New-Object System.Management.Automation.Host.ChoiceDescription "&OpenCode", "Configure OpenCode 2.x."))
     [void]$choices.Add((New-Object System.Management.Automation.Host.ChoiceDescription "&Skip client setup", "Only check uvx and the selected MCP commands."))
 
     $selection = $Host.UI.PromptForChoice("AI coding tool", "Install Flexcompute plugins for:", $choices, 0)
     if ($selection -lt 0) {
-        Stop-Bootstrap "no selection made; pass -Client auto, -Client codex, -Client claude, -Client copilot, -Client cursor, or -Client none"
+        Stop-Bootstrap "no selection made; pass -Client auto, -Client codex, -Client claude, -Client copilot, -Client cursor, -Client opencode, or -Client none"
     }
-    $script:Client = @("auto", "codex", "claude", "copilot", "cursor", "none")[$selection]
     Write-Ok "selected $($choices[$selection].Label.Replace('&', ''))"
+    return @("auto", "codex", "claude", "copilot", "cursor", "opencode", "none")[$selection]
 }
 
 function Install-Uv {
@@ -259,13 +335,32 @@ function Assert-McpCommand {
 
 function Check-Mcps {
     if ($SelectedPlugins -contains "tidy3d") {
-        $tidy3dMcpCommand = @("uvx", "--from", "tidy3d-mcp>=0.16.7", "tidy3d-mcp", "--help")
-        Assert-McpCommand "tidy3d-mcp >=0.16.7" $tidy3dMcpCommand
+        $tidy3dMcpCommand = @("uvx", "--from", "tidy3d-mcp>=0.16.13", "tidy3d-mcp", "--help")
+        Assert-McpCommand "tidy3d-mcp >=0.16.13" $tidy3dMcpCommand
     }
-    if (($SelectedPlugins -contains "photonforge") -or ($SelectedPlugins -contains "flex-rf")) {
-        $productDocsMcpCommand = @("uvx", "--from", "tidy3d-mcp>=0.16.5", "tidy3d-mcp", "--help")
-        Assert-McpCommand "tidy3d-mcp" $productDocsMcpCommand
+    if (($SelectedPlugins -contains "photonforge") -or ($SelectedPlugins -contains "flexcompute-rf")) {
+        # Keep these floors in step with plugins/photonforge/mcp/tidy3d-mcp.yaml and
+        # plugins/flexcompute-rf/mcp/tidy3d-mcp.yaml. One check with the highest selected floor covers both.
+        $productDocsFloor = if ($SelectedPlugins -contains "flexcompute-rf") { "0.16.11" } else { "0.16.5" }
+        $productDocsMcpCommand = @("uvx", "--from", "tidy3d-mcp>=$productDocsFloor", "tidy3d-mcp", "--help")
+        Assert-McpCommand "tidy3d-mcp >=$productDocsFloor" $productDocsMcpCommand
     }
+    if ($SelectedPlugins -contains "flow360") {
+        # Keep these arguments in step with plugins/flow360/mcp/flow360.yaml.
+        $flow360McpCommand = @("uvx", "--from", "flow360-mcp>=0.1.0", "flow360-mcp", "--help")
+        Assert-McpCommand "flow360-mcp" $flow360McpCommand
+        Test-Flow360ApiKey
+    }
+}
+
+# Without a key, flow360-mcp serves only a tool that tells the agent how to set one.
+function Test-Flow360ApiKey {
+    $configPath = Join-Path $BootstrapHome ".flow360\config.toml"
+    if ($env:FLOW360_APIKEY -or $env:SIMCLOUD_APIKEY -or ((Test-Path $configPath) -and (Select-String -Path $configPath -Pattern '^\s*apikey\s*=' -Quiet))) {
+        Write-Ok "Flow360 API key found"
+        return
+    }
+    Write-Warn "no Flow360 API key found; the Flow360 MCP tools work after you run 'flow360 login' (or 'uvx flow360 login' without the Flow360 client)"
 }
 
 function Test-ClientMarketplaceInstalled {
@@ -346,6 +441,11 @@ function Install-Codex {
     Write-Section "Configuring Codex"
     if (Test-ClientMarketplaceInstalled "codex") {
         Write-Ok "Codex marketplace '$MarketplaceName' is already configured"
+        # The upgrade refreshes Codex's copy of the marketplace and updates the plugins installed from it.
+        # Codex refuses it for a local folder: "not configured as a Git marketplace".
+        if (-not (Test-MarketplaceIsLocalFolder)) {
+            Invoke-CommandOrWarn @("codex", "plugin", "marketplace", "upgrade", $MarketplaceName) "could not refresh the Codex marketplace '$MarketplaceName'; installed plugins keep their current versions. Run 'codex plugin marketplace upgrade $MarketplaceName' later."
+        }
     }
     else {
         Invoke-CommandOrPrint @("codex", "plugin", "marketplace", "add", $MarketplaceSource)
@@ -366,6 +466,69 @@ function Install-Codex {
 
         Invoke-CommandOrPrint @("codex", "plugin", "add", "$item@$MarketplaceName")
     }
+
+    if ($SelectedPlugins -contains "tidy3d") {
+        Write-CodexAutodesignRules
+    }
+}
+
+# Recording an autodesign budget approves paid Tidy3D cloud jobs. The skill asks the user in the
+# chat; this Codex rule makes Codex ask too, before the command runs. A plugin cannot ship Codex
+# rules, so the installer writes them. They are the rules of the Tidy3D devbox image.
+function Write-CodexAutodesignRules {
+    $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
+    $rulesDir = Join-Path $codexHome "rules"
+    $rulesFile = Join-Path $rulesDir "flexcompute-autodesign.rules"
+    Write-Host "+ write $rulesFile"
+    New-Item -ItemType Directory -Force -Path $rulesDir | Out-Null
+    $rules = @'
+# Written by the Flexcompute plugin installer and rewritten on every run.
+# Recording an autodesign cloud budget is the user's one consent to paid
+# Tidy3D jobs, so Codex asks before it runs.
+prefix_rule(
+    pattern = ["uv", "run", "--isolated", "--no-env-file", "--project", ".", "python", "-B", ["scripts/orchestrate.py", "orchestrate.py"], "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = [
+        "uv run --isolated --no-env-file --project . python -B scripts/orchestrate.py approve-budget --run-id r1 --experiments 2 --exploration-per-experiment 1 --confirm-total-cloud-jobs 4",
+        "uv run --isolated --no-env-file --project . python -B orchestrate.py approve-budget --run-id r1 --experiments 2 --exploration-per-experiment 1 --confirm-total-cloud-jobs 4",
+    ],
+    not_match = [
+        "uv run --isolated --no-env-file --project . python -B scripts/orchestrate.py log 1 --run-id r1",
+        "uv run --isolated --no-env-file --project . python -B orchestrate.py log 1 --run-id r1",
+    ],
+)
+prefix_rule(
+    pattern = ["uv", "run", "--project", ".", "python", "orchestrate.py", "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = ["uv run --project . python orchestrate.py approve-budget --run-id r1"],
+)
+prefix_rule(
+    pattern = [["python", "python3"], ["scripts/orchestrate.py", "orchestrate.py"], "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = ["python3 orchestrate.py approve-budget --run-id r1", "python3 scripts/orchestrate.py approve-budget --run-id r1"],
+)
+prefix_rule(
+    pattern = [["python", "python3"], "-B", ["scripts/orchestrate.py", "orchestrate.py"], "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = ["python -B orchestrate.py approve-budget --run-id r1", "python -B scripts/orchestrate.py approve-budget --run-id r1"],
+)
+'@
+    $text = ($rules -replace "`r`n", "`n") + "`n"
+    [System.IO.File]::WriteAllText($rulesFile, $text, (New-Object System.Text.UTF8Encoding $false))
+    Write-Ok "Codex asks before an autodesign budget is recorded ($rulesFile)"
+}
+
+# An installed plugin keeps its version until it is updated. The update installs the marketplace's newest version,
+# or says that the plugin already has it. Claude Code loads it at its next start.
+function Update-ClaudePlugin {
+    param([string]$Name)
+
+    $selector = "$Name@$MarketplaceName"
+    Invoke-CommandOrWarn @("claude", "plugin", "update", $selector) "could not update Claude plugin $selector; it keeps its current version. Run 'claude plugin update $selector' later."
 }
 
 function Install-Claude {
@@ -379,6 +542,9 @@ function Install-Claude {
     Write-Section "Configuring Claude Code"
     if (Test-ClientMarketplaceInstalled "claude") {
         Write-Ok "Claude marketplace '$MarketplaceName' is already configured"
+        # Claude Code does not refresh this marketplace by itself. Without the refresh, the plugin updates below
+        # find no newer version.
+        Invoke-CommandOrWarn @("claude", "plugin", "marketplace", "update", $MarketplaceName) "could not refresh the Claude marketplace '$MarketplaceName'; installed plugins keep their current versions. Run 'claude plugin marketplace update $MarketplaceName' later."
     }
     else {
         Invoke-CommandOrPrint @("claude", "plugin", "marketplace", "add", $MarketplaceSource)
@@ -388,10 +554,12 @@ function Install-Claude {
         switch (Get-ClientPluginState "claude" $item) {
             "enabled" {
                 Write-Ok "Claude plugin $item@$MarketplaceName is already installed and enabled"
+                Update-ClaudePlugin $item
             }
             "installed" {
                 Write-Warn "Claude plugin $item@$MarketplaceName is installed but disabled; enabling"
                 Invoke-CommandOrPrint @("claude", "plugin", "enable", "$item@$MarketplaceName")
+                Update-ClaudePlugin $item
             }
             "missing" {
                 Invoke-CommandOrPrint @("claude", "plugin", "install", "$item@$MarketplaceName")
@@ -403,11 +571,29 @@ function Install-Claude {
     }
 }
 
+# GitHub Copilot CLI prints its version on the first line: "GitHub Copilot CLI 1.0.116." (1.0 and newer) or
+# "0.0.394" (older). Other programs are named copilot too. VS Code and its Copilot Chat extension can put a
+# launcher on PATH that only offers to install GitHub Copilot CLI and prints no version; it can wait for a y/N
+# answer, so it gets no input here. AWS Copilot CLI prints "copilot version: v1.34.0".
+function Test-CopilotCli {
+    $result = Get-ExternalOutput @("copilot", "--version") -NoInput
+    return $result.ExitCode -eq 0 -and $result.Output -match '^(GitHub Copilot CLI )?[0-9]+\.[0-9]+\.[0-9]+'
+}
+
 function Install-Copilot {
-    if (-not (Test-CommandExists "copilot")) {
+    $copilotCommand = Get-Command copilot -ErrorAction SilentlyContinue
+    if ($null -eq $copilotCommand) {
         if ($Client -eq "copilot") {
             Stop-Bootstrap "GitHub Copilot CLI not found; install GitHub Copilot CLI or choose -Client auto"
         }
+        return
+    }
+    if (-not (Test-CopilotCli)) {
+        $notCli = "$($copilotCommand.Source) is not GitHub Copilot CLI: 'copilot --version' printed no GitHub Copilot CLI version"
+        if ($Client -eq "copilot") {
+            Stop-Bootstrap "$notCli. Install GitHub Copilot CLI or choose -Client auto"
+        }
+        Write-Ok "GitHub Copilot CLI skipped: $notCli"
         return
     }
 
@@ -415,6 +601,9 @@ function Install-Copilot {
 
     if (Test-ClientMarketplaceInstalled "copilot") {
         Write-Ok "Copilot marketplace '$MarketplaceName' is already configured"
+        # Refreshes Copilot's catalog of the marketplace, the list of plugins it offers. The plugin updates below read
+        # each plugin's source themselves.
+        Invoke-CommandOrWarn @("copilot", "plugin", "marketplace", "update", $MarketplaceName) "could not refresh the Copilot marketplace '$MarketplaceName'. Run 'copilot plugin marketplace update $MarketplaceName' later."
     }
     else {
         Invoke-CommandOrPrint @("copilot", "plugin", "marketplace", "add", $MarketplaceSource)
@@ -422,11 +611,9 @@ function Install-Copilot {
 
     foreach ($item in $SelectedPlugins) {
         switch (Get-ClientPluginState "copilot" $item) {
-            "enabled" {
+            { $_ -in @("enabled", "installed") } {
                 Write-Ok "Copilot plugin $item@$MarketplaceName is already installed"
-            }
-            "installed" {
-                Write-Ok "Copilot plugin $item@$MarketplaceName is already installed"
+                Invoke-CommandOrWarn @("copilot", "plugin", "update", "$item@$MarketplaceName") "could not update Copilot plugin $item@$MarketplaceName; it keeps its current version. Run 'copilot plugin update $item@$MarketplaceName' later."
             }
             "missing" {
                 Invoke-CommandOrPrint @("copilot", "plugin", "install", "$item@$MarketplaceName")
@@ -454,6 +641,21 @@ function Get-CursorAddPluginSource {
     return $MarketplaceSource
 }
 
+# The installer only prints Cursor's /add-plugin command, so in auto mode it looks for signs of Cursor and runs
+# nothing. ~/.cursor holds the settings of the Cursor editor and of the Cursor CLI (cursor-agent); ~/.cursor-server
+# is the server that a Cursor window uses on a WSL or remote machine.
+function Test-CursorFound {
+    if ((Test-CommandExists "cursor") -or (Test-CommandExists "cursor-agent")) {
+        return $true
+    }
+    foreach ($folder in @(".cursor", ".cursor-server")) {
+        if (Test-Path -LiteralPath (Join-Path $BootstrapHome $folder) -PathType Container) {
+            return $true
+        }
+    }
+    return $false
+}
+
 function Install-Cursor {
     Write-Section "Configuring Cursor"
     $source = Get-CursorAddPluginSource
@@ -464,6 +666,101 @@ Cursor installs plugins from inside Cursor Agent chat. Open Cursor and run:
 
 Then select or enable these plugins when Cursor prompts: $($SelectedPlugins -join ' ').
 "@
+}
+
+# OpenCode 2.x prints "opencode v2.4.5" on the first line of `opencode --version`.
+# Older 1.x installs print bare semver (e.g. "1.3.9") and do not support V2 native plugins.
+# OpenCode 2.0.x used Skill.Info.fields.location instead of Skill.Info.fields.path, and 3.x is
+# unproven, so require OpenCode 2.1 or newer within 2.x.
+function Get-OpenCodeV2Error {
+    param([string]$OpenCodePath)
+
+    $result = Get-ExternalOutput @("opencode", "--version") -NoInput
+    if ($result.ExitCode -ne 0) {
+        return "$OpenCodePath is not OpenCode 2.x: 'opencode --version' failed"
+    }
+    $firstLine = (($result.Output -split "`r?`n")[0]).Trim()
+    if ($firstLine -match '^opencode\s+v?([0-9]+)\.([0-9]+)\.[0-9]+([-.+][0-9A-Za-z.-]+)?$') {
+        $major = [int]$Matches[1]
+        $minor = [int]$Matches[2]
+        if ($major -ne 2 -or $minor -lt 1) {
+            return "$OpenCodePath is OpenCode $firstLine; OpenCode 2.1 or newer (2.x) is required"
+        }
+        return $null
+    }
+    if ($firstLine -match '^v?[01]\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$') {
+        return "$OpenCodePath is OpenCode $firstLine; OpenCode 2.1 or newer (2.x) is required"
+    }
+    return "$OpenCodePath is not OpenCode 2.x: 'opencode --version' printed no OpenCode version"
+}
+
+function ConvertTo-OpenCodeFilePath {
+    param([string]$PathValue)
+
+    return $PathValue.Replace('%', '%25').Replace('#', '%23').Replace('?', '%3F')
+}
+
+function Get-OpenCodePluginSpec {
+    param([string]$PluginName)
+
+    $source = $MarketplaceSource
+    if ($source -match '^(github:|git\+|git://|[^/\\]+@[^/\\]+:)') {
+        $base = $source
+    }
+    elseif ($source -match '^(https?|ssh|file)://') {
+        $base = "git+$source"
+    }
+    elseif ($source -match '^[A-Za-z]:[\\/]') {
+        $normalized = ConvertTo-OpenCodeFilePath (($source -replace '\\', '/').TrimEnd('/'))
+        $base = "git+file:///$normalized"
+    }
+    elseif ($source -match '^(/|\.{1,2}/)') {
+        $resolved = if (Test-Path -LiteralPath $source -PathType Container) { (Resolve-Path -LiteralPath $source).Path } else { $source }
+        $normalized = ConvertTo-OpenCodeFilePath (($resolved -replace '\\', '/').TrimEnd('/'))
+        $base = if ($normalized.StartsWith('/')) { "git+file://$normalized" } else { "git+file:///$normalized" }
+    }
+    elseif ($source -match '^[^/:@\\]+/[^/:@\\]+$') {
+        $base = "github:$source"
+    }
+    elseif (Test-Path -LiteralPath $source -PathType Container) {
+        $normalized = ConvertTo-OpenCodeFilePath (((Resolve-Path -LiteralPath $source).Path -replace '\\', '/').TrimEnd('/'))
+        $base = if ($normalized.StartsWith('/')) { "git+file://$normalized" } else { "git+file:///$normalized" }
+    }
+    else {
+        $base = $source
+    }
+
+    if ($base -match '#') {
+        return "${base}::path:opencode/$PluginName"
+    }
+    return "${base}#main::path:opencode/$PluginName"
+}
+
+function Install-OpenCode {
+    $opencodeCommand = Get-Command opencode -ErrorAction SilentlyContinue
+    if ($null -eq $opencodeCommand) {
+        if ($Client -eq "opencode") {
+            Stop-Bootstrap "OpenCode CLI not found; install OpenCode 2.1 or newer (2.x) or choose -Client auto"
+        }
+        return
+    }
+    $versionError = Get-OpenCodeV2Error $opencodeCommand.Source
+    if ($null -ne $versionError) {
+        if ($Client -eq "opencode") {
+            Stop-Bootstrap "$versionError. Install OpenCode 2.1 or newer (2.x) or choose -Client auto"
+        }
+        Write-Ok "OpenCode skipped: $versionError"
+        return
+    }
+    if ($MarketplaceSource.Contains("::path:")) {
+        Stop-Bootstrap "FLEXCOMPUTE_MARKETPLACE_SOURCE must name a marketplace repository, not a '::path:' plugin subpath: $MarketplaceSource"
+    }
+
+    Write-Section "Configuring OpenCode"
+    foreach ($item in $SelectedPlugins) {
+        $spec = Get-OpenCodePluginSpec $item
+        Invoke-CommandOrPrint @("opencode", "plugin", "add", $spec)
+    }
 }
 
 function Configure-Clients {
@@ -484,11 +781,17 @@ function Configure-Clients {
         "cursor" {
             Install-Cursor
         }
+        "opencode" {
+            Install-OpenCode
+        }
         default {
             Install-Codex
             Install-Claude
             Install-Copilot
-            Install-Cursor
+            Install-OpenCode
+            if (Test-CursorFound) {
+                Install-Cursor
+            }
         }
     }
 }
@@ -505,6 +808,8 @@ Claude Code can also reload in-session with:
 Codex users can run /plugins in a new session to confirm the installed plugins.
 
 Cursor users can rerun /add-plugin in Agent chat after updates.
+
+OpenCode users can run opencode reload (or restart OpenCode) and opencode plugin list to confirm installed plugins.
 "@
 }
 
@@ -513,7 +818,8 @@ function Invoke-Bootstrap {
 
     Ensure-Uvx
     Check-Mcps
-    Select-ClientMode
+    # set in this function's scope, so Configure-Clients and the Install-* functions it calls see the choice
+    $Client = Select-ClientMode
     Configure-Clients
     Write-ReloadGuidance
 
@@ -521,4 +827,7 @@ function Invoke-Bootstrap {
     Write-Ok "Flexcompute bootstrap finished"
 }
 
+# Set in this scope, not with $script:, so the functions read it also when the installer runs as a
+# script block: & ([scriptblock]::Create((irm .../install.ps1))) -Plugin tidy3d,photonforge
+$SelectedPlugins = @(Resolve-PluginSelection $Plugin)
 Invoke-Bootstrap

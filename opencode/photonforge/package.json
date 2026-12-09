@@ -1,0 +1,46 @@
+{
+  "name": "@flexcompute/opencode-photonforge",
+  "version": "0.3.6",
+  "description": "PhotonForge PCell, layout, routing, circuit/time-domain simulation, project versioning + cloud-GUI (photonforge-server), serialization, GUI automation, LiveViewer, variation-aware yield/DFM, and documentation guidance for AI coding agents.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./server": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "manifest.json",
+    "skills"
+  ],
+  "author": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com",
+    "url": "https://www.flexcompute.com/"
+  },
+  "homepage": "https://docs.flexcompute.com/projects/photonforge/",
+  "keywords": [
+    "photonforge",
+    "photonics",
+    "layout",
+    "pcell",
+    "lvs",
+    "routing",
+    "circuit",
+    "simulation",
+    "time-domain",
+    "project-versioning",
+    "collaboration",
+    "cloud-gui",
+    "photonforge-server",
+    "pda",
+    "serialization",
+    "liveviewer",
+    "yield",
+    "dfm",
+    "tolerance",
+    "variation",
+    "montecarlo",
+    "tidy3d",
+    "mcp"
+  ]
+}

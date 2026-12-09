@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "uv run --no-project ./hooks/tidy3d-tool-guard.py",
+        "matcher": "approve-budget",
+        "failClosed": true
+      }
+    ]
+  }
+}

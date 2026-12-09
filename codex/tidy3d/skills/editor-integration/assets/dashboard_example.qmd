@@ -1,0 +1,30 @@
+---
+pagetitle: "Mode solver result"
+format:
+  html:
+    embed-resources: true
+    page-layout: custom
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| output: asis
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd()))
+import dashboard_style as ds
+import tidy3d as td
+
+td.config.logging.level = "ERROR"
+data = td.ModeSolverData.from_file("modes.hdf5")
+# ... compute the numbers and build the figures ...
+print(ds.page([
+    ds.header("Tidy3D mode solver result · modes.hdf5", "Strip waveguide at 1550 nm", stats),
+    ds.card("Effective index by mode", "Mode number on the x axis", chart, series),
+    ds.panel("Mode 0", "|E| of the fundamental mode", ds.figure(fig, "Mode 0 profile"), "modes.hdf5"),
+    ds.pair(ds.setup_card(setup), ds.notes_card("What this shows", notes)),
+]))
+```

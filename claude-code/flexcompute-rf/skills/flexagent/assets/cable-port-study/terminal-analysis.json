@@ -1,0 +1,21 @@
+{
+  "matrices": {
+    "2": {
+      "window_error": 7.615383744367054e-11,
+      "mesh_error": 0.002588248566765885,
+      "reference_mesh_error": 0.0025882486005283697,
+      "index_error": 0.005621896396387882,
+      "qualified_matrix": true
+    },
+    "3": {
+      "window_error": 4.984311264342048e-10,
+      "mesh_error": 0.004895540652976006,
+      "reference_mesh_error": 0.004895540751092649,
+      "index_error": 0.006702305721552726,
+      "qualified_matrix": true
+    }
+  },
+  "absolute_scale_ohm": 1.0,
+  "max_reciprocity_residual": 0.0,
+  "max_basis_residual_ohm": 4.263256414560601e-14
+}

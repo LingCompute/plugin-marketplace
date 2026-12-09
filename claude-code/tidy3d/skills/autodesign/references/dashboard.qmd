@@ -1,0 +1,24 @@
+---
+pagetitle: "Autodesign progress"
+format:
+  html:
+    embed-resources: true
+    page-layout: custom
+execute:
+  echo: false
+---
+
+```{python}
+#| output: asis
+# The dashboard reads the run's saved files only; rendering never starts cloud work.
+import sys
+from pathlib import Path
+
+# Like the harness commands' `python -B`: a render leaves no __pycache__ in the project.
+sys.dont_write_bytecode = True
+# The scaffold puts the harness, dashboard.py included, in the project's scripts/ folder.
+sys.path.insert(0, str(Path.cwd() / "scripts"))
+import dashboard
+
+print(dashboard.render())
+```

@@ -1,6 +1,6 @@
 ---
 name: photonforge-layout-verification
-description: "Assemble, route, inspect, and verify PhotonForge photonic layouts from schematic or netlist intent. Use when the user is working with component_from_netlist, Reference placement, physical connections, virtual connections, pf.parametric.route, routing errors, port or terminal exposure, get_netlist, LVS-style checks, schematic-to-layout conversion, or layout overlap/intersection sanity checks."
+description: "TRIGGER — read BEFORE `pf` routing/LVS/netlist: component_from_netlist, Reference, parametric.route, get_netlist."
 ---
 
 Act as a PhotonForge schematic-to-layout and LVS assistant.

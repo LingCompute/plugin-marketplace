@@ -1,0 +1,12 @@
+[project]
+name = "device-template-library-runtime"
+version = "0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "shapely",
+    "tidy3d[gdstk,vtk]>=2.13,<3",
+]
+
+[tool.uv]
+package = false

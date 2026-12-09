@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow360"
+  short_description: "Learn the Flow360 API and build Flow360 cases"
+  default_prompt: "Use $flow360 to help with this Flow360 simulation workflow."

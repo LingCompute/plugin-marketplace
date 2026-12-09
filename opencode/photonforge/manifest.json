@@ -1,0 +1,75 @@
+{
+  "id": "flexcompute.photonforge",
+  "mcps": [
+    {
+      "name": "photonforge",
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "tidy3d-mcp>=0.16.5",
+        "tidy3d-mcp",
+        "--product",
+        "photonforge"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "photonforge:photonforge-circuit-simulation",
+      "dir": "photonforge-circuit-simulation",
+      "name": "photonforge-circuit-simulation",
+      "description": "TRIGGER \u2014 read BEFORE `pf` circuit/transient tasks: CircuitModel spectra, CircuitTimeStepper, eye, ring/WDM, modulators.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-gui-automation",
+      "dir": "photonforge-gui-automation",
+      "name": "photonforge-gui-automation",
+      "description": "Cloud-GUI schematic Playwright screenshots after PDA edits; reconnect photonforge-server.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-layout-verification",
+      "dir": "photonforge-layout-verification",
+      "name": "photonforge-layout-verification",
+      "description": "TRIGGER \u2014 read BEFORE `pf` routing/LVS/netlist: component_from_netlist, Reference, parametric.route, get_netlist.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-live-viewer",
+      "dir": "photonforge-live-viewer",
+      "name": "photonforge-live-viewer",
+      "description": "Local LiveViewer (window.lvApi) 2D layout view: open, update, script, fix stuck/port-in-use.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-pcell-authoring",
+      "dir": "photonforge-pcell-authoring",
+      "name": "photonforge-pcell-authoring",
+      "description": "TRIGGER \u2014 read BEFORE `pf` Component/PCell/Technology: basic_technology, layers, Path, ports, @parametric_component.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-project-versioning",
+      "dir": "photonforge-project-versioning",
+      "name": "photonforge-project-versioning",
+      "description": "Cloud projects (photonforge.pda, photonforge-server): link GUI/Python, version/share, recompute errors.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-schema-serialization",
+      "dir": "photonforge-schema-serialization",
+      "name": "photonforge-schema-serialization",
+      "description": "TRIGGER \u2014 read BEFORE `pf` save/load of `.phf`/GDS/OASIS/Touchstone: write_phf, load_phf, load_snp.",
+      "autoinvoke": true
+    },
+    {
+      "id": "photonforge:photonforge-yield-analysis",
+      "dir": "photonforge-yield-analysis",
+      "name": "photonforge-yield-analysis",
+      "description": "TRIGGER \u2014 read BEFORE `pf` yield/tolerance/Monte Carlo DFM: process corners, wafer/lot variation.",
+      "autoinvoke": true
+    }
+  ]
+}

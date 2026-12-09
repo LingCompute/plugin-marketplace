@@ -1,0 +1,26 @@
+{
+  "id": "flexcompute.flexcompute-rf",
+  "mcps": [
+    {
+      "name": "flexcompute-rf",
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "tidy3d-mcp>=0.16.11",
+        "tidy3d-mcp",
+        "--product",
+        "flex-rf"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "flexcompute-rf:flexagent",
+      "dir": "flexagent",
+      "name": "flexagent",
+      "description": "Build, modify, review, and troubleshoot Flex RF models, ports, materials, grids, monitors, mode analyses, and parameter sweeps using flexcompute-rf. Use for RF or microwave simulation setup and result interpretation, including SDK migration.",
+      "autoinvoke": true
+    }
+  ]
+}

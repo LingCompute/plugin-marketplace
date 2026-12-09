@@ -1,0 +1,40 @@
+{
+  "name": "flow360",
+  "version": "0.1.0",
+  "description": "Flow360 CFD simulation, Python client, and documentation guidance for AI coding agents.",
+  "author": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com",
+    "url": "https://www.flexcompute.com/"
+  },
+  "homepage": "https://www.flexcompute.com/flow360/",
+  "repository": "https://github.com/flexcompute/Flow360",
+  "keywords": [
+    "flow360",
+    "cfd",
+    "simulation",
+    "aerodynamics",
+    "meshing",
+    "mcp",
+    "documentation"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Flow360",
+    "shortDescription": "AI guidance for Flow360 CFD cases, the Python client, and docs lookup.",
+    "longDescription": "Use Flow360 through your AI coding agent to answer API and concept questions for your installed release, and to build or change a case from geometry or a mesh up to a staged submission. Nothing that creates or changes cloud resources runs without your consent. Includes the Flow360 MCP server for documentation search, signed in with your Flow360 API key.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "developerName": "Flexcompute",
+    "websiteURL": "https://www.flexcompute.com/",
+    "defaultPrompt": [
+      "Help me set up a Flow360 case from my geometry.",
+      "How do I set the angle of attack and altitude in the Flow360 Python client?",
+      "Change the angle of attack in my Flow360 run script."
+    ],
+    "brandColor": "#00643C"
+  }
+}

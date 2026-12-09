@@ -1,0 +1,59 @@
+{
+  "id": "flexcompute.tidy3d",
+  "mcps": [
+    {
+      "name": "tidy3d",
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "tidy3d-mcp>=0.16.13",
+        "tidy3d-mcp"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "tidy3d:active-devices",
+      "dir": "active-devices",
+      "name": "active-devices",
+      "description": "Tidy3D HEAT/CHARGE: heaters, PN/PIN/MOS/ring/Pockels modulators, detectors, thermal/voltage index change. Not passive/invdes.",
+      "autoinvoke": true
+    },
+    {
+      "id": "tidy3d:autodesign",
+      "dir": "autodesign",
+      "name": "autodesign",
+      "description": "Explicit autodesign only: autonomous multi-experiment Tidy3D loops. Never for setup, debug, analysis, or one-off optimization.",
+      "autoinvoke": true
+    },
+    {
+      "id": "tidy3d:device-template-library",
+      "dir": "device-template-library",
+      "name": "device-template-library",
+      "description": "Starter Tidy3D templates (FDTD/MODE/HEAT/CHARGE): waveguides, splitters, couplers, rings, gratings, cavities, metasurfaces.",
+      "autoinvoke": true
+    },
+    {
+      "id": "tidy3d:editor-integration",
+      "dir": "editor-integration",
+      "name": "editor-integration",
+      "description": "ONLY when open_simulation exists (look up on demand): validate/show setups, results, charts there, not HTML pages.",
+      "autoinvoke": true
+    },
+    {
+      "id": "tidy3d:flexagent",
+      "dir": "flexagent",
+      "name": "flexagent",
+      "description": "TRIGGER \u2014 read BEFORE any Tidy3D task, script, cloud/FlexCredit policy, API question, or saved result: build/edit/debug/sweep, fit dispersion, import GDS/STL, FDTD/MODE/EME/S-matrix, analyze data, PDFs. Even simple. Not invdes/adjoint opt, autodesign; HEAT/CHARGE: active-devices if installed.",
+      "autoinvoke": true
+    },
+    {
+      "id": "tidy3d:inversedesign",
+      "dir": "inversedesign",
+      "name": "inversedesign",
+      "description": "Tidy3D inverse design: topology/shape opt, differentiable FDTD, adjoint, autograd, invdes. Not conceptual questions.",
+      "autoinvoke": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "neff": {
+    "max_analytic_error_percent": 0.0005180616516886616,
+    "max_last_step_percent": 9.860146032991679e-08,
+    "max_window_percent": 3.581579477440755e-11
+  },
+  "wave_z": {
+    "max_analytic_error_percent": 0.0005178633008640077,
+    "max_last_step_percent": 1.0644425341155284e-07,
+    "max_window_percent": 1.3050782676771178e-09
+  },
+  "pv_z": {
+    "max_analytic_error_percent": 0.19438933702330408,
+    "max_last_step_percent": 0.2184105410205417,
+    "max_window_percent": 7.340794638821535e-11
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "frequency": 12000000000.0,
+    "label": "TE10",
+    "neff_real": 1.5474546975307928,
+    "neff_imag": 2.249085777955024e-10,
+    "field_overlap": 0.9999999999999998
+  },
+  {
+    "frequency": 12000000000.0,
+    "label": "TE20",
+    "neff_real": 3.440780608813234e-10,
+    "neff_imag": 1.0351247872180742,
+    "field_overlap": 0.9999999999999999
+  },
+  {
+    "frequency": 12000000000.0,
+    "label": "TE30",
+    "neff_real": 1.41277494118807e-10,
+    "neff_imag": 2.616895215059984,
+    "field_overlap": 1.0000000000000002
+  },
+  {
+    "frequency": 14000000000.0,
+    "label": "TE10",
+    "neff_real": 1.6435164979438788,
+    "neff_imag": 2.1132547767212364e-10,
+    "field_overlap": 1.0000000000000009
+  },
+  {
+    "frequency": 14000000000.0,
+    "label": "TE20",
+    "neff_real": 0.39322321372580255,
+    "neff_imag": 8.984436672140427e-10,
+    "field_overlap": 1.0
+  },
+  {
+    "frequency": 14000000000.0,
+    "label": "TE30",
+    "neff_real": 1.796229149735639e-10,
+    "neff_imag": 2.022238910767267,
+    "field_overlap": 1.0000000000000002
+  },
+  {
+    "frequency": 21000000000.0,
+    "label": "TE10",
+    "neff_real": 1.781216373286473,
+    "neff_imag": 1.9436784371722236e-10,
+    "field_overlap": 0.9999999999999994
+  },
+  {
+    "frequency": 21000000000.0,
+    "label": "TE20",
+    "neff_real": 1.4286161907155448,
+    "neff_imag": 2.4419796230187837e-10,
+    "field_overlap": 1.0
+  },
+  {
+    "frequency": 21000000000.0,
+    "label": "TE30",
+    "neff_real": 0.3933049638406311,
+    "neff_imag": 8.982551071459625e-10,
+    "field_overlap": 0.9999999999999998
+  }
+]

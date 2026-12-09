@@ -1,0 +1,267 @@
+{
+  "recommended": {
+    "microstrip-w10-a8-s3-r2": {
+      "window_change_pct": 0.4846065744870919,
+      "min_common_field_overlap": 0.9999329151752595,
+      "mesh_change_pct": 0.17221928224051103,
+      "reference_mesh_change_pct": 0.17230548731612255,
+      "accepted": true
+    },
+    "stripline-w5-a3-s3-r4": {
+      "window_change_pct": 0.3140176765333996,
+      "min_common_field_overlap": 0.9999764538247876,
+      "mesh_change_pct": 0.31342414088893145,
+      "reference_mesh_change_pct": 0.31136952366135645,
+      "accepted": true
+    },
+    "cpw-w28-a8-s4.5-r4": {
+      "window_change_pct": 0.32905065162547775,
+      "min_common_field_overlap": 0.9999971505401825,
+      "mesh_change_pct": 0.3100092499692798,
+      "reference_mesh_change_pct": 0.31072682039492155,
+      "accepted": true
+    }
+  },
+  "metrics": {
+    "microstrip-w3-a12-s3-r1": {
+      "window_change_pct": 7.5505950872346554,
+      "min_common_field_overlap": 0.9926779224207272,
+      "mesh_change_pct": null
+    },
+    "microstrip-w5-a12-s3-r1": {
+      "window_change_pct": 2.6208611242802733,
+      "min_common_field_overlap": 0.999560061352609,
+      "mesh_change_pct": null
+    },
+    "microstrip-w7-a12-s3-r1": {
+      "window_change_pct": 1.1361783873818911,
+      "min_common_field_overlap": 0.9999255048462482,
+      "mesh_change_pct": null
+    },
+    "microstrip-w10-a12-s3-r1": {
+      "window_change_pct": 0.3003149596412168,
+      "min_common_field_overlap": 0.9999898427836743,
+      "mesh_change_pct": null
+    },
+    "microstrip-w12-a12-s3-r1": {
+      "window_change_pct": 0.11245249493959528,
+      "min_common_field_overlap": 0.9999971585144906,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a12-s3-r1": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 0.9999999999999987,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a1.3-s3-r1": {
+      "window_change_pct": 13.473506058023668,
+      "min_common_field_overlap": 0.9348338694046413,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a2-s3-r1": {
+      "window_change_pct": 7.6381710110316705,
+      "min_common_field_overlap": 0.9836999971195599,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a3-s3-r1": {
+      "window_change_pct": 4.078779033376383,
+      "min_common_field_overlap": 0.9964510571959109,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a5-s3-r1": {
+      "window_change_pct": 1.571517826655129,
+      "min_common_field_overlap": 0.9996272190986396,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a8-s3-r1": {
+      "window_change_pct": 0.46065501622751637,
+      "min_common_field_overlap": 0.9999759880994489,
+      "mesh_change_pct": null
+    },
+    "microstrip-w3-a3-s3-r1": {
+      "window_change_pct": 8.17382417747263,
+      "min_common_field_overlap": 0.9896546294188308,
+      "mesh_change_pct": null
+    },
+    "microstrip-w5-a3-s3-r1": {
+      "window_change_pct": 5.135260454053251,
+      "min_common_field_overlap": 0.994338129578077,
+      "mesh_change_pct": null
+    },
+    "microstrip-w5-a5-s3-r1": {
+      "window_change_pct": 3.1561001259836012,
+      "min_common_field_overlap": 0.9989271075236769,
+      "mesh_change_pct": null
+    },
+    "microstrip-w7-a5-s3-r1": {
+      "window_change_pct": 1.7587915578184528,
+      "min_common_field_overlap": 0.999253296438508,
+      "mesh_change_pct": null
+    },
+    "microstrip-w10-a8-s3-r1": {
+      "window_change_pct": 0.4861434725972991,
+      "min_common_field_overlap": 0.9999324775340896,
+      "mesh_change_pct": null
+    },
+    "microstrip-w16-a12-s3-r2": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 0.9999999999999993,
+      "mesh_change_pct": 0.17230548731612255
+    },
+    "microstrip-w10-a8-s3-r2": {
+      "window_change_pct": 0.4846065744870919,
+      "min_common_field_overlap": 0.9999329151752595,
+      "mesh_change_pct": 0.17221928224051103
+    },
+    "stripline-w3-a3-s3-r1": {
+      "window_change_pct": 4.873301994309533,
+      "min_common_field_overlap": 0.9941918395122183,
+      "mesh_change_pct": null
+    },
+    "stripline-w5-a3-s3-r1": {
+      "window_change_pct": 0.3269648750897498,
+      "min_common_field_overlap": 0.9999745296838922,
+      "mesh_change_pct": null
+    },
+    "stripline-w7-a3-s3-r1": {
+      "window_change_pct": 0.021486808241420744,
+      "min_common_field_overlap": 0.9999998902254855,
+      "mesh_change_pct": null
+    },
+    "stripline-w10-a3-s3-r1": {
+      "window_change_pct": 0.00036236045433359423,
+      "min_common_field_overlap": 0.9999999999687832,
+      "mesh_change_pct": null
+    },
+    "stripline-w12-a3-s3-r1": {
+      "window_change_pct": 2.367179017624645e-05,
+      "min_common_field_overlap": 0.9999999999998668,
+      "mesh_change_pct": null
+    },
+    "stripline-w16-a3-s3-r1": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 0.9999999999999991,
+      "mesh_change_pct": null
+    },
+    "stripline-w16-a3-s3-r2": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 0.9999999999999996,
+      "mesh_change_pct": 0.5500708487843408
+    },
+    "stripline-w16-a3-s3-r4": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 0.9999999999999996,
+      "mesh_change_pct": 0.31136952366135645
+    },
+    "stripline-w5-a3-s3-r2": {
+      "window_change_pct": 0.3160594402923005,
+      "min_common_field_overlap": 0.9999763001419114,
+      "mesh_change_pct": 0.5610722398349304
+    },
+    "stripline-w5-a3-s3-r4": {
+      "window_change_pct": 0.3140176765333996,
+      "min_common_field_overlap": 0.9999764538247876,
+      "mesh_change_pct": 0.31342414088893145
+    },
+    "cpw-w12-a12-s8-r1": {
+      "window_change_pct": 3.453355223165956,
+      "min_common_field_overlap": 0.999220021576483,
+      "mesh_change_pct": null
+    },
+    "cpw-w20-a12-s8-r1": {
+      "window_change_pct": 0.6025243749403146,
+      "min_common_field_overlap": 0.9999724684462866,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a12-s8-r1": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 1.0,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a1.3-s8-r1": {
+      "window_change_pct": 5.937841578428643,
+      "min_common_field_overlap": 0.9707974156101912,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a3-s8-r1": {
+      "window_change_pct": 1.16245192358106,
+      "min_common_field_overlap": 0.9990494778930594,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a4.5-s8-r1": {
+      "window_change_pct": 0.428755456416662,
+      "min_common_field_overlap": 0.9998782721824732,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a6.4-s8-r1": {
+      "window_change_pct": 0.13933670053154099,
+      "min_common_field_overlap": 0.9999878227935811,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a8-s8-r1": {
+      "window_change_pct": 0.0538184359984296,
+      "min_common_field_overlap": 0.999998254115573,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a10-s8-r1": {
+      "window_change_pct": 0.013597230830505522,
+      "min_common_field_overlap": 0.9999998932586842,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a12-s1.5-r1": {
+      "window_change_pct": 1.6566945215466162,
+      "min_common_field_overlap": 0.9999325782781028,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a12-s3-r1": {
+      "window_change_pct": 0.7630647119327707,
+      "min_common_field_overlap": 0.9999874600630958,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a12-s4.5-r1": {
+      "window_change_pct": 0.2722646301656517,
+      "min_common_field_overlap": 0.9999985501264625,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a12-s6-r1": {
+      "window_change_pct": 0.09006451498675487,
+      "min_common_field_overlap": 0.9999998489201546,
+      "mesh_change_pct": null
+    },
+    "cpw-w20-a6.4-s3-r1": {
+      "window_change_pct": 1.161606432199509,
+      "min_common_field_overlap": 0.999945226393909,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a6.4-s3-r1": {
+      "window_change_pct": 0.9000834784714723,
+      "min_common_field_overlap": 0.9999782669223812,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a8-s4.5-r1": {
+      "window_change_pct": 0.32576056145928795,
+      "min_common_field_overlap": 0.9999971852303594,
+      "mesh_change_pct": null
+    },
+    "cpw-w28-a12-s8-r2": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 1.0,
+      "mesh_change_pct": 0.9423608281650935
+    },
+    "cpw-w28-a12-s8-r4": {
+      "window_change_pct": 0.0,
+      "min_common_field_overlap": 0.9999999999999987,
+      "mesh_change_pct": 0.31072682039492155
+    },
+    "cpw-w28-a8-s4.5-r2": {
+      "window_change_pct": 0.3283376527325179,
+      "min_common_field_overlap": 0.999997191323021,
+      "mesh_change_pct": 0.9397509494376024
+    },
+    "cpw-w28-a8-s4.5-r4": {
+      "window_change_pct": 0.32905065162547775,
+      "min_common_field_overlap": 0.9999971505401825,
+      "mesh_change_pct": 0.3100092499692798
+    }
+  }
+}

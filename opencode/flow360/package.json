@@ -1,0 +1,31 @@
+{
+  "name": "@flexcompute/opencode-flow360",
+  "version": "0.1.0",
+  "description": "Flow360 CFD simulation, Python client, and documentation guidance for AI coding agents.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./server": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "manifest.json",
+    "skills"
+  ],
+  "author": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com",
+    "url": "https://www.flexcompute.com/"
+  },
+  "homepage": "https://www.flexcompute.com/flow360/",
+  "repository": "https://github.com/flexcompute/Flow360",
+  "keywords": [
+    "flow360",
+    "cfd",
+    "simulation",
+    "aerodynamics",
+    "meshing",
+    "mcp",
+    "documentation"
+  ]
+}

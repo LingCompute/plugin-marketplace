@@ -1,5 +1,7 @@
 # Driving And Verifying The PhotonForge Cloud GUI
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Use this reference when building or verifying schematics/applications on the cloud GUI. The pattern: manipulate state with the PDA SDK, verify what the user sees with a real browser driven by the Playwright MCP server.
 
 ## Contents

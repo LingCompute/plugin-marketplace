@@ -1,0 +1,3842 @@
+[
+  {
+    "case": {
+      "id": "microstrip-w3-a12-s3-r1",
+      "family": "microstrip",
+      "width_factor": 3,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 9000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        47.6947690728189,
+        9.85892460482409e-10
+      ],
+      [
+        47.32233382214713,
+        9.86303600122669e-10
+      ],
+      [
+        48.70769796042083,
+        9.023031648955061e-10
+      ]
+    ],
+    "n_eff": [
+      1.7717844616629406,
+      1.8011218158685178,
+      1.8650659294752403
+    ],
+    "actual_y_bounds": [
+      -4500.0,
+      4500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 2.5619099140167236,
+    "model_sha256": "22d7f995cb78699cfebd78d42d50fd212a35926ceb00d5086ade772f7b0a629d",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      104,
+      152
+    ],
+    "solver_grid_cells": [
+      1,
+      100,
+      148
+    ],
+    "output_y_bounds": [
+      -5000.0,
+      5000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      21250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w5-a12-s3-r1",
+      "family": "microstrip",
+      "width_factor": 5,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 15000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.14552624104363,
+        1.0712657709349988e-09
+      ],
+      [
+        49.23185499785978,
+        9.295277015732775e-10
+      ],
+      [
+        51.917999344628065,
+        8.772208836335149e-10
+      ]
+    ],
+    "n_eff": [
+      1.8043465423251746,
+      1.8428366124168214,
+      1.9001080556051277
+    ],
+    "actual_y_bounds": [
+      -7500.0,
+      7500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 3.1466989517211914,
+    "model_sha256": "280440bb060d03a9ccafd0e625f2623963a5241dae3d737dedc2ad0981db745c",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      128,
+      152
+    ],
+    "solver_grid_cells": [
+      1,
+      124,
+      148
+    ],
+    "output_y_bounds": [
+      -8000.0,
+      8000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      21250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w7-a12-s3-r1",
+      "family": "microstrip",
+      "width_factor": 7,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 21000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.49780315275029,
+        8.121010275129857e-10
+      ],
+      [
+        49.982464276856305,
+        9.239219664949414e-10
+      ],
+      [
+        52.55266990423737,
+        8.759281478544806e-10
+      ]
+    ],
+    "n_eff": [
+      1.8137462778752114,
+      1.8535033204921747,
+      1.9039881762690047
+    ],
+    "actual_y_bounds": [
+      -10500.0,
+      10500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 3.09847092628479,
+    "model_sha256": "bb6527fccf066266435805ace0a7ead13b77b710cea405965920b503d4239c7d",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      152,
+      152
+    ],
+    "solver_grid_cells": [
+      1,
+      148,
+      148
+    ],
+    "output_y_bounds": [
+      -11000.0,
+      11000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      21250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w10-a12-s3-r1",
+      "family": "microstrip",
+      "width_factor": 10,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 30000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.646705090013164,
+        9.657768199091173e-10
+      ],
+      [
+        50.405050752231304,
+        9.16100748430758e-10
+      ],
+      [
+        52.67710938992091,
+        8.775856885852103e-10
+      ]
+    ],
+    "n_eff": [
+      1.818372004873429,
+      1.8573210355130798,
+      1.9044921817746188
+    ],
+    "actual_y_bounds": [
+      -15000.0,
+      15000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 3.7665789127349854,
+    "model_sha256": "83c23edd0aa3f4b616101e0a6ab57cb4f675978e09f6f2935439d6b1e9a90b80",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      188,
+      152
+    ],
+    "solver_grid_cells": [
+      1,
+      184,
+      148
+    ],
+    "output_y_bounds": [
+      -15500.0,
+      15500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      21250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w12-a12-s3-r1",
+      "family": "microstrip",
+      "width_factor": 12,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 36000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.67529514854479,
+        8.865434733875221e-10
+      ],
+      [
+        50.500028154255105,
+        9.240576543412308e-10
+      ],
+      [
+        52.6844595546042,
+        8.768244744697294e-10
+      ]
+    ],
+    "n_eff": [
+      1.8195853644763886,
+      1.8579071784409023,
+      1.9045126379766297
+    ],
+    "actual_y_bounds": [
+      -18000.0,
+      18000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 4.7817702293396,
+    "model_sha256": "d80bbbd2a89e0c03105d019d4d408e1d9e7db1b02c871ea35b522d9f35362b27",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      212,
+      152
+    ],
+    "solver_grid_cells": [
+      1,
+      208,
+      148
+    ],
+    "output_y_bounds": [
+      -18500.0,
+      18500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      21250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a12-s3-r1",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.696056399548745,
+        1.1456962043463168e-09
+      ],
+      [
+        50.556880627884794,
+        9.241914230778745e-10
+      ],
+      [
+        52.68578852008955,
+        8.743342828604915e-10
+      ]
+    ],
+    "n_eff": [
+      1.8207998261234446,
+      1.8581769747916212,
+      1.9045156066276157
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 6.379402160644531,
+    "model_sha256": "a8ee3122ccd0e60ccde21ffd78ba82b6d94a9eb113fc86e7087f05b588ac5978",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      260,
+      152
+    ],
+    "solver_grid_cells": [
+      1,
+      256,
+      148
+    ],
+    "output_y_bounds": [
+      -24500.0,
+      24500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      21250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a1.3-s3-r1",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 1.3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 3715.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        43.000255229956686,
+        9.847359060572532e-10
+      ],
+      [
+        47.417113624486426,
+        9.380877781043595e-10
+      ],
+      [
+        51.52281336557661,
+        8.69046058663941e-10
+      ]
+    ],
+    "n_eff": [
+      1.6982907673039802,
+      1.8117834478011763,
+      1.8891769253243054
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      3715.0
+    ],
+    "elapsed_seconds": 2.283583164215088,
+    "model_sha256": "de7294d46b465b6be2a64c642e9e75d8e7815518c882034123011ae951da2a57",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      260,
+      75
+    ],
+    "solver_grid_cells": [
+      1,
+      256,
+      71
+    ],
+    "output_y_bounds": [
+      -24500.0,
+      24500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      4000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a2-s3-r1",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 2,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 4835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        45.90018662601246,
+        1.0915258502266818e-09
+      ],
+      [
+        48.975914714271376,
+        9.248344752651713e-10
+      ],
+      [
+        52.233727082958545,
+        8.742075294653697e-10
+      ]
+    ],
+    "n_eff": [
+      1.7512867518776258,
+      1.8375273469665334,
+      1.8996567336665886
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      4835.0
+    ],
+    "elapsed_seconds": 2.6061878204345703,
+    "model_sha256": "04c5cb406a181f8302f82d9931460319e9d559ddfdfa11be4d48887d29094a78",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      260,
+      81
+    ],
+    "solver_grid_cells": [
+      1,
+      256,
+      77
+    ],
+    "output_y_bounds": [
+      -24500.0,
+      24500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      5250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a3-s3-r1",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 6435.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        47.66906407070905,
+        1.0059923727448514e-09
+      ],
+      [
+        49.88850921512781,
+        9.232855040458053e-10
+      ],
+      [
+        52.56686876663124,
+        8.732465039520387e-10
+      ]
+    ],
+    "n_eff": [
+      1.7840889872898318,
+      1.850591001635038,
+      1.9034567232695614
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      6435.0
+    ],
+    "elapsed_seconds": 3.170649766921997,
+    "model_sha256": "0f7e87974c6617dc5384d4925fd32f478293cdc63e0c79ba6a85ffd440d68f2c",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      260,
+      88
+    ],
+    "solver_grid_cells": [
+      1,
+      256,
+      84
+    ],
+    "output_y_bounds": [
+      -24500.0,
+      24500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      6750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a5-s3-r1",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 5,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 9635.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.91507401408525,
+        1.0767209722719849e-09
+      ],
+      [
+        50.404033206979605,
+        9.21981172753095e-10
+      ],
+      [
+        52.676880007377136,
+        8.769092999983831e-10
+      ]
+    ],
+    "n_eff": [
+      1.8071429731344646,
+      1.8568079127191022,
+      1.904452749392116
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      9635.0
+    ],
+    "elapsed_seconds": 3.1347639560699463,
+    "model_sha256": "0c4185f534643349e45e6966f70c9560038fcca18ee8f82825c0db73babd8d72",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      260,
+      103
+    ],
+    "solver_grid_cells": [
+      1,
+      256,
+      99
+    ],
+    "output_y_bounds": [
+      -24500.0,
+      24500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      10000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a8-s3-r1",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 8,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 14435.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.46712902287697,
+        1.1152792426406736e-09
+      ],
+      [
+        50.53580270652771,
+        9.224091537383192e-10
+      ],
+      [
+        52.685595222763936,
+        8.730729852563067e-10
+      ]
+    ],
+    "n_eff": [
+      1.8169972223666886,
+      1.8580349804270875,
+      1.9045144350296235
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      14435.0
+    ],
+    "elapsed_seconds": 3.969750165939331,
+    "model_sha256": "2d8bb64e7078ebff747523edf98c3baa5dc6e39f7f3a6cbf59f7a096c3cdc4d0",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      260,
+      124
+    ],
+    "solver_grid_cells": [
+      1,
+      256,
+      120
+    ],
+    "output_y_bounds": [
+      -24500.0,
+      24500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      14750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w3-a3-s3-r1",
+      "family": "microstrip",
+      "width_factor": 3,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 9000.0,
+      "zmin": 0,
+      "zmax": 6435.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        47.07257403221439,
+        9.964198911247163e-10
+      ],
+      [
+        46.67455580323426,
+        9.725908271568138e-10
+      ],
+      [
+        48.37934479994237,
+        9.014031072236635e-10
+      ]
+    ],
+    "n_eff": [
+      1.7597077431083055,
+      1.7932209017985168,
+      1.8629671667235475
+    ],
+    "actual_y_bounds": [
+      -4500.0,
+      4500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      6435.0
+    ],
+    "elapsed_seconds": 1.100295066833496,
+    "model_sha256": "e4e154108efb1af332e10e1790c9c2c18c82bead9023a06b95202d2759f13b2c",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      104,
+      88
+    ],
+    "solver_grid_cells": [
+      1,
+      100,
+      84
+    ],
+    "output_y_bounds": [
+      -5000.0,
+      5000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      6750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w5-a3-s3-r1",
+      "family": "microstrip",
+      "width_factor": 5,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 15000.0,
+      "zmin": 0,
+      "zmax": 6435.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        47.70910867108944,
+        8.846369063250432e-10
+      ],
+      [
+        47.96065313019812,
+        9.430727068031105e-10
+      ],
+      [
+        51.624055427087974,
+        8.788173276096757e-10
+      ]
+    ],
+    "n_eff": [
+      1.7754633930920143,
+      1.8302841871040234,
+      1.898393996639999
+    ],
+    "actual_y_bounds": [
+      -7500.0,
+      7500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      6435.0
+    ],
+    "elapsed_seconds": 1.44999098777771,
+    "model_sha256": "94e9a944fd0c0671aadf37b0ecdceab1f1c1fa8da71774809f7e8a8243ba366c",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      128,
+      88
+    ],
+    "solver_grid_cells": [
+      1,
+      124,
+      84
+    ],
+    "output_y_bounds": [
+      -8000.0,
+      8000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      6750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w5-a5-s3-r1",
+      "family": "microstrip",
+      "width_factor": 5,
+      "air_factor": 5,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 15000.0,
+      "zmin": 0,
+      "zmax": 9635.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.79602396723068,
+        9.663864096098875e-10
+      ],
+      [
+        48.961254854694744,
+        9.317888469392717e-10
+      ],
+      [
+        51.887288499881535,
+        8.781235623262764e-10
+      ]
+    ],
+    "n_eff": [
+      1.7973978380575457,
+      1.8406629460390214,
+      1.8999812746737303
+    ],
+    "actual_y_bounds": [
+      -7500.0,
+      7500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      9635.0
+    ],
+    "elapsed_seconds": 1.688378095626831,
+    "model_sha256": "5907d9d6a1801a2e5599a41714a411864a28cb850f68d8000901d1f4e77f934e",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      128,
+      103
+    ],
+    "solver_grid_cells": [
+      1,
+      124,
+      99
+    ],
+    "output_y_bounds": [
+      -8000.0,
+      8000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      10000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w7-a5-s3-r1",
+      "family": "microstrip",
+      "width_factor": 7,
+      "air_factor": 5,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 21000.0,
+      "zmin": 0,
+      "zmax": 9635.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.918629178763986,
+        1.062010396190753e-09
+      ],
+      [
+        49.667690479505204,
+        9.271167056264067e-10
+      ],
+      [
+        52.53356166831154,
+        8.765191417364975e-10
+      ]
+    ],
+    "n_eff": [
+      1.8022851210170703,
+      1.85122630653623,
+      1.9038990547279213
+    ],
+    "actual_y_bounds": [
+      -10500.0,
+      10500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      9635.0
+    ],
+    "elapsed_seconds": 1.8341388702392578,
+    "model_sha256": "38d6f5fafcdb6e8385f266eaa2a6f6ce2835d9a4ea8d752f0da41e0be78ba621",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      152,
+      103
+    ],
+    "solver_grid_cells": [
+      1,
+      148,
+      99
+    ],
+    "output_y_bounds": [
+      -11000.0,
+      11000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      10000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w10-a8-s3-r1",
+      "family": "microstrip",
+      "width_factor": 10,
+      "air_factor": 8,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 30000.0,
+      "zmin": 0,
+      "zmax": 14435.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.454462265224066,
+        9.282834135966983e-10
+      ],
+      [
+        50.366157701961974,
+        9.155533230420468e-10
+      ],
+      [
+        52.676780942277865,
+        8.770745464226224e-10
+      ]
+    ],
+    "n_eff": [
+      1.814841990449395,
+      1.857108741465421,
+      1.9044907682342371
+    ],
+    "actual_y_bounds": [
+      -15000.0,
+      15000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      14435.0
+    ],
+    "elapsed_seconds": 2.9107909202575684,
+    "model_sha256": "8af0bd4b72da2e3811836d1fb6c7088b93bf30b5c6443863a3ace583651cceb2",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      188,
+      124
+    ],
+    "solver_grid_cells": [
+      1,
+      184,
+      120
+    ],
+    "output_y_bounds": [
+      -15500.0,
+      15500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      14750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w16-a12-s3-r2",
+      "family": "microstrip",
+      "width_factor": 16,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 2,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 48000.0,
+      "zmin": 0,
+      "zmax": 20835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.77091389385342,
+        3.957341243187727e-10
+      ],
+      [
+        50.63514366228108,
+        8.676754601724893e-11
+      ],
+      [
+        52.776569024745434,
+        3.100509034364438e-11
+      ]
+    ],
+    "n_eff": [
+      1.8190205617889037,
+      1.856333778837186,
+      1.90273262419176
+    ],
+    "actual_y_bounds": [
+      -24000.0,
+      24000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      20835.0
+    ],
+    "elapsed_seconds": 27.16743302345276,
+    "model_sha256": "249615cf9895166fd5f38cc96543b5dd5428568ba56f9d8b296bf1adc556078e",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      516,
+      289
+    ],
+    "solver_grid_cells": [
+      1,
+      512,
+      285
+    ],
+    "output_y_bounds": [
+      -24250.0,
+      24250.0
+    ],
+    "output_z_bounds": [
+      -8.75,
+      21000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "microstrip-w10-a8-s3-r2",
+      "family": "microstrip",
+      "width_factor": 10,
+      "air_factor": 8,
+      "sub_factor": 3,
+      "refine": 2,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "microstrip",
+      "w": 3000.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2000.0,
+      "width": 30000.0,
+      "zmin": 0,
+      "zmax": 14435.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        49.529720772941495,
+        2.551346878861996e-11
+      ],
+      [
+        50.443802697978846,
+        3.941514304489475e-11
+      ],
+      [
+        52.76750051632406,
+        2.9076058925136634e-11
+      ]
+    ],
+    "n_eff": [
+      1.8130824070324676,
+      1.8552642550792853,
+      1.9027076915492336
+    ],
+    "actual_y_bounds": [
+      -15000.0,
+      15000.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      14435.0
+    ],
+    "elapsed_seconds": 16.127925872802734,
+    "model_sha256": "22191b67bdc43586e1797cb58e95e486e46086d1ac332a6d2096cb9d33457b75",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      372,
+      236
+    ],
+    "solver_grid_cells": [
+      1,
+      368,
+      232
+    ],
+    "output_y_bounds": [
+      -15250.0,
+      15250.0
+    ],
+    "output_z_bounds": [
+      -8.75,
+      14625.0
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w3-a3-s3-r1",
+      "family": "stripline",
+      "width_factor": 3,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 2100.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        45.74202933804268,
+        2.558886186454378e-09
+      ],
+      [
+        45.72545386827632,
+        2.6268814036528684e-09
+      ],
+      [
+        45.67366842927796,
+        2.6359778927140186e-09
+      ]
+    ],
+    "n_eff": [
+      2.0976176962257043,
+      2.09761769633005,
+      2.0976176963392263
+    ],
+    "actual_y_bounds": [
+      -1050.0,
+      1050.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 0.3524332046508789,
+    "model_sha256": "4a4e0da5062c39f9515855334d0252b66f3433e153e1b011a75a9462e9d5a1e0",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      42,
+      40
+    ],
+    "solver_grid_cells": [
+      1,
+      38,
+      36
+    ],
+    "output_y_bounds": [
+      -1500.0,
+      1500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      1617.5
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w5-a3-s3-r1",
+      "family": "stripline",
+      "width_factor": 5,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 3500.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        47.92815258437474,
+        2.761477939434094e-09
+      ],
+      [
+        47.910784934161995,
+        2.602761912767359e-09
+      ],
+      [
+        47.8565245425576,
+        2.6043056215800068e-09
+      ]
+    ],
+    "n_eff": [
+      2.097617696223289,
+      2.0976176963311715,
+      2.0976176963389737
+    ],
+    "actual_y_bounds": [
+      -1750.0,
+      1750.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 0.3466770648956299,
+    "model_sha256": "d4d13c08085edcda863f9e11eed3647fdae657d81a5573a8ad1dae84313368af",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      48,
+      40
+    ],
+    "solver_grid_cells": [
+      1,
+      44,
+      36
+    ],
+    "output_y_bounds": [
+      -2250.0,
+      2250.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      1617.5
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w7-a3-s3-r1",
+      "family": "stripline",
+      "width_factor": 7,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 4900.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.07504285796517,
+        2.450427105383822e-09
+      ],
+      [
+        48.05762197881875,
+        2.5893173561739246e-09
+      ],
+      [
+        48.003195290004264,
+        2.60275017123754e-09
+      ]
+    ],
+    "n_eff": [
+      2.0976176962280797,
+      2.097617696330456,
+      2.0976176963391056
+    ],
+    "actual_y_bounds": [
+      -2450.0,
+      2450.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 0.38109517097473145,
+    "model_sha256": "7c78f026461e7f536239ea7d09e3ae41863165a2f81fc580bdfa7f560898d934",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      54,
+      40
+    ],
+    "solver_grid_cells": [
+      1,
+      50,
+      36
+    ],
+    "output_y_bounds": [
+      -2750.0,
+      2750.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      1617.5
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w10-a3-s3-r1",
+      "family": "stripline",
+      "width_factor": 10,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 7000.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.085200627872865,
+        2.641040772713581e-09
+      ],
+      [
+        48.06777606722249,
+        2.5916510089442135e-09
+      ],
+      [
+        48.01333787852312,
+        2.6017535290618203e-09
+      ]
+    ],
+    "n_eff": [
+      2.097617696215972,
+      2.097617696330356,
+      2.0976176963391238
+    ],
+    "actual_y_bounds": [
+      -3500.0,
+      3500.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 0.46764516830444336,
+    "model_sha256": "204fd1a2c44fd62ac1a5128111b1b28fc6c9a1cf3105ab48a592caddce1fe8a0",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      64,
+      40
+    ],
+    "solver_grid_cells": [
+      1,
+      60,
+      36
+    ],
+    "output_y_bounds": [
+      -4000.0,
+      4000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      1617.5
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w12-a3-s3-r1",
+      "family": "stripline",
+      "width_factor": 12,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 8400.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.0853634884488,
+        2.8577286718061177e-09
+      ],
+      [
+        48.067938867729346,
+        2.607891769603474e-09
+      ],
+      [
+        48.013500494628914,
+        2.606374324411721e-09
+      ]
+    ],
+    "n_eff": [
+      2.0976176962179887,
+      2.0976176963304844,
+      2.0976176963392006
+    ],
+    "actual_y_bounds": [
+      -4200.0,
+      4200.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 0.46351122856140137,
+    "model_sha256": "bd29ab01206a9e0ffc3169a09abca07383d82115224f6859f0e8d25175d9f413",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      70,
+      40
+    ],
+    "solver_grid_cells": [
+      1,
+      66,
+      36
+    ],
+    "output_y_bounds": [
+      -4500.0,
+      4500.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      1617.5
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w16-a3-s3-r1",
+      "family": "stripline",
+      "width_factor": 16,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 11200.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.08537487025571,
+        3.016024460248719e-09
+      ],
+      [
+        48.06795024625056,
+        2.5965797484877977e-09
+      ],
+      [
+        48.0135118602867,
+        2.6006323474220638e-09
+      ]
+    ],
+    "n_eff": [
+      2.0976176962150888,
+      2.097617696330184,
+      2.097617696339144
+    ],
+    "actual_y_bounds": [
+      -5600.0,
+      5600.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 0.5197949409484863,
+    "model_sha256": "c96da07933672e7e45d30714073a564f79f0d1735b67a257d5cb04e0cdbb11cb",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      84,
+      40
+    ],
+    "solver_grid_cells": [
+      1,
+      80,
+      36
+    ],
+    "output_y_bounds": [
+      -6000.0,
+      6000.0
+    ],
+    "output_z_bounds": [
+      -17.5,
+      1617.5
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w16-a3-s3-r2",
+      "family": "stripline",
+      "width_factor": 16,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 2,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 11200.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.34987849496244,
+        8.921653862465355e-10
+      ],
+      [
+        48.33235802737217,
+        2.300655030705809e-09
+      ],
+      [
+        48.27762019250775,
+        2.3006965254944355e-09
+      ]
+    ],
+    "n_eff": [
+      2.0976176965961653,
+      2.0976176963232507,
+      2.097617696329855
+    ],
+    "actual_y_bounds": [
+      -5600.0,
+      5600.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 1.8187940120697021,
+    "model_sha256": "62bdeb01da020a94df961d0fccc5accf7b6644bc820a999e9c495a12a64c8fca",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      156,
+      76
+    ],
+    "solver_grid_cells": [
+      1,
+      152,
+      72
+    ],
+    "output_y_bounds": [
+      -5750.0,
+      5750.0
+    ],
+    "output_z_bounds": [
+      -8.75,
+      1608.75
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w16-a3-s3-r4",
+      "family": "stripline",
+      "width_factor": 16,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 4,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 11200.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.50042524152397,
+        3.052970886879161e-09
+      ],
+      [
+        48.48285025847538,
+        1.1527911098659466e-10
+      ],
+      [
+        48.4279419885362,
+        5.15616937690366e-11
+      ]
+    ],
+    "n_eff": [
+      2.0976176940814146,
+      2.097617696082539,
+      2.0976176963127324
+    ],
+    "actual_y_bounds": [
+      -5600.0,
+      5600.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 7.800012111663818,
+    "model_sha256": "7eabdbfaa31fcec9894df7279db0118f4155a510e44f9a9a3730c3c5113cbe44",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      224,
+      148
+    ],
+    "solver_grid_cells": [
+      1,
+      220,
+      144
+    ],
+    "output_y_bounds": [
+      -5750.0,
+      5750.0
+    ],
+    "output_z_bounds": [
+      -4.375,
+      1604.375
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w5-a3-s3-r2",
+      "family": "stripline",
+      "width_factor": 5,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 2,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 3500.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.1970641435914,
+        2.702896733730208e-09
+      ],
+      [
+        48.17959904713915,
+        2.305787534897174e-09
+      ],
+      [
+        48.125034216340865,
+        2.3194744507760714e-09
+      ]
+    ],
+    "n_eff": [
+      2.0976176966051177,
+      2.0976176963249085,
+      2.0976176963284465
+    ],
+    "actual_y_bounds": [
+      -1750.0,
+      1750.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 1.4003431797027588,
+    "model_sha256": "c88c193be66dd209d5a71d9ae8d5647af3c6bb5160a264ab37fc632e5ee641fa",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      90,
+      76
+    ],
+    "solver_grid_cells": [
+      1,
+      86,
+      72
+    ],
+    "output_y_bounds": [
+      -2000.0,
+      2000.0
+    ],
+    "output_z_bounds": [
+      -8.75,
+      1608.75
+    ]
+  },
+  {
+    "case": {
+      "id": "stripline-w5-a3-s3-r4",
+      "family": "stripline",
+      "width_factor": 5,
+      "air_factor": 3,
+      "sub_factor": 3,
+      "refine": 4,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "stripline",
+      "w": 700.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 850.0,
+      "width": 3500.0,
+      "zmin": 0,
+      "zmax": 1600.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.348125372903304,
+        -2.071841198397187e-09
+      ],
+      [
+        48.33060553857655,
+        1.5114607614617832e-10
+      ],
+      [
+        48.275869691385935,
+        3.262154645870646e-11
+      ]
+    ],
+    "n_eff": [
+      2.0976176939230444,
+      2.0976176960786757,
+      2.0976176963119504
+    ],
+    "actual_y_bounds": [
+      -1750.0,
+      1750.0
+    ],
+    "actual_z_bounds": [
+      0.0,
+      1600.0
+    ],
+    "elapsed_seconds": 4.965581655502319,
+    "model_sha256": "28a875635c24944fe416f03c05bf72023575b2196a9f7a4e103279de8814e12b",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      158,
+      148
+    ],
+    "solver_grid_cells": [
+      1,
+      154,
+      144
+    ],
+    "output_y_bounds": [
+      -2000.0,
+      2000.0
+    ],
+    "output_z_bounds": [
+      -4.375,
+      1604.375
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w12-a12-s8-r1",
+      "family": "cpw",
+      "width_factor": 12,
+      "air_factor": 12,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 12000.0,
+      "zmin": -20800.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        50.59097481570397,
+        1.7870399772519743e-09
+      ],
+      [
+        49.83183989016779,
+        1.276988813443773e-09
+      ],
+      [
+        48.4580137701164,
+        1.3474916896181062e-09
+      ]
+    ],
+    "n_eff": [
+      1.5240791763222867,
+      1.5345795895927539,
+      1.560392606374455
+    ],
+    "actual_y_bounds": [
+      -6000.0,
+      6000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      28835.0
+    ],
+    "elapsed_seconds": 5.221890926361084,
+    "model_sha256": "1b0c5d0cb0250a8f44f050b67c4f7432c51f2dfefeac552357b78a8929501633",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      132,
+      305
+    ],
+    "solver_grid_cells": [
+      1,
+      128,
+      301
+    ],
+    "output_y_bounds": [
+      -6500.0,
+      6500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w20-a12-s8-r1",
+      "family": "cpw",
+      "width_factor": 20,
+      "air_factor": 12,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 20000.0,
+      "zmin": -20800.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.33124419111022,
+        1.1157922036856573e-09
+      ],
+      [
+        50.72554940894584,
+        1.3665569978770928e-09
+      ],
+      [
+        49.913331269549914,
+        1.405632912505834e-09
+      ]
+    ],
+    "n_eff": [
+      1.5316646985339353,
+      1.5445043594883536,
+      1.5695761722405228
+    ],
+    "actual_y_bounds": [
+      -10000.0,
+      10000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      28835.0
+    ],
+    "elapsed_seconds": 7.270591974258423,
+    "model_sha256": "17c5a88c42fea72277c7e9da8725712fd50533c5b937b4fd7fd49a83f9441d08",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      164,
+      305
+    ],
+    "solver_grid_cells": [
+      1,
+      160,
+      301
+    ],
+    "output_y_bounds": [
+      -10500.0,
+      10500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "width"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.5004634020977,
+        1.3535251275751686e-09
+      ],
+      [
+        51.033035889451824,
+        1.3807369281941749e-09
+      ],
+      [
+        50.191297566193306,
+        1.4146668061747211e-09
+      ]
+    ],
+    "n_eff": [
+      1.5337969875021398,
+      1.5470528089626965,
+      1.5706420429082457
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      28835.0
+    ],
+    "elapsed_seconds": 8.927947998046875,
+    "model_sha256": "417c01856fbaf908602a9034965fa95d5bf5701c187982632949c051cfbeda1a",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      305
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      301
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a1.3-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 1.3,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 3155.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        48.44244747312452,
+        1.5090893518496015e-09
+      ],
+      [
+        48.41671224798936,
+        1.3120698260947036e-09
+      ],
+      [
+        48.67753321617483,
+        1.359875781219654e-09
+      ]
+    ],
+    "n_eff": [
+      1.4989504033041654,
+      1.5260219289532961,
+      1.560751357805039
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      3155.0
+    ],
+    "elapsed_seconds": 5.71609091758728,
+    "model_sha256": "d23f6e88526a369fcd318844998e23fccd4da865546b6ba3c72c517b40085363",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      193
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      189
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      3250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a3-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 3,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 7235.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        50.901795274626856,
+        1.1063110983698243e-09
+      ],
+      [
+        50.625421707842975,
+        1.392628232532841e-09
+      ],
+      [
+        50.088981344045855,
+        1.4150248036708634e-09
+      ]
+    ],
+    "n_eff": [
+      1.5271883489273026,
+      1.5447444166226196,
+      1.5702492779111483
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      7235.0
+    ],
+    "elapsed_seconds": 6.456468105316162,
+    "model_sha256": "39b3eb36591594352fb79450616c56321c43ba7a5d3a3834741b0499edd74502",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      212
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      208
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      7500.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a4.5-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 4.5,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 10835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.27965235518134,
+        1.0483080288550823e-09
+      ],
+      [
+        50.91058327872296,
+        1.3649474038703185e-09
+      ],
+      [
+        50.1773515100937,
+        1.416433254530196e-09
+      ]
+    ],
+    "n_eff": [
+      1.5314138055870978,
+      1.5464915059484077,
+      1.5706036733234001
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      10835.0
+    ],
+    "elapsed_seconds": 7.528253793716431,
+    "model_sha256": "65bdba99c8e4acad1d9267711673a2c8b8aa052eb70745c5597aad5473555352",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      228
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      224
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      11250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a6.4-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 6.4,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 15395.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.428704355634764,
+        1.2424117241939846e-09
+      ],
+      [
+        51.00285058630478,
+        1.3723952966257449e-09
+      ],
+      [
+        50.19001037759713,
+        1.4145736482988703e-09
+      ]
+    ],
+    "n_eff": [
+      1.533041826010616,
+      1.546939308188574,
+      1.570639415114484
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      15395.0
+    ],
+    "elapsed_seconds": 9.207624912261963,
+    "model_sha256": "375e33db3697cc3628b44f3fb6e8074e9f7d58a123f4123f4581b11f9acb495e",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      248
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      244
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      15750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a8-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 8,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 19235.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.47274665816275,
+        1.990807988394169e-09
+      ],
+      [
+        51.023878534980526,
+        1.381197447030917e-09
+      ],
+      [
+        50.19112140994924,
+        1.4112126686714303e-09
+      ]
+    ],
+    "n_eff": [
+      1.5335109749682672,
+      1.547022626234317,
+      1.5706417442643847
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      19235.0
+    ],
+    "elapsed_seconds": 7.943873167037964,
+    "model_sha256": "1771ceb604054541ed6f5245e15c5c3384d5e62d9634f9c622d16b00aaebd108",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      264
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      260
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      19500.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a10-s8-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 10,
+      "sub_factor": 8,
+      "refine": 1,
+      "group": "air"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 24035.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.49346076521014,
+        -1.3293590597343438e-10
+      ],
+      [
+        51.03129749097531,
+        1.4078211218167784e-09
+      ],
+      [
+        50.19128406372685,
+        1.4120026946716912e-09
+      ]
+    ],
+    "n_eff": [
+      1.5337262632036046,
+      1.5470477684839707,
+      1.5706420237372978
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      24035.0
+    ],
+    "elapsed_seconds": 8.762167930603027,
+    "model_sha256": "2286c9ad949c0a5a49bf988e7489a245adfb7fa7bc9db6bded2f3df13d0ff4d6",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      285
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      281
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -21250.0,
+      24500.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s1.5-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 1.5,
+      "refine": 1,
+      "group": "substrate"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -6400.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        50.64725804634403,
+        1.2311938432481415e-09
+      ],
+      [
+        50.35462428073266,
+        1.3524437377241706e-09
+      ],
+      [
+        49.91716407665671,
+        1.4059953819908014e-09
+      ]
+    ],
+    "n_eff": [
+      1.5282615122609533,
+      1.5445328536822307,
+      1.5700201003266525
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -6400.0,
+      28835.0
+    ],
+    "elapsed_seconds": 7.481414079666138,
+    "model_sha256": "fca18b08943d5416061331cdb76f0fe7ff878aa22940b6b83b9fbea080665834",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      244
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      240
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -6750.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s3-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "substrate"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -8800.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.10748153939444,
+        7.923242733529284e-10
+      ],
+      [
+        50.75816648174162,
+        1.3642319095152992e-09
+      ],
+      [
+        50.123764316965676,
+        1.4057298051767558e-09
+      ]
+    ],
+    "n_eff": [
+      1.5309337684358764,
+      1.5460503993961616,
+      1.5705025030441868
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -8800.0,
+      28835.0
+    ],
+    "elapsed_seconds": 8.937602043151855,
+    "model_sha256": "9b97bde6f2ae81b2a091d4379569446379be1a38ef558a701586d30b3b1cec3a",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      255
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      251
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -9250.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s4.5-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 4.5,
+      "refine": 1,
+      "group": "substrate"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -12400.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.36024585588238,
+        9.020031747619575e-10
+      ],
+      [
+        50.95223033680618,
+        1.3921030018628816e-09
+      ],
+      [
+        50.18179901646746,
+        1.417571271079431e-09
+      ]
+    ],
+    "n_eff": [
+      1.5327185339777385,
+      1.546782847817206,
+      1.5706253496333418
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -12400.0,
+      28835.0
+    ],
+    "elapsed_seconds": 9.4010910987854,
+    "model_sha256": "b618eb45d457edadce475a4bd9619d2b6c21e333fbf37223bc3342d5d33f74f5",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      270
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      266
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -12750.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s6-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 6,
+      "refine": 1,
+      "group": "substrate"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -16000.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.45407975951867,
+        1.7415797490869587e-09
+      ],
+      [
+        51.01088586173538,
+        1.3821973776167598e-09
+      ],
+      [
+        50.18996787903695,
+        1.4100290298052785e-09
+      ]
+    ],
+    "n_eff": [
+      1.5334364842814716,
+      1.546985113363615,
+      1.570640006540517
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -16000.0,
+      28835.0
+    ],
+    "elapsed_seconds": 10.144265174865723,
+    "model_sha256": "cf4cb9fd2406f7de3f4974ea0cb19dd39f36bc530799c4f76cdbc9f7cdfb490e",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      285
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      281
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -16500.0,
+      29250.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w20-a6.4-s3-r1",
+      "family": "cpw",
+      "width_factor": 20,
+      "air_factor": 6.4,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 20000.0,
+      "zmin": -8800.0,
+      "zmax": 15395.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        50.97900523137,
+        1.9215355286746636e-09
+      ],
+      [
+        50.44023286201327,
+        1.3298949155309678e-09
+      ],
+      [
+        49.826070856319156,
+        1.4024867648483808e-09
+      ]
+    ],
+    "n_eff": [
+      1.5291223688681475,
+      1.5433728138955973,
+      1.5693896174741042
+    ],
+    "actual_y_bounds": [
+      -10000.0,
+      10000.0
+    ],
+    "actual_z_bounds": [
+      -8800.0,
+      15395.0
+    ],
+    "elapsed_seconds": 4.747190952301025,
+    "model_sha256": "7cc98c5eee24864cfa8d31427db8acfd0533cbcdc56d6df12ec6f1a93d3ef011",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      164,
+      198
+    ],
+    "solver_grid_cells": [
+      1,
+      160,
+      194
+    ],
+    "output_y_bounds": [
+      -10500.0,
+      10500.0
+    ],
+    "output_z_bounds": [
+      -9250.0,
+      15750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a6.4-s3-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 6.4,
+      "sub_factor": 3,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -8800.0,
+      "zmax": 15395.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.03691623967917,
+        1.123033055026882e-09
+      ],
+      [
+        50.72810241317099,
+        1.3724405753600467e-09
+      ],
+      [
+        50.12247692283184,
+        1.4127070055794193e-09
+      ]
+    ],
+    "n_eff": [
+      1.5301883610259088,
+      1.545936762042371,
+      1.5704998722101584
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -8800.0,
+      15395.0
+    ],
+    "elapsed_seconds": 6.407110929489136,
+    "model_sha256": "53b9faad732e4940aadc4d56b9eb89e7e6573ad6f38c980829a38822e17ce033",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      198
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      194
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -9250.0,
+      15750.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a8-s4.5-r1",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 8,
+      "sub_factor": 4.5,
+      "refine": 1,
+      "group": "joint"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -12400.0,
+      "zmax": 19235.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.33269520336489,
+        1.7785226034265884e-09
+      ],
+      [
+        50.94307981249574,
+        1.3590256736928061e-09
+      ],
+      [
+        50.18162284551494,
+        1.411136555632049e-09
+      ]
+    ],
+    "n_eff": [
+      1.532433839946477,
+      1.546752642266422,
+      1.5706250509267525
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -12400.0,
+      19235.0
+    ],
+    "elapsed_seconds": 6.802699089050293,
+    "model_sha256": "04d420ed8537a06750c00295aa0cf589a28a54d66b572897c4718f3ff0fe91c0",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      198,
+      229
+    ],
+    "solver_grid_cells": [
+      1,
+      194,
+      225
+    ],
+    "output_y_bounds": [
+      -14500.0,
+      14500.0
+    ],
+    "output_z_bounds": [
+      -12750.0,
+      19500.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s8-r2",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 8,
+      "refine": 2,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.98578359552257,
+        -2.958764756093919e-09
+      ],
+      [
+        51.50906201510046,
+        1.7254884581660848e-10
+      ],
+      [
+        50.652851783019386,
+        1.3738804015090784e-10
+      ]
+    ],
+    "n_eff": [
+      1.5264827617006813,
+      1.5395460325293893,
+      1.5628737957453591
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      28835.0
+    ],
+    "elapsed_seconds": 53.20378088951111,
+    "model_sha256": "3e6b5b74f11a6265d516b890b78c39aa80cca3cccaaa8fce45b56a89f98496d2",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      386,
+      592
+    ],
+    "solver_grid_cells": [
+      1,
+      382,
+      588
+    ],
+    "output_y_bounds": [
+      -14250.0,
+      14250.0
+    ],
+    "output_z_bounds": [
+      -21000.0,
+      29000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a12-s8-r4",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 12,
+      "sub_factor": 8,
+      "refine": 4,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -20800.0,
+      "zmax": 28835.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        52.14731736794632,
+        -5.750886357871881e-10
+      ],
+      [
+        51.66777992548049,
+        1.684476733606369e-10
+      ],
+      [
+        50.80526034050288,
+        1.3625875958630295e-10
+      ]
+    ],
+    "n_eff": [
+      1.5247150852209914,
+      1.5377402083440077,
+      1.5610469600858548
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -20800.0,
+      28835.0
+    ],
+    "elapsed_seconds": 186.2671501636505,
+    "model_sha256": "5a5881e6423217d99a0b88e704cc0717218e32818338414cc3cdae1a6fc1ff9c",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      578,
+      808
+    ],
+    "solver_grid_cells": [
+      1,
+      574,
+      804
+    ],
+    "output_y_bounds": [
+      -14250.0,
+      14250.0
+    ],
+    "output_z_bounds": [
+      -21000.0,
+      29000.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a8-s4.5-r2",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 8,
+      "sub_factor": 4.5,
+      "refine": 2,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -12400.0,
+      "zmax": 19235.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.815094693910424,
+        1.2813832330477659e-09
+      ],
+      [
+        51.41655138672016,
+        2.173507915600649e-10
+      ],
+      [
+        50.64273902403261,
+        1.3051592767513312e-10
+      ]
+    ],
+    "n_eff": [
+      1.5251328291781985,
+      1.5392437355040112,
+      1.5628564744885625
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -12400.0,
+      19235.0
+    ],
+    "elapsed_seconds": 40.15314698219299,
+    "model_sha256": "f65e4729097173924e78634f1d0dace4ab9ca8b1d2dbc3d6d9fec27f6d6a436b",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      386,
+      445
+    ],
+    "solver_grid_cells": [
+      1,
+      382,
+      441
+    ],
+    "output_y_bounds": [
+      -14250.0,
+      14250.0
+    ],
+    "output_z_bounds": [
+      -12625.0,
+      19375.0
+    ]
+  },
+  {
+    "case": {
+      "id": "cpw-w28-a8-s4.5-r4",
+      "family": "cpw",
+      "width_factor": 28,
+      "air_factor": 8,
+      "sub_factor": 4.5,
+      "refine": 4,
+      "group": "mesh"
+    },
+    "geometry_um": {
+      "family": "cpw",
+      "w": 3800.0,
+      "h": 1600.0,
+      "t": 35.0,
+      "b": 2400.0,
+      "width": 28000.0,
+      "zmin": -12400.0,
+      "zmax": 19235.0
+    },
+    "versions": {
+      "flex-rf": "0.2.0.dev0",
+      "tidy3d": "2.12.0.dev1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    },
+    "frequencies_hz": [
+      1000000000.0,
+      5000000000.0,
+      10000000000.0
+    ],
+    "Z0_ohm": [
+      [
+        51.97572628034189,
+        1.459203683263522e-09
+      ],
+      [
+        51.57445737613603,
+        -1.309895962430341e-10
+      ],
+      [
+        50.794986496586304,
+        3.482062636870099e-11
+      ]
+    ],
+    "n_eff": [
+      1.5233675254201404,
+      1.5374368305618709,
+      1.561029456102423
+    ],
+    "actual_y_bounds": [
+      -14000.0,
+      14000.0
+    ],
+    "actual_z_bounds": [
+      -12400.0,
+      19235.0
+    ],
+    "elapsed_seconds": 140.61793780326843,
+    "model_sha256": "1a9bc44f755ade173e7b9a6032d776f79464a996b09a8b0f1cf933e34838893e",
+    "record_schema": 2,
+    "output_grid_cells": [
+      1,
+      578,
+      661
+    ],
+    "solver_grid_cells": [
+      1,
+      574,
+      657
+    ],
+    "output_y_bounds": [
+      -14250.0,
+      14250.0
+    ],
+    "output_z_bounds": [
+      -12625.0,
+      19375.0
+    ]
+  }
+]
