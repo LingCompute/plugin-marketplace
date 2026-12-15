@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MARKETPLACE_SOURCE="${FLEXCOMPUTE_MARKETPLACE_SOURCE:-flexcompute/plugin-marketplace}"
-MARKETPLACE_NAME="flexcompute"
+MARKETPLACE_SOURCE="${LING_MARKETPLACE_SOURCE:-LingCompute/plugin-marketplace}"
+MARKETPLACE_NAME="lingcompute-prod"
 
 CLIENT_MODE="prompt"
 INSTALL_UV=0
-SELECTED_PLUGINS=(tidy3d photonforge flexcompute-rf flow360)
+SELECTED_PLUGINS=(ling-photon photonforge flexcompute-rf flow360)
 
 usage() {
   cat <<'EOF'
-Flexcompute agentic coding bootstrap
+LingCompute agentic coding bootstrap
 
 Usage:
   install.sh [options]
 
 Options:
-  --plugin all|tidy3d|photonforge|flexcompute-rf|flex-rf|flow360[,...]
+  --plugin all|ling-photon|tidy3d|photonforge|flexcompute-rf|flex-rf|flow360[,...]
                                    Plugins to install: one name, or a comma-separated
                                    list such as tidy3d,photonforge. Defaults to all.
   --client prompt|auto|codex|claude|copilot|cursor|opencode|none
@@ -25,10 +25,10 @@ Options:
   -h, --help                       Show this help.
 
 Examples:
-  curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash
-  curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --install-uv
-  curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d,photonforge
-  bash install.sh --client codex --plugin tidy3d
+  curl -LsSf https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.sh | bash
+  curl -LsSf https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.sh | bash -s -- --install-uv
+  curl -LsSf https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d,photonforge
+  bash install.sh --client codex --plugin ling-photon
 EOF
 }
 
@@ -64,7 +64,7 @@ run_or_warn() {
   run_or_print "$@" || warn "$warning"
 }
 
-# FLEXCOMPUTE_MARKETPLACE_SOURCE can name a local folder (CI does). Each AI coding tool keeps its own
+# LING_MARKETPLACE_SOURCE can name a local folder (CI does). Each AI coding tool keeps its own
 # copy of a Git marketplace, and that copy stays old until the tool refreshes it.
 marketplace_is_local_folder() {
   [[ -d "$MARKETPLACE_SOURCE" ]]
@@ -115,7 +115,7 @@ set_plugin_selection() {
   local -a items
   case "$value" in
     ''|,*|*,|*,,*)
-      die "empty plugin name in plugin selection '$value'; expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+      die "empty plugin name in plugin selection '$value'; expected all, ling-photon, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
       ;;
   esac
   IFS=',' read -r -a items <<<"$value"
@@ -124,22 +124,25 @@ set_plugin_selection() {
     item="${item%"${item##*[![:space:]]}"}"
     case "$item" in
       '')
-        die "empty plugin name in plugin selection '$value'; expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+        die "empty plugin name in plugin selection '$value'; expected all, ling-photon, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
         ;;
       all)
-        choose_plugin tidy3d
+        choose_plugin ling-photon
         choose_plugin photonforge
         choose_plugin flexcompute-rf
         choose_plugin flow360
         ;;
-      tidy3d|photonforge|flow360)
+      tidy3d|ling-photon)
+        choose_plugin ling-photon
+        ;;
+      photonforge|flow360)
         choose_plugin "$item"
         ;;
       flexcompute-rf|flex-rf)
         choose_plugin flexcompute-rf
         ;;
       *)
-        die "unknown plugin selection '$item'; expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+        die "unknown plugin selection '$item'; expected all, ling-photon, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
         ;;
     esac
   done
@@ -262,7 +265,7 @@ This terminal is non-interactive, so the installer cannot ask before installing 
 Run one of these commands instead:
 
   curl -LsSf https://astral.sh/uv/install.sh | sh
-  curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --install-uv
+  curl -LsSf https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.sh | bash -s -- --install-uv
 EOF
       exit 2
       ;;
@@ -270,9 +273,9 @@ EOF
 }
 
 print_intro() {
-  section "Flexcompute plugin setup"
+  section "LingCompute plugin setup"
   cat <<'EOF'
-This installs Flexcompute plugins for your AI coding tool: Tidy3D, PhotonForge,
+This installs LingCompute marketplace plugins for your AI coding tool: Tidy3D, PhotonForge,
 Flex RF, and Flow360 by default, or the plugins that you choose with --plugin.
 If uvx is missing, you will be asked before uv is installed.
 EOF
@@ -352,13 +355,13 @@ plugin_selected() {
 
 check_tidy3d_mcp() {
   section "Checking the Tidy3D MCP command"
-  if help_output="$(capture_no_color uvx --from 'tidy3d-mcp>=0.16.13' tidy3d-mcp --help 2>&1)"; then
-    ok "tidy3d-mcp >=0.16.13 starts through uvx"
+  if help_output="$(capture_no_color uvx --from 'git+https://github.com/LingCompute/plugin-marketplace.git@0f95496597a67ddb857e3bd4facb47b0a3b1ea66#subdirectory=mcp' ling-photon-mcp --ling-prod --help 2>&1)"; then
+    ok "ling-photon-mcp starts through uvx"
     return
   fi
 
   printf '%s\n' "$help_output" >&2
-  die "tidy3d-mcp >=0.16.13 did not start through uvx"
+  die "ling-photon-mcp did not start through uvx"
 }
 
 # Keep these floors in step with plugins/photonforge/mcp/tidy3d-mcp.yaml and
@@ -397,7 +400,7 @@ check_flow360_mcp() {
 }
 
 check_mcps() {
-  if plugin_selected tidy3d; then
+  if plugin_selected ling-photon; then
     check_tidy3d_mcp
   fi
   if plugin_selected photonforge || plugin_selected flexcompute-rf; then
@@ -418,7 +421,7 @@ client_marketplace_installed() {
 client_plugin_state() {
   local client="$1"
   local plugin="$2"
-  local selector="${plugin}@${MARKETPLACE_NAME}"
+  local selector="${plugin}@${3:-$MARKETPLACE_NAME}"
 
   case "$client" in
     codex)
@@ -494,6 +497,10 @@ install_codex() {
   fi
 
   section "Configuring Codex"
+  local MARKETPLACE_SOURCE="${LING_CODEX_MARKETPLACE_SOURCE:-$MARKETPLACE_SOURCE}"
+  if plugin_selected ling-photon && [[ "$(client_plugin_state codex ling-photon lingcompute)" == enabled ]]; then
+    die "Disable ling-photon@lingcompute before installing ling-photon@lingcompute-prod."
+  fi
 
   if client_marketplace_installed codex; then
     ok "Codex marketplace '${MARKETPLACE_NAME}' is already configured"
@@ -526,7 +533,7 @@ install_codex() {
     run_or_print codex plugin add "${plugin}@${MARKETPLACE_NAME}"
   done
 
-  if plugin_selected tidy3d; then
+  if plugin_selected ling-photon; then
     write_codex_autodesign_rules
   fi
 }
@@ -771,6 +778,7 @@ opencode_percent_encode_path() {
 
 opencode_plugin_spec() {
   local plugin="$1"
+  if [[ "$plugin" == ling-photon ]]; then plugin=tidy3d; fi
   local source="$MARKETPLACE_SOURCE"
   local base abs_path normalized
 
@@ -834,7 +842,7 @@ install_opencode() {
     return 0
   fi
   if [[ "$MARKETPLACE_SOURCE" == *"::path:"* ]]; then
-    die "FLEXCOMPUTE_MARKETPLACE_SOURCE must name a marketplace repository, not a '::path:' plugin subpath: ${MARKETPLACE_SOURCE}"
+    die "LING_MARKETPLACE_SOURCE must name a marketplace repository, not a '::path:' plugin subpath: ${MARKETPLACE_SOURCE}"
   fi
 
   section "Configuring OpenCode"
@@ -907,7 +915,7 @@ main() {
   print_reload_guidance
 
   section "Complete"
-  ok "Flexcompute bootstrap finished"
+  ok "LingCompute bootstrap finished"
 }
 
 main "$@"

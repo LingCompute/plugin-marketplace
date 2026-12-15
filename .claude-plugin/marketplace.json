@@ -1,10 +1,9 @@
 {
-  "name": "flexcompute",
+  "name": "lingcompute-prod",
   "owner": {
-    "name": "Flexcompute",
-    "email": "support@flexcompute.com"
+    "name": "灵算"
   },
-  "description": "Flexcompute product plugins for Tidy3D, PhotonForge, and Flex RF simulation workflows.",
+  "description": "LingCompute plugins for Tidy3D, PhotonForge, Flex RF and Flow360.",
   "plugins": [
     {
       "name": "flexcompute-rf",
@@ -76,7 +75,7 @@
       }
     },
     {
-      "name": "tidy3d",
+      "name": "ling-photon",
       "source": "./claude-code/tidy3d",
       "relevance": {
         "topic": "Tidy3D",

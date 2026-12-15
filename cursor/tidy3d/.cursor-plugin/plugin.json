@@ -1,14 +1,13 @@
 {
-  "name": "tidy3d",
-  "displayName": "Tidy3D",
+  "name": "ling-photon",
+  "displayName": "灵算光子助手",
   "version": "0.5.2",
   "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents.",
   "author": {
-    "name": "Flexcompute",
-    "email": "support@flexcompute.com"
+    "name": "灵算"
   },
-  "homepage": "https://docs.flexcompute.com/projects/tidy3d/",
-  "repository": "https://github.com/flexcompute/tidy3d",
+  "homepage": "https://www.lingcompute.com",
+  "repository": "https://github.com/LingCompute/plugin-marketplace",
   "keywords": [
     "tidy3d",
     "photonics",

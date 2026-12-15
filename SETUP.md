@@ -7,9 +7,9 @@ and what to do when it fails.
 The user started with one of these prompts:
 
 ```text
-Set up Tidy3D on this computer. Follow the instructions at https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/SETUP.md
-Set up Tidy3D and PhotonForge on this computer. Follow the instructions at https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/SETUP.md
-Set up PhotonForge on this computer. Follow the instructions at https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/SETUP.md
+Set up Tidy3D on this computer. Follow the instructions at https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/SETUP.md
+Set up Tidy3D and PhotonForge on this computer. Follow the instructions at https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/SETUP.md
+Set up PhotonForge on this computer. Follow the instructions at https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/SETUP.md
 ```
 
 If the user gave you this file as a local download, follow it the same way.
@@ -34,8 +34,8 @@ If the user gave you this file as a local download, follow it the same way.
   It keeps these packages away from other Python programs on the computer.
 - **Plugin**: a package that gives an agent extra knowledge (skills) and tools.
 - **Marketplace**: a list of plugins that an agent can install from. The
-  Flexcompute marketplace is named `flexcompute`. Its source is the GitHub repository
-  `flexcompute/plugin-marketplace`.
+  LingCompute marketplace is named `lingcompute-prod`. Its source is the GitHub repository
+  `LingCompute/plugin-marketplace`.
 - **MCP server**: a small program that gives an agent tools (MCP means Model
   Context Protocol). The Flexcompute plugins start one with the `uvx` command.
 - **uv** and **uvx**: a Python tool installer from Astral. `uvx` runs a Python
@@ -236,15 +236,15 @@ I can set up Tidy3D [and PhotonForge] on this computer. I will:
 1. Create a Python virtual environment in <project>/.venv with Python <version>.
 2. Install the Python package tidy3d [and photonforge] into it, from PyPI.
 3. Run the Flexcompute plugin installer. It installs uv if it is missing (from
-   astral.sh). It adds the Flexcompute plugin marketplace and the tidy3d
+   astral.sh). It adds the LingCompute plugin marketplace and the ling-photon
    [and photonforge] plugin to: <agents found in Step 2>. Where these plugins
    are already installed, it updates them. I will also remove the old Flex RF
    plugin (flex-rf) where it is installed: it was renamed, and in Codex it
    hides the Tidy3D tools.
 4. Install the Tidy3D editor extension (Flexcompute.tidy3d) and the Python
    extension (ms-python.python) in <VS Code or Cursor>.
-5. Ask you to run "tidy3d configure" in your own terminal, to connect your
-   Tidy3D account. I will not ask for your API key.
+5. Ask you to set LING_PROD_API_KEY privately for Ling documentation.
+   Cloud simulations use a separate SDK account.
 6. Check that everything works and open a first example in the Tidy3D setup
    viewer [and a PhotonForge example in the LiveViewer]. Nothing runs in the
    cloud. No FlexCredits are used.
@@ -386,25 +386,25 @@ command-line program that it finds. It asks no questions with these options.
 **Tidy3D only**, on macOS, Linux and WSL:
 
 ```bash
-curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d --client auto --install-uv
+curl -LsSf https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d --client auto --install-uv
 ```
 
 **Tidy3D only**, on Windows (PowerShell, Command Prompt or Git Bash):
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.ps1))) -Plugin tidy3d -Client auto -InstallUv"
+powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.ps1))) -Plugin tidy3d -Client auto -InstallUv"
 ```
 
 **PhotonForge scope only**, on macOS, Linux and WSL:
 
 ```bash
-curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d,photonforge --client auto --install-uv
+curl -LsSf https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d,photonforge --client auto --install-uv
 ```
 
 **PhotonForge scope only**, on Windows (PowerShell, Command Prompt or Git Bash):
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.ps1))) -Plugin tidy3d,photonforge -Client auto -InstallUv"
+powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.ps1))) -Plugin tidy3d,photonforge -Client auto -InstallUv"
 ```
 
 What the options do:
@@ -430,21 +430,21 @@ What the options do:
 
 Success looks like:
 
-- The output has the line `Plugins: tidy3d` (Tidy3D only) or
-  `Plugins: tidy3d photonforge` (PhotonForge scope).
-- The output ends with `OK: Flexcompute bootstrap finished`.
+- The output has the line `Plugins: ling-photon` (Tidy3D only) or
+  `Plugins: ling-photon photonforge` (PhotonForge scope).
+- The output ends with `OK: LingCompute bootstrap finished`.
 - For each agent program that it found, there is a section such as
   `==> Configuring Claude Code`, `==> Configuring Codex`,
   `==> Configuring GitHub Copilot CLI` or `==> Configuring OpenCode`. Under it,
-  there are lines such as `+ claude plugin install tidy3d@flexcompute`,
-  `OK: Claude plugin tidy3d@flexcompute is already installed and enabled`, or
+  there are lines such as `+ claude plugin install ling-photon@lingcompute-prod`,
+  `OK: Claude plugin ling-photon@lingcompute-prod is already installed and enabled`, or
   a line that starts with `+ opencode plugin add`.
 - For a plugin that was already installed in Claude Code, Codex or GitHub
   Copilot CLI, the installer updates it. For Claude Code and GitHub Copilot
   CLI, a line such as
-  `+ claude plugin update tidy3d@flexcompute` follows, then a line that says
+  `+ claude plugin update ling-photon@lingcompute-prod` follows, then a line that says
   that the plugin was updated or is already at the latest version. For Codex,
-  the line `+ codex plugin marketplace upgrade flexcompute` updates the Codex
+  the line `+ codex plugin marketplace upgrade lingcompute-prod` updates the Codex
   plugins. A warning `could not update ...` or `could not refresh ...` does
   not stop the setup: the installed version stays. Note it for the report in
   Step 11.
@@ -472,34 +472,34 @@ terminal commands below with that full path:
 for VS Code on WSL or a remote machine, and `~/.cursor/extensions` for Cursor.
 The Tidy3D editor extension (Step 7) can also install the Tidy3D plugin for such
 an agent, but it installs only the Tidy3D plugin. **PhotonForge scope only**: use
-the full path above to install `photonforge@flexcompute`.
+the full path above to install `photonforge@lingcompute-prod`.
 
 Claude Code, in a terminal:
 
 ```bash
-claude plugin marketplace add flexcompute/plugin-marketplace
-claude plugin install tidy3d@flexcompute
+claude plugin marketplace add LingCompute/plugin-marketplace
+claude plugin install ling-photon@lingcompute-prod
 ```
 
 Claude Code, in its chat (the user types these):
 
 ```text
-/plugin marketplace add flexcompute/plugin-marketplace
-/plugin install tidy3d@flexcompute
+/plugin marketplace add LingCompute/plugin-marketplace
+/plugin install ling-photon@lingcompute-prod
 ```
 
 Codex, in a terminal:
 
 ```bash
-codex plugin marketplace add flexcompute/plugin-marketplace
-codex plugin add tidy3d@flexcompute
+codex plugin marketplace add LingCompute/plugin-marketplace
+codex plugin add ling-photon@lingcompute-prod
 ```
 
 GitHub Copilot CLI, in a terminal:
 
 ```bash
-copilot plugin marketplace add flexcompute/plugin-marketplace
-copilot plugin install tidy3d@flexcompute
+copilot plugin marketplace add LingCompute/plugin-marketplace
+copilot plugin install ling-photon@lingcompute-prod
 ```
 
 OpenCode 2.1 or newer (2.x), in a terminal. OpenCode installs the plugin straight
@@ -507,7 +507,7 @@ from the repository, so there is no marketplace to add. Older versions cannot
 install it.
 
 ```bash
-opencode plugin add 'github:flexcompute/plugin-marketplace#main::path:opencode/tidy3d'
+opencode plugin add 'github:LingCompute/plugin-marketplace#main::path:opencode/tidy3d'
 ```
 
 GitHub Copilot chat in VS Code (VS Code 1.110 or newer): the user adds these
@@ -517,7 +517,7 @@ searches `@agentPlugins`, and installs `tidy3d`.
 ```json
 {
   "chat.plugins.enabled": true,
-  "chat.plugins.marketplaces": ["flexcompute/plugin-marketplace"]
+  "chat.plugins.marketplaces": ["LingCompute/plugin-marketplace"]
 }
 ```
 
@@ -528,27 +528,27 @@ Cursor Agent: Cursor loads the plugins of Claude Code
 on the same system by itself (inside WSL for a WSL window). The Cursor setting
 "Include Third-Party Plugins, Skills, and Other Configs" does this, and it is
 on by default. So first run `claude plugin list`. If it lists
-`tidy3d@flexcompute`, enabled, Cursor already has the plugin: do not add it
+`ling-photon@lingcompute-prod`, enabled, Cursor already has the plugin: do not add it
 again. If Step 10b then finds plugin tools missing in Cursor, see
 [Troubleshooting](#troubleshooting). In every other case, the user types this
 in Cursor's agent chat, then turns on `tidy3d` when Cursor asks:
 
 ```text
-/add-plugin https://github.com/flexcompute/plugin-marketplace
+/add-plugin https://github.com/LingCompute/plugin-marketplace
 ```
 
-**PhotonForge scope only**: also install `photonforge@flexcompute` in the same
+**PhotonForge scope only**: also install `photonforge@lingcompute-prod` in the same
 way:
 
-- Claude Code: `claude plugin install photonforge@flexcompute`, or
-  `/plugin install photonforge@flexcompute` in its chat.
-- Codex: `codex plugin add photonforge@flexcompute`.
-- GitHub Copilot CLI: `copilot plugin install photonforge@flexcompute`.
+- Claude Code: `claude plugin install photonforge@lingcompute-prod`, or
+  `/plugin install photonforge@lingcompute-prod` in its chat.
+- Codex: `codex plugin add photonforge@lingcompute-prod`.
+- GitHub Copilot CLI: `copilot plugin install photonforge@lingcompute-prod`.
 - OpenCode:
-  `opencode plugin add 'github:flexcompute/plugin-marketplace#main::path:opencode/photonforge'`.
+  `opencode plugin add 'github:LingCompute/plugin-marketplace#main::path:opencode/photonforge'`.
 - GitHub Copilot chat in VS Code: also install `photonforge` from
   `@agentPlugins`.
-- Cursor Agent: if `claude plugin list` lists `photonforge@flexcompute`,
+- Cursor Agent: if `claude plugin list` lists `photonforge@lingcompute-prod`,
   enabled, Cursor has it too. Otherwise the user types the `/add-plugin`
   command above and turns on `photonforge`.
 
@@ -573,9 +573,9 @@ Do this for each agent that Step 6 or Step 6b set up:
 
 If you removed the old plugin, ask the user if they use Flex RF. If yes,
 install the renamed plugin in the same agent:
-`codex plugin add flexcompute-rf@flexcompute`,
-`claude plugin install flexcompute-rf@flexcompute` or
-`copilot plugin install flexcompute-rf@flexcompute`.
+`codex plugin add flexcompute-rf@lingcompute-prod`,
+`claude plugin install flexcompute-rf@lingcompute-prod` or
+`copilot plugin install flexcompute-rf@lingcompute-prod`.
 
 ## Step 7. Install the Tidy3D editor extension
 
@@ -627,14 +627,22 @@ If the user has no editor, tell the user that the setup viewer needs VS Code
 (https://code.visualstudio.com) or Cursor (https://cursor.com). Skip the setup
 viewer part of Step 10.
 
-Codex only: after the extension starts, it offers to set up the Tidy3D agent
-plugin for Codex. Ask the user to accept. The extension then writes the rule
-file `flexcompute-autodesign.rules` into Codex's rules folder (`~/.codex/rules`,
-or `$CODEX_HOME/rules`). With this rule, Codex asks the user before an
-autodesign run records its paid cloud budget. If the offer does not appear, the
-user can run `Tidy3D: Set Up Tidy3D Agent Plugin` from the Command Palette.
+Codex only: the installer writes the autodesign budget confirmation rule.
+When using the GitHub marketplace, skip the editor's separate plugin setup
+wizard. The older Ling wizard expects a local bundle with an MCP wheel.
 
-## Step 8. Connect the Tidy3D account (the user does this)
+## Step 8. Connect the accounts
+
+Ask the user to set `LING_PROD_API_KEY` outside chat in the environment
+that launches their agent, then restart it. The Ling documentation service
+uses only this key. Do not read or print its value. A missing key leaves
+local editor tools available. Test documentation access in Step 10b.
+
+The rest of Step 8 covers the separate SDK account. Skip it for local
+preview and Ling document lookup. Before setting up cloud runs, confirm
+the user's intended SDK region and account. The following instructions
+apply only to the international service and PhotonForge. Never enter a
+Ling MCP key into the international SDK configuration.
 
 First check if the account is already connected, for example because Tidy3D
 was set up before. This command asks the Tidy3D server for zero tasks. It is
@@ -681,7 +689,7 @@ key. PhotonForge uses the same key, so one configuration covers both.
 
 ## Step 9. Check that everything works
 
-1. Check the account connection again:
+1. Only if the international SDK was configured in Step 8, check its connection again:
 
    ```bash
    <venv-python> -c "import tidy3d.web as web; web.test()"
@@ -691,15 +699,15 @@ key. PhotonForge uses the same key, so one configuration covers both.
    ask the user to do Step 8 again.
 
 2. Check the plugins of each agent that Step 6 configured:
-   - Claude Code: `claude plugin list` lists `tidy3d@flexcompute`, enabled.
-   - Codex: `codex plugin list` shows `tidy3d@flexcompute` as installed and
+   - Claude Code: `claude plugin list` lists `ling-photon@lingcompute-prod`, enabled.
+   - Codex: `codex plugin list` shows `ling-photon@lingcompute-prod` as installed and
      enabled.
-   - GitHub Copilot CLI: `copilot plugin list` lists `tidy3d@flexcompute`.
-   - OpenCode: `opencode plugin list` lists `flexcompute.tidy3d`.
-   - Cursor and Copilot chat in VS Code: ask the user to check that `tidy3d` is
+   - GitHub Copilot CLI: `copilot plugin list` lists `ling-photon@lingcompute-prod`.
+   - OpenCode: `opencode plugin list` lists `lingcompute-prod.ling-photon`.
+   - Cursor and Copilot chat in VS Code: ask the user to check that `ling-photon` is
      on in the plugin list.
 
-   **PhotonForge scope only**: the same lists also show `photonforge@flexcompute`
+   **PhotonForge scope only**: the same lists also show `photonforge@lingcompute-prod`
    (`flexcompute.photonforge` in OpenCode, or `photonforge`), enabled.
 
 3. Check the extension, as in Step 7.
@@ -817,7 +825,7 @@ come from the Tidy3D plugin, so a reload is needed first.
    in place of `<scope>`:
 
    ```text
-   Continue the Tidy3D setup at Step 10b of https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/SETUP.md. The project folder is <project>. The scope is <scope>.
+   Continue the Tidy3D setup at Step 10b of https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/SETUP.md. The project folder is <project>. The scope is <scope>.
    ```
 
    If the user gave you SETUP.md as a local file, put its path in the text
@@ -919,7 +927,7 @@ Then suggest first prompts:
   `Create a parameterized MMI component in PhotonForge and show it in the LiveViewer.`
 
 **Tidy3D only**: end with one line about PhotonForge, for example:
-`To add PhotonForge later, paste this prompt: Set up PhotonForge on this computer. Follow the instructions at https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/SETUP.md`
+`To add PhotonForge later, paste this prompt: Set up PhotonForge on this computer. Follow the instructions at https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/SETUP.md`
 
 Optional, if the user agrees: the Tidy3D device templates use `gdstk`, and the
 dashboards use Jupyter. To add both:
@@ -941,14 +949,14 @@ setup that is already done.
 For an agent that the installer cannot reach (Step 6b), the update commands
 are:
 
-- Claude Code: `claude plugin marketplace update flexcompute`, then
-  `claude plugin update tidy3d@flexcompute`.
-- Codex: `codex plugin marketplace upgrade flexcompute`. This also updates
+- Claude Code: `claude plugin marketplace update lingcompute-prod`, then
+  `claude plugin update ling-photon@lingcompute-prod`.
+- Codex: `codex plugin marketplace upgrade lingcompute-prod`. This also updates
   the installed Codex plugins.
-- GitHub Copilot CLI: `copilot plugin update tidy3d@flexcompute`.
+- GitHub Copilot CLI: `copilot plugin update ling-photon@lingcompute-prod`.
 - Cursor Agent: the user types the `/add-plugin` command of Step 6b again.
 
-**PhotonForge scope only**: also update `photonforge@flexcompute` in the same
+**PhotonForge scope only**: also update `photonforge@lingcompute-prod` in the same
 way.
 
 ## Troubleshooting
@@ -990,12 +998,12 @@ way.
   or change `8765` in `first_photonforge.py` and in the `open_url` call.
 - **The installer says `uv installer completed, but uvx is still not on PATH`**:
   open a new terminal window and run Step 6 again.
-- **The installer says `tidy3d-mcp ... did not start through uvx`**: run
-  `uvx tidy3d-mcp --help` to see the error. A network proxy or firewall can
+- **The installer says `ling-photon-mcp did not start through uvx`**: run
+  the Ling Photon launch check in README.md to see the error. A network proxy or firewall can
   block the download.
 - **The installer says a Codex plugin `is installed but not enabled`**: Codex
   has no command to enable it. Remove the plugin, for example
-  `codex plugin remove tidy3d@flexcompute`, then run Step 6 again.
+  `codex plugin remove ling-photon@lingcompute-prod`, then run Step 6 again.
 - **The installer says `OpenCode skipped`, and OpenCode is your agent**: the
   `opencode` on the `PATH` is not OpenCode 2.1 or newer (2.x), or is another
   program. The reason follows `OpenCode skipped`. Ask the user to install
@@ -1007,11 +1015,9 @@ way.
   asks. If Codex refuses without asking, do as rule 6 of
   [Rules for every step](#rules-for-every-step) says.
 - **After the reload, the only Tidy3D tool has a name that ends in
-  `flexcompute_api_key_missing`**: the plugin's MCP server found no API key.
+  `flexcompute_api_key_missing`**: set `LING_PROD_API_KEY` in the agent environment.
   Do Step 8, then reload the agent as in Step 10a, item 4.
-- **No plugin tools appear after the reload**: run the account check of Step 9,
-  item 1. If it fails, do Step 8 and reload the agent again. If it passes, the
-  agent cannot start `uvx`. Start the agent again from a new terminal window, or
+- **No plugin tools appear after the reload**: check that Git and `uvx` are available to the agent. Start the agent again from a new terminal window, or
   restart the editor. Check with `uvx --version`.
 - **The viewer tools do not appear**: the editor is not open with the project
   folder, or the Tidy3D extension is not running there. Open the folder in the
@@ -1020,6 +1026,6 @@ way.
   environment in the status bar and choose `<project>/.venv`.
 
 If the problem stays, ask the user to open an issue at
-https://github.com/flexcompute/plugin-marketplace/issues with the operating
+https://github.com/LingCompute/plugin-marketplace/issues with the operating
 system, the agent, the failed command and its output. Remove the API key from
 anything that the user posts.

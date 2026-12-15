@@ -13,7 +13,12 @@ class ProductionMarketplaceTest(unittest.TestCase):
             build(output)
             manifest = json.loads((output / ".agents/plugins/marketplace.json").read_text())
             self.assertEqual(manifest["name"], "lingcompute-prod")
-            (entry,) = manifest["plugins"]
+            entries = {entry["name"]: entry for entry in manifest["plugins"]}
+            self.assertEqual(set(entries), {"ling-photon", "flexcompute-rf", "flow360", "photonforge"})
+            for name, entry in entries.items():
+                path = output / entry["source"]["path"]
+                self.assertEqual(json.loads((path / ".codex-plugin/plugin.json").read_text())["name"], name)
+            entry = entries["ling-photon"]
             plugin = output / entry["source"]["path"]
             server = json.loads((plugin / ".mcp.json").read_text())["mcpServers"]["ling-photon"]
             (wheel,) = (plugin / "wheels").glob("tidy3d_mcp-*.whl")

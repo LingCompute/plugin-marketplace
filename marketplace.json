@@ -1,8 +1,7 @@
 {
-  "name": "flexcompute",
+  "name": "lingcompute-prod",
   "owner": {
-    "name": "Flexcompute",
-    "email": "support@flexcompute.com"
+    "name": "灵算"
   },
   "plugins": [
     {
@@ -24,7 +23,7 @@
       "source": "./copilot-cli/photonforge"
     },
     {
-      "name": "tidy3d",
+      "name": "ling-photon",
       "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents.",
       "version": "0.5.2",
       "source": "./copilot-cli/tidy3d"

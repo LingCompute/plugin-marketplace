@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    # One name or several: all, tidy3d, photonforge, flexcompute-rf, flex-rf, or flow360. Pass several as
+    # One name or several: all, ling-photon, tidy3d, photonforge, flexcompute-rf, flex-rf, or flow360. Pass several as
     # an array (-Plugin tidy3d,photonforge) or as one comma-separated string
     # (-Plugin "tidy3d,photonforge"). Resolve-PluginSelection checks the names.
     [string[]]$Plugin = @("all"),
@@ -12,8 +12,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$MarketplaceSource = if ($env:FLEXCOMPUTE_MARKETPLACE_SOURCE) { $env:FLEXCOMPUTE_MARKETPLACE_SOURCE } else { "flexcompute/plugin-marketplace" }
-$MarketplaceName = "flexcompute"
+$MarketplaceSource = if ($env:LING_MARKETPLACE_SOURCE) { $env:LING_MARKETPLACE_SOURCE } else { "LingCompute/plugin-marketplace" }
+$MarketplaceName = "lingcompute-prod"
 $BootstrapHome = if ($env:HOME) { $env:HOME } else { $HOME }
 if (-not $env:UV_INSTALL_DIR) {
     $env:UV_INSTALL_DIR = Join-Path $BootstrapHome ".local\bin"
@@ -38,9 +38,9 @@ function Write-Warn {
 }
 
 function Write-Intro {
-    Write-Section "Flexcompute plugin setup"
+    Write-Section "LingCompute plugin setup"
     Write-Host @"
-This installs Flexcompute plugins for your AI coding tool: Tidy3D, PhotonForge,
+This installs LingCompute marketplace plugins for your AI coding tool: Tidy3D, PhotonForge,
 Flex RF, and Flow360 by default, or the plugins that you choose with -Plugin.
 If uvx is missing, you will be asked before uv is installed.
 "@
@@ -57,7 +57,7 @@ function Stop-Bootstrap {
 function Resolve-PluginSelection {
     param([string[]]$Requested)
 
-    $expected = "expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+    $expected = "expected all, ling-photon, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
     $raw = (@($Requested) -join ",")
     $names = @(foreach ($value in @($Requested)) { ([string]$value).Split(",") })
     $selected = New-Object System.Collections.Generic.List[string]
@@ -65,8 +65,9 @@ function Resolve-PluginSelection {
         $name = $entry.Trim().ToLowerInvariant()
         $add = switch ($name) {
             "" { Stop-Bootstrap "empty plugin name in plugin selection '$raw'; $expected" }
-            "all" { @("tidy3d", "photonforge", "flexcompute-rf", "flow360") }
-            "tidy3d" { @("tidy3d") }
+            "all" { @("ling-photon", "photonforge", "flexcompute-rf", "flow360") }
+            "tidy3d" { @("ling-photon") }
+            "ling-photon" { @("ling-photon") }
             "photonforge" { @("photonforge") }
             "flexcompute-rf" { @("flexcompute-rf") }
             "flex-rf" { @("flexcompute-rf") }
@@ -136,7 +137,7 @@ function Invoke-CommandOrWarn {
     }
 }
 
-# FLEXCOMPUTE_MARKETPLACE_SOURCE can name a local folder (CI does). Each AI coding tool keeps its own copy of a
+# LING_MARKETPLACE_SOURCE can name a local folder (CI does). Each AI coding tool keeps its own copy of a
 # Git marketplace, and that copy stays old until the tool refreshes it.
 function Test-MarketplaceIsLocalFolder {
     return Test-Path -LiteralPath $MarketplaceSource -PathType Container
@@ -307,7 +308,7 @@ This terminal is non-interactive, so the installer cannot ask before installing 
 Run one of these commands instead:
 
   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-  powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.ps1))) -InstallUv"
+  powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main/install.ps1))) -InstallUv"
 "@
     exit 2
 }
@@ -334,9 +335,9 @@ function Assert-McpCommand {
 }
 
 function Check-Mcps {
-    if ($SelectedPlugins -contains "tidy3d") {
-        $tidy3dMcpCommand = @("uvx", "--from", "tidy3d-mcp>=0.16.13", "tidy3d-mcp", "--help")
-        Assert-McpCommand "tidy3d-mcp >=0.16.13" $tidy3dMcpCommand
+    if ($SelectedPlugins -contains "ling-photon") {
+        $tidy3dMcpCommand = @("uvx", "--from", "git+https://github.com/LingCompute/plugin-marketplace.git@0f95496597a67ddb857e3bd4facb47b0a3b1ea66#subdirectory=mcp", "ling-photon-mcp", "--ling-prod", "--help")
+        Assert-McpCommand "ling-photon-mcp" $tidy3dMcpCommand
     }
     if (($SelectedPlugins -contains "photonforge") -or ($SelectedPlugins -contains "flexcompute-rf")) {
         # Keep these floors in step with plugins/photonforge/mcp/tidy3d-mcp.yaml and
@@ -373,10 +374,11 @@ function Test-ClientMarketplaceInstalled {
 function Get-ClientPluginState {
     param(
         [string]$ClientCommand,
-        [string]$Name
+        [string]$Name,
+        [string]$Market = $MarketplaceName
     )
 
-    $selector = [regex]::Escape("$Name@$MarketplaceName")
+    $selector = [regex]::Escape("$Name@$Market")
 
     switch ($ClientCommand) {
         "codex" {
@@ -439,6 +441,10 @@ function Install-Codex {
     }
 
     Write-Section "Configuring Codex"
+    if ($env:LING_CODEX_MARKETPLACE_SOURCE) { $MarketplaceSource = $env:LING_CODEX_MARKETPLACE_SOURCE }
+    if (($SelectedPlugins -contains "ling-photon") -and (Get-ClientPluginState "codex" "ling-photon" "lingcompute") -eq "enabled") {
+        Stop-Bootstrap "Disable ling-photon@lingcompute before installing ling-photon@lingcompute-prod."
+    }
     if (Test-ClientMarketplaceInstalled "codex") {
         Write-Ok "Codex marketplace '$MarketplaceName' is already configured"
         # The upgrade refreshes Codex's copy of the marketplace and updates the plugins installed from it.
@@ -467,7 +473,7 @@ function Install-Codex {
         Invoke-CommandOrPrint @("codex", "plugin", "add", "$item@$MarketplaceName")
     }
 
-    if ($SelectedPlugins -contains "tidy3d") {
+    if ($SelectedPlugins -contains "ling-photon") {
         Write-CodexAutodesignRules
     }
 }
@@ -703,6 +709,7 @@ function ConvertTo-OpenCodeFilePath {
 function Get-OpenCodePluginSpec {
     param([string]$PluginName)
 
+    if ($PluginName -eq "ling-photon") { $PluginName = "tidy3d" }
     $source = $MarketplaceSource
     if ($source -match '^(github:|git\+|git://|[^/\\]+@[^/\\]+:)') {
         $base = $source
@@ -753,7 +760,7 @@ function Install-OpenCode {
         return
     }
     if ($MarketplaceSource.Contains("::path:")) {
-        Stop-Bootstrap "FLEXCOMPUTE_MARKETPLACE_SOURCE must name a marketplace repository, not a '::path:' plugin subpath: $MarketplaceSource"
+        Stop-Bootstrap "LING_MARKETPLACE_SOURCE must name a marketplace repository, not a '::path:' plugin subpath: $MarketplaceSource"
     }
 
     Write-Section "Configuring OpenCode"
@@ -824,7 +831,7 @@ function Invoke-Bootstrap {
     Write-ReloadGuidance
 
     Write-Section "Complete"
-    Write-Ok "Flexcompute bootstrap finished"
+    Write-Ok "LingCompute bootstrap finished"
 }
 
 # Set in this scope, not with $script:, so the functions read it also when the installer runs as a

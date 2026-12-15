@@ -1,14 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "tidy3d": {
+    "ling-photon": {
       "type": "stdio",
       "command": "uvx",
       "args": [
         "--from",
-        "tidy3d-mcp>=0.16.13",
-        "tidy3d-mcp"
-      ]
+        "git+https://github.com/LingCompute/plugin-marketplace.git@0f95496597a67ddb857e3bd4facb47b0a3b1ea66#subdirectory=mcp",
+        "ling-photon-mcp",
+        "--ling-prod"
+      ],
+      "env": {
+        "TIDY3D_MCP_REMOTE_URL": "https://flexagent.lingcompute.com/mcp"
+      }
     }
   }
 }

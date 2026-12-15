@@ -20,7 +20,7 @@ def build(output: Path) -> None:
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         market = Path(temp) / "marketplace"
         plugin = market / plugin_path
-        tracked = subprocess.check_output(["git", "ls-files", "-z", "--", plugin_path.as_posix()], cwd=root)
+        tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "codex"], cwd=root)
         if not tracked:
             raise RuntimeError("Build from a Git checkout of LingCompute/plugin-marketplace")
         for name in tracked.split(b"\0"):
@@ -41,9 +41,16 @@ def build(output: Path) -> None:
         wheels = plugin / "wheels"
         subprocess.run(["uv", "build", "--wheel", "--out-dir", str(wheels), str(mcp_project)], check=True)
         (wheel,) = wheels.glob("tidy3d_mcp-*.whl")
-        config = json.loads((plugin / ".mcp.json").read_text(encoding="utf-8"))
-        if config["mcpServers"]["ling-photon"]["args"][1] != f"./wheels/{wheel.name}":
-            raise ValueError("Bundled wheel differs from the plugin manifest")
+        # VS Code validates the bundled wheel before registering a local marketplace.
+        expected = "tidy3d_mcp-0.16.13+ling.1-py3-none-any.whl"
+        if wheel.name != expected:
+            raise ValueError(f"Expected {expected}, got {wheel.name}")
+        manifest = plugin / ".mcp.json"
+        config = json.loads(manifest.read_text(encoding="utf-8"))
+        config["mcpServers"]["ling-photon"]["args"] = [
+            "--from", f"./wheels/{wheel.name}", "tidy3d-mcp", "--ling-prod"
+        ]
+        manifest.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
         market.rename(output)
 
 

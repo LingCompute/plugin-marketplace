@@ -1,11 +1,10 @@
 {
-  "name": "flexcompute",
+  "name": "lingcompute-prod",
   "owner": {
-    "name": "Flexcompute",
-    "email": "support@flexcompute.com"
+    "name": "灵算"
   },
   "metadata": {
-    "description": "Flexcompute Cursor plugin marketplace",
+    "description": "LingCompute Cursor plugin marketplace",
     "version": "0.1.0"
   },
   "plugins": [
@@ -25,7 +24,7 @@
       "description": "PhotonForge PCell, layout, routing, circuit/time-domain simulation, project versioning + cloud-GUI (photonforge-server), serialization, GUI automation, LiveViewer, variation-aware yield/DFM, and documentation guidance for AI coding agents."
     },
     {
-      "name": "tidy3d",
+      "name": "ling-photon",
       "source": "./cursor/tidy3d",
       "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents."
     }

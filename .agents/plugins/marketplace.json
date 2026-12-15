@@ -1,11 +1,10 @@
 {
-  "name": "flexcompute",
+  "name": "lingcompute-prod",
   "owner": {
-    "name": "Flexcompute",
-    "email": "support@flexcompute.com"
+    "name": "灵算"
   },
   "interface": {
-    "displayName": "Flexcompute Plugins",
+    "displayName": "灵算插件",
     "category": "Productivity",
     "capabilities": [
       "Interactive",
@@ -50,7 +49,7 @@
       "category": "Productivity"
     },
     {
-      "name": "tidy3d",
+      "name": "ling-photon",
       "source": {
         "source": "local",
         "path": "./codex/tidy3d"
