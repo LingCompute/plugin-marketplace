@@ -336,7 +336,7 @@ function Assert-McpCommand {
 
 function Check-Mcps {
     if ($SelectedPlugins -contains "ling-photon") {
-        $tidy3dMcpCommand = @("uvx", "--from", "git+https://github.com/LingCompute/plugin-marketplace.git@0f95496597a67ddb857e3bd4facb47b0a3b1ea66#subdirectory=mcp", "ling-photon-mcp", "--ling-prod", "--help")
+        $tidy3dMcpCommand = @("uvx", "--from", "git+https://github.com/LingCompute/plugin-marketplace.git@f17175ad087044d0255047887c08158b9246a884#subdirectory=mcp", "ling-photon-mcp", "--ling-prod", "--help")
         Assert-McpCommand "ling-photon-mcp" $tidy3dMcpCommand
     }
     if (($SelectedPlugins -contains "photonforge") -or ($SelectedPlugins -contains "flexcompute-rf")) {

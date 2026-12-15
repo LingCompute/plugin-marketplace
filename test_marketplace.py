@@ -35,7 +35,7 @@ class MarketplaceTest(unittest.TestCase):
         runtime = read("codex/tidy3d/.mcp.json")["mcpServers"]["ling-photon"]
         source = runtime["args"][1]
         self.assertRegex(source, r"^git\+https://github\.com/LingCompute/plugin-marketplace\.git@[a-f0-9]{40}#subdirectory=mcp$")
-        self.assertEqual(runtime["env_vars"], ["LING_PROD_API_KEY"])
+        self.assertNotIn("env_vars", runtime)
         self.assertEqual(runtime["env"], {"TIDY3D_MCP_REMOTE_URL": "https://flexagent.lingcompute.com/mcp"})
         command = ["uvx", "--from", source, "ling-photon-mcp", "--ling-prod"]
         for config in ("codex/tidy3d/.mcp.json", "claude-code/tidy3d/.mcp.json",

@@ -1,6 +1,6 @@
 {
   "name": "ling-photon",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "在 Codex 中使用灵算光子助手搭建、优化和分析 Tidy3D 仿真，检索文档并预览模型。",
   "author": {
     "name": "灵算"
