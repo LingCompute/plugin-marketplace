@@ -1,0 +1,51 @@
+name: Sync Flex marketplace
+
+on:
+  schedule:
+    # Monday 08:00 in Beijing (09:00 in Tokyo).
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-flex-marketplace
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'LingCompute/plugin-marketplace' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Prepare a three-way merge without checking out upstream code
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/sync-flex-marketplace.sh
+
+      - name: Open draft pull request
+        if: steps.prepare.outputs.branch != ''
+        env:
+          # Use a repository-scoped PR writer where organization policy restricts github.token.
+          GH_TOKEN: ${{ secrets.FLEX_SYNC_PR_TOKEN || github.token }}
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+          REVISION: ${{ steps.prepare.outputs.revision }}
+        run: |
+          set -euo pipefail
+          if ! url=$(gh api "repos/$GITHUB_REPOSITORY/pulls" --method POST \
+            -f base=main -f head="$BRANCH" -F draft=true \
+            -f title="chore: sync Flex marketplace at ${REVISION:0:12}" \
+            -F body=@"$RUNNER_TEMP/sync-pr.md" --jq '.html_url'); then
+            echo "::error::PR creation failed. Check the repository's FLEX_SYNC_PR_TOKEN (Pull requests: write) and rerun."
+            echo "[Open the PR manually]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "Draft PR: $url" >> "$GITHUB_STEP_SUMMARY"
