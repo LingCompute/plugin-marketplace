@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tidy3d",
+  "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents.",
+  "version": "0.4.0",
+  "author": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com",
+    "url": "https://www.flexcompute.com/"
+  },
+  "homepage": "https://docs.flexcompute.com/projects/tidy3d/",
+  "repository": "https://github.com/flexcompute/tidy3d",
+  "keywords": [
+    "tidy3d",
+    "photonics",
+    "simulation",
+    "mcp",
+    "documentation"
+  ]
+}

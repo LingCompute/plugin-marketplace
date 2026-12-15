@@ -1,0 +1,28 @@
+{
+  "name": "lingcompute-prod",
+  "owner": {
+    "name": "灵算"
+  },
+  "interface": {
+    "displayName": "灵算插件",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ]
+  },
+  "plugins": [
+    {
+      "name": "ling-photon",
+      "source": {
+        "source": "local",
+        "path": "./codex/tidy3d"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

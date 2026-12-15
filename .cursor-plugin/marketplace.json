@@ -1,0 +1,28 @@
+{
+  "name": "flexcompute",
+  "owner": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com"
+  },
+  "metadata": {
+    "description": "Flexcompute Cursor plugin marketplace",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "flex-rf",
+      "source": "./cursor/flex-rf",
+      "description": "Flex RF and tidy3d.rf guidance for RF and microwave simulation workflows."
+    },
+    {
+      "name": "photonforge",
+      "source": "./cursor/photonforge",
+      "description": "PhotonForge PCell, layout, routing, circuit/time-domain simulation, project versioning + cloud-GUI (photonforge-server), serialization, GUI automation, LiveViewer, variation-aware yield/DFM, and documentation guidance for AI coding agents."
+    },
+    {
+      "name": "tidy3d",
+      "source": "./cursor/tidy3d",
+      "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "ling-photon",
+  "version": "0.4.1",
+  "description": "在 Codex 中检索 Tidy3D 文档，并在 VS Code 中预览本地仿真。",
+  "author": {
+    "name": "灵算"
+  },
+  "homepage": "https://www.lingcompute.com",
+  "repository": "https://github.com/flexcompute/ling",
+  "keywords": [
+    "tidy3d",
+    "photonics",
+    "simulation",
+    "mcp",
+    "documentation"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "灵算光子助手",
+    "shortDescription": "查询 Tidy3D 文档与示例，预览本地仿真。",
+    "longDescription": "按已安装的 Tidy3D 版本检索灵算文档服务。连接 VS Code 后可验证脚本并在当前窗口打开仿真。",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "developerName": "灵算",
+    "websiteURL": "https://www.lingcompute.com",
+    "defaultPrompt": [
+      "如何给波导加一个模式源？",
+      "检查当前 Tidy3D 脚本并在 VS Code 打开仿真。"
+    ],
+    "brandColor": "#00643C"
+  }
+}
