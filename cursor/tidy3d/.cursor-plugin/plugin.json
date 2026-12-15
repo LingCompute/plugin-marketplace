@@ -1,7 +1,7 @@
 {
   "name": "ling-photon",
   "displayName": "灵算光子助手",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents.",
   "author": {
     "name": "灵算"

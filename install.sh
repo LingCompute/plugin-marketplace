@@ -355,7 +355,7 @@ plugin_selected() {
 
 check_tidy3d_mcp() {
   section "Checking the Tidy3D MCP command"
-  if help_output="$(capture_no_color uvx --from 'git+https://github.com/LingCompute/plugin-marketplace.git@0f95496597a67ddb857e3bd4facb47b0a3b1ea66#subdirectory=mcp' ling-photon-mcp --ling-prod --help 2>&1)"; then
+  if help_output="$(capture_no_color uvx --from 'git+https://github.com/LingCompute/plugin-marketplace.git@f17175ad087044d0255047887c08158b9246a884#subdirectory=mcp' ling-photon-mcp --ling-prod --help 2>&1)"; then
     ok "ling-photon-mcp starts through uvx"
     return
   fi

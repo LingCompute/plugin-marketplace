@@ -243,8 +243,8 @@ I can set up Tidy3D [and PhotonForge] on this computer. I will:
    hides the Tidy3D tools.
 4. Install the Tidy3D editor extension (Flexcompute.tidy3d) and the Python
    extension (ms-python.python) in <VS Code or Cursor>.
-5. Ask you to set LING_PROD_API_KEY privately for Ling documentation.
-   Cloud simulations use a separate SDK account.
+5. Ask you to configure the Tidy3D cn profile privately for Ling documentation
+   and Ling cloud simulations if you have not already done so.
 6. Check that everything works and open a first example in the Tidy3D setup
    viewer [and a PhotonForge example in the LiveViewer]. Nothing runs in the
    cloud. No FlexCredits are used.
@@ -633,16 +633,16 @@ wizard. The older Ling wizard expects a local bundle with an MCP wheel.
 
 ## Step 8. Connect the accounts
 
-Ask the user to set `LING_PROD_API_KEY` outside chat in the environment
-that launches their agent, then restart it. The Ling documentation service
-uses only this key. Do not read or print its value. A missing key leaves
-local editor tools available. Test documentation access in Step 10b.
+Ling documentation uses only the API key saved in the Tidy3D SDK's
+`profiles/cn.toml` under `[web]`. If needed, ask the user to follow the
+[cn setup instructions](https://github.com/LingCompute/plugin-marketplace#开始使用)
+privately, then restart their agent. Do not read or print the key.
+Local editor tools work without it. Test documentation access in Step 10b.
 
-The rest of Step 8 covers the separate SDK account. Skip it for local
-preview and Ling document lookup. Before setting up cloud runs, confirm
-the user's intended SDK region and account. The following instructions
-apply only to the international service and PhotonForge. Never enter a
-Ling MCP key into the international SDK configuration.
+Skip the rest of Step 8 for Ling accounts and local preview. Confirm the
+user's intended SDK region and account before setting up cloud runs.
+The following instructions apply only to the international service and
+PhotonForge. Never enter a Ling key into the international SDK configuration.
 
 First check if the account is already connected, for example because Tidy3D
 was set up before. This command asks the Tidy3D server for zero tasks. It is
@@ -1015,8 +1015,8 @@ way.
   asks. If Codex refuses without asking, do as rule 6 of
   [Rules for every step](#rules-for-every-step) says.
 - **After the reload, the only Tidy3D tool has a name that ends in
-  `flexcompute_api_key_missing`**: set `LING_PROD_API_KEY` in the agent environment.
-  Do Step 8, then reload the agent as in Step 10a, item 4.
+  `flexcompute_api_key_missing`**: configure the Tidy3D cn profile
+  as in Step 8, then reload the agent as in Step 10a, item 4.
 - **No plugin tools appear after the reload**: check that Git and `uvx` are available to the agent. Start the agent again from a new terminal window, or
   restart the editor. Check with `uvx --version`.
 - **The viewer tools do not appear**: the editor is not open with the project

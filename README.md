@@ -55,7 +55,27 @@ curl -fsSL https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main
 
 ## 开始使用
 
-要检索灵算文档，请在启动编程助手的环境中设置 `LING_PROD_API_KEY`，值为你的灵算 API Key。请勿将密钥粘贴到对话中。
+灵算文档检索和云仿真共用 Tidy3D Python SDK 的 `cn` 配置。已在该配置中保存灵算 API Key 的用户可以直接重启编程助手。
+
+首次使用时，在已安装 Tidy3D 2.12 的终端运行以下命令，按提示输入灵算 API Key。请勿将密钥粘贴到对话中。
+
+**macOS / Linux**
+
+```sh
+export TIDY3D_CONFIG_PROFILE=cn
+export TIDY3D_WEB__API_ENDPOINT=https://tidy3d-api.lingcompute.com
+tidy3d configure
+```
+
+**Windows PowerShell**
+
+```powershell
+$env:TIDY3D_CONFIG_PROFILE = "cn"
+$env:TIDY3D_WEB__API_ENDPOINT = "https://tidy3d-api.lingcompute.com"
+tidy3d configure
+```
+
+插件只读取 SDK 配置目录下 `profiles/cn.toml` 的 `[web].apikey`。默认目录为 `~/.config/tidy3d`。若自定义了 `TIDY3D_BASE_DIR` 或 `XDG_CONFIG_HOME`，请让编程助手使用相同的环境。未配置时仍可使用本地预览。
 
 重启编程助手，打开项目并新建对话。可以先试试下面的提问。
 
@@ -65,23 +85,7 @@ curl -fsSL https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main
 
 ### 使用灵算云仿真
 
-云仿真由 Tidy3D Python SDK 提交。使用 Tidy3D 2.12 时，请在运行脚本的终端中配置灵算接口。
-
-**macOS / Linux**
-
-```sh
-export TIDY3D_CONFIG_PROFILE=cn
-export TIDY3D_WEB__API_ENDPOINT=https://tidy3d-api.lingcompute.com
-```
-
-**Windows PowerShell**
-
-```powershell
-$env:TIDY3D_CONFIG_PROFILE = "cn"
-$env:TIDY3D_WEB__API_ENDPOINT = "https://tidy3d-api.lingcompute.com"
-```
-
-按 [Tidy3D 配置指南](https://docs.flexcompute.com/projects/tidy3d/en/stable/configuration/) 配置 SDK 的 API Key。云仿真可能产生费用，提交前请确认账号和预算。
+运行仿真脚本的终端也需要设置上面的 `TIDY3D_CONFIG_PROFILE` 和 `TIDY3D_WEB__API_ENDPOINT`。详见 [Tidy3D 配置指南](https://docs.flexcompute.com/projects/tidy3d/en/stable/configuration/)。云仿真可能产生费用，提交前请确认账号和预算。
 
 ## 更新和排查问题
 
