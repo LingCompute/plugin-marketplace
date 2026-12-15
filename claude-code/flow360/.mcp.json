@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "flow360": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "flow360-mcp>=0.1.0",
+        "flow360-mcp"
+      ],
+      "alwaysLoad": true
+    }
+  }
+}

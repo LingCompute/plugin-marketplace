@@ -1,5 +1,7 @@
 # Variation-Aware Yield: Gates and Traps
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 The three blocking user gates in full, the non-negotiable numerical rules, and
 the trap catalog assembled from real studies across several device classes and
 foundries. Each rule was paid for in credits or days.

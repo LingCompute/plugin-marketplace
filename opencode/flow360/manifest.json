@@ -1,0 +1,24 @@
+{
+  "id": "flexcompute.flow360",
+  "mcps": [
+    {
+      "name": "flow360",
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "flow360-mcp>=0.1.0",
+        "flow360-mcp"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "flow360:flow360",
+      "dir": "flow360",
+      "name": "flow360",
+      "description": "Default skill for Flow360, the Flexcompute cloud CFD solver, used through its Python client. Use when learning Flow360 APIs or concepts, building or reviewing a case from geometry or an existing mesh, meshing, setting boundary conditions and solver models, or submitting or inspecting cloud resources.",
+      "autoinvoke": true
+    }
+  ]
+}

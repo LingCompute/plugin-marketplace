@@ -7,22 +7,44 @@
   "description": "Flexcompute product plugins for Tidy3D, PhotonForge, and Flex RF simulation workflows.",
   "plugins": [
     {
-      "name": "flex-rf",
-      "source": "./claude-code/flex-rf",
+      "name": "flexcompute-rf",
+      "source": "./claude-code/flexcompute-rf",
       "relevance": {
         "topic": "Flex RF",
         "signals": {
           "cli": [
-            "flex-rf"
+            "flexcompute-rf"
           ],
           "manifestDeps": [
             {
               "file": "[/\\\\]pyproject\\.toml$",
-              "pattern": "\"flex[-_.]rf(?![\\w-])"
+              "pattern": "\"flexcompute[-_.]rf(?![\\w-])"
             },
             {
               "file": "[/\\\\]requirements[^/\\\\]*\\.txt$",
-              "pattern": "(^|[\\r\\n])\\s*flex[-_.]rf(?![\\w-])"
+              "pattern": "(^|[\\r\\n])\\s*flexcompute[-_.]rf(?![\\w-])"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "flow360",
+      "source": "./claude-code/flow360",
+      "relevance": {
+        "topic": "Flow360",
+        "signals": {
+          "cli": [
+            "flow360"
+          ],
+          "manifestDeps": [
+            {
+              "file": "[/\\\\]pyproject\\.toml$",
+              "pattern": "\"flow360(?![\\w-])"
+            },
+            {
+              "file": "[/\\\\]requirements[^/\\\\]*\\.txt$",
+              "pattern": "(^|[\\r\\n])\\s*flow360(?![\\w-])"
             }
           ]
         }

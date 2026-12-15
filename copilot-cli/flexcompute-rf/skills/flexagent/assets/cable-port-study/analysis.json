@@ -1,0 +1,47 @@
+{
+  "thresholds": {
+    "window": 0.01,
+    "last_refinement": 0.005,
+    "analytic": 0.01,
+    "index": 0.01,
+    "field_overlap": 0.99
+  },
+  "families": {
+    "coax": {
+      "window": 4000,
+      "reference_window": 4500,
+      "window_error": 1.459844214073882e-10,
+      "mesh_error": 0.003492825043472524,
+      "reference_mesh_error": 0.0034928251652499506,
+      "analytic_impedance": 46.49384539815486,
+      "analytic_error": 0.0036493049358425947,
+      "index_error": 0.006246638776651325,
+      "min_field_overlap": 0.9999999999999996,
+      "qualified_modal_window": true
+    },
+    "two-wire": {
+      "window": 24000,
+      "reference_window": 32000,
+      "window_error": 0.0030042314357300185,
+      "mesh_error": 0.0030686258011818047,
+      "reference_mesh_error": 0.0030645692047704797,
+      "analytic_impedance": 105.28374539107429,
+      "analytic_error": 0.006186925397365985,
+      "index_error": 0.005149881885135876,
+      "min_field_overlap": 0.999988498077893,
+      "qualified_modal_window": true
+    },
+    "shielded-pair": {
+      "window": 8000,
+      "reference_window": 9000,
+      "window_error": 1.2676847396475702e-10,
+      "mesh_error": 0.003356823740797993,
+      "reference_mesh_error": 0.003356823630120929,
+      "analytic_impedance": null,
+      "analytic_error": null,
+      "index_error": 0.005621896400434201,
+      "min_field_overlap": 0.9999999999999991,
+      "qualified_modal_window": true
+    }
+  }
+}

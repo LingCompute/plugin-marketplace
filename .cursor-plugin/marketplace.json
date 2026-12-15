@@ -10,9 +10,14 @@
   },
   "plugins": [
     {
-      "name": "flex-rf",
-      "source": "./cursor/flex-rf",
+      "name": "flexcompute-rf",
+      "source": "./cursor/flexcompute-rf",
       "description": "Flex RF and tidy3d.rf guidance for RF and microwave simulation workflows."
+    },
+    {
+      "name": "flow360",
+      "source": "./cursor/flow360",
+      "description": "Flow360 CFD simulation, Python client, and documentation guidance for AI coding agents."
     },
     {
       "name": "photonforge",

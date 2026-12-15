@@ -1,5 +1,7 @@
 # PhotonForge PCell, Hierarchy, And Schema Patterns
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Use this reference when authoring or repairing PhotonForge component code.
 
 ## Contents
@@ -126,7 +128,9 @@ component.add("Si", pf.Rectangle(corner1=(-1, -0.25), corner2=(1, 0.25)))
 
 path = pf.Path((0, 0), width=0.5)
 path.segment((10, 0))
-path.arc(start_angle=0, end_angle=90, radius=5)
+# A 90-degree left turn. initial_angle and final_angle are positions on the arc's
+# circle, in degrees from +x: -90 -> 0 continues a path that runs along +x.
+path.arc(initial_angle=-90, final_angle=0, radius=5)  # or: path.turn(90, radius=5)
 component.add("Si", path)
 
 holes = pf.boolean([outer], [inner], "-")

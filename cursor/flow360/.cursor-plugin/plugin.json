@@ -1,0 +1,23 @@
+{
+  "name": "flow360",
+  "displayName": "Flow360",
+  "version": "0.1.0",
+  "description": "Flow360 CFD simulation, Python client, and documentation guidance for AI coding agents.",
+  "author": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com"
+  },
+  "homepage": "https://www.flexcompute.com/flow360/",
+  "repository": "https://github.com/flexcompute/Flow360",
+  "keywords": [
+    "flow360",
+    "cfd",
+    "simulation",
+    "aerodynamics",
+    "meshing",
+    "mcp",
+    "documentation"
+  ],
+  "mcpServers": "mcp.json",
+  "skills": "skills"
+}

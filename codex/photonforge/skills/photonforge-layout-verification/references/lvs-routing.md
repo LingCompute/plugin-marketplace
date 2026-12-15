@@ -1,5 +1,7 @@
 # PhotonForge LVS, Routing, And Schematic-To-Layout Patterns
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Use this reference when assembling, routing, or verifying PhotonForge layouts.
 
 ## Contents

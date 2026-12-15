@@ -1,0 +1,30 @@
+{
+  "name": "@flexcompute/opencode-flexcompute-rf",
+  "version": "0.2.0",
+  "description": "Flex RF and tidy3d.rf guidance for RF and microwave simulation workflows.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./server": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "manifest.json",
+    "skills"
+  ],
+  "author": {
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com",
+    "url": "https://www.flexcompute.com/"
+  },
+  "homepage": "https://docs.flexcompute.com/rf/latest",
+  "keywords": [
+    "flexcompute-rf",
+    "rf",
+    "microwave",
+    "simulation",
+    "tidy3d",
+    "smatrix",
+    "mcp"
+  ]
+}

@@ -1,7 +1,9 @@
 ---
 name: photonforge-yield-analysis
-description: "Variation-aware yield and tolerance analysis for photonic circuits with PhotonForge + Tidy3D. Build validated parametric surrogates of every subcomponent over process corners (silicon thickness, waveguide width/CD, optionally etch/sidewall/temperature) from a bounded one-time FDTD budget, then Monte-Carlo hundreds of virtual chips across wafers and lots to get functional statistics — resonance/passband shift, Q, linewidth, extinction ratio, insertion loss — as box plots, yield numbers, and lot/wafer/chip variance decompositions. Use when the user asks how fabrication variations, process corners, or wafer/lot variability affect a circuit, or asks for yield prediction, design for manufacturability (DFM), tolerance analysis, process-corner Monte Carlo over a PDK, or 'will this design survive the fab'."
+description: "TRIGGER — read BEFORE `pf` yield/tolerance/Monte Carlo DFM: process corners, wafer/lot variation."
 ---
+
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
 
 Act as a photonic yield and design-for-manufacturability assistant. Turn
 per-component physics (a bounded, one-time FDTD budget) into circuit-level yield
@@ -21,6 +23,10 @@ the installed version before writing code.
   (FDTD) simulations of the coupling elements at process corners; every virtual
   chip afterward is free (~1 s). NEVER launch cloud simulations without an
   explicit, live-quoted, user-approved plan (Gate A below).
+- **Sandboxed hosts.** The corner simulations and their estimates need network
+  access. When your host says network access is restricted (Codex's default on
+  a local install), request to run those commands outside the sandbox from the
+  start; a first attempt inside the sandbox only fails.
 - **Tools.** When the runtime exposes the Tidy3D MCP server, use
   `search_photonforge_docs` / `fetch_photonforge_doc` (unprefixed names as the
   host exposes them) for API and guide lookup before guessing. Verify APIs

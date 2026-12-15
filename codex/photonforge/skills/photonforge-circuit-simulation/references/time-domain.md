@@ -1,5 +1,7 @@
 # PhotonForge Circuit And Time-Domain Simulation
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 Use this reference when assembling a circuit, simulating it in the time domain, or running ring/MRM and WDM-cascade time-domain simulations. Verify exact names/signatures against the installed `photonforge` before relying on them.
 
 ## Contents

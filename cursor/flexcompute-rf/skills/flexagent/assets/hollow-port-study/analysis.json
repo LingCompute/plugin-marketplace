@@ -1,0 +1,78 @@
+{
+  "thresholds": {
+    "analytic": 0.01,
+    "window": 0.01,
+    "last_refinement": 0.005,
+    "subspace": 0.99
+  },
+  "families": {
+    "rectangular": {
+      "retained_modes": 5,
+      "mode_labels": [
+        "TE10",
+        "TE20",
+        "TE01",
+        "TE11",
+        "TM11"
+      ],
+      "selected_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_analytic_neff_error": 0.0001591389308035407,
+      "max_analytic_impedance_error": 0.00015913895818636678,
+      "min_analytic_subspace": 0.9999999986669905,
+      "mesh_neff_change": 0.0004769223275284456,
+      "mesh_impedance_change": 0.00047692274791931064,
+      "reference_mesh_neff_change": 0.00047692232751026144,
+      "reference_mesh_impedance_change": 0.00047692274792146306,
+      "window_neff_change": 3.0359972988042867e-10,
+      "window_impedance_change": 4.449129912398646e-14,
+      "candidate_neff_change": 3.0360113299123816e-10,
+      "candidate_impedance_change": 3.1814557102272496e-14,
+      "min_mesh_subspace": 0.9999999732765121,
+      "min_window_subspace": 0.9999999999999953,
+      "qualified": true
+    },
+    "circular": {
+      "retained_modes": 8,
+      "mode_labels": [
+        "TE11-cos",
+        "TE11-sin",
+        "TM01",
+        "TE21-cos",
+        "TE21-sin",
+        "TE01",
+        "TM11-cos",
+        "TM11-sin"
+      ],
+      "selected_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "max_analytic_neff_error": 0.003054428271449676,
+      "max_analytic_impedance_error": 0.003045127055246212,
+      "min_analytic_subspace": 0.9999997623960585,
+      "mesh_neff_change": 0.003711074371816912,
+      "mesh_impedance_change": 0.0036973504277952518,
+      "reference_mesh_neff_change": 0.0037110743699593275,
+      "reference_mesh_impedance_change": 0.003697350429655757,
+      "window_neff_change": 1.3636504892708042e-09,
+      "window_impedance_change": 8.007104985847825e-09,
+      "candidate_neff_change": 1.085758471087562e-09,
+      "candidate_impedance_change": 5.374901056283242e-09,
+      "min_mesh_subspace": 0.9999998002031345,
+      "min_window_subspace": 0.9999999999999256,
+      "qualified": true
+    }
+  }
+}

@@ -6,7 +6,7 @@ MARKETPLACE_NAME="flexcompute"
 
 CLIENT_MODE="prompt"
 INSTALL_UV=0
-SELECTED_PLUGINS=(tidy3d photonforge flex-rf)
+SELECTED_PLUGINS=(tidy3d photonforge flexcompute-rf flow360)
 
 usage() {
   cat <<'EOF'
@@ -16,9 +16,10 @@ Usage:
   install.sh [options]
 
 Options:
-  --plugin all|ling-photon|tidy3d|photonforge|flex-rf
-                                   Plugin set to install. Defaults to all.
-  --client prompt|auto|codex|claude|copilot|cursor|none
+  --plugin all|tidy3d|photonforge|flexcompute-rf|flex-rf|flow360[,...]
+                                   Plugins to install: one name, or a comma-separated
+                                   list such as tidy3d,photonforge. Defaults to all.
+  --client prompt|auto|codex|claude|copilot|cursor|opencode|none
                                    Client to configure. Defaults to prompt.
   --install-uv                     Install uv without prompting if uvx is missing.
   -h, --help                       Show this help.
@@ -26,7 +27,8 @@ Options:
 Examples:
   curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash
   curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --install-uv
-  bash ./install.sh --client codex --plugin ling-photon
+  curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --plugin tidy3d,photonforge
+  bash install.sh --client codex --plugin tidy3d
 EOF
 }
 
@@ -52,6 +54,20 @@ run_or_print() {
   printf '%q ' "$@"
   printf '\n'
   env NO_COLOR=1 "$@"
+}
+
+# Runs a command whose failure must not stop the setup, such as the update of a plugin that is
+# already installed: when the update fails, the installed version stays and keeps working.
+run_or_warn() {
+  local warning="$1"
+  shift
+  run_or_print "$@" || warn "$warning"
+}
+
+# FLEXCOMPUTE_MARKETPLACE_SOURCE can name a local folder (CI does). Each AI coding tool keeps its own
+# copy of a Git marketplace, and that copy stays old until the tool refreshes it.
+marketplace_is_local_folder() {
+  [[ -d "$MARKETPLACE_SOURCE" ]]
 }
 
 capture_no_color() {
@@ -82,18 +98,52 @@ confirm_yes_no() {
   done
 }
 
+# Adds one plugin to the space-separated list in the caller's `chosen`, once.
+choose_plugin() {
+  case "$chosen" in
+    *" $1 "*) ;;
+    *) chosen="$chosen$1 " ;;
+  esac
+}
+
+# Accepts one name or a comma-separated list, such as tidy3d,photonforge. A later --plugin
+# replaces an earlier one. Avoids expanding an empty array: macOS bash 3.2 rejects it under set -u.
 set_plugin_selection() {
-  case "$1" in
-    all)
-      SELECTED_PLUGINS=(tidy3d photonforge flex-rf)
-      ;;
-    ling-photon|tidy3d|photonforge|flex-rf)
-      SELECTED_PLUGINS=("$1")
-      ;;
-    *)
-      die "unknown plugin selection '$1'; expected all, ling-photon, tidy3d, photonforge, or flex-rf"
+  local value="$1"
+  local chosen=" "
+  local item
+  local -a items
+  case "$value" in
+    ''|,*|*,|*,,*)
+      die "empty plugin name in plugin selection '$value'; expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
       ;;
   esac
+  IFS=',' read -r -a items <<<"$value"
+  for item in "${items[@]}"; do
+    item="${item#"${item%%[![:space:]]*}"}"
+    item="${item%"${item##*[![:space:]]}"}"
+    case "$item" in
+      '')
+        die "empty plugin name in plugin selection '$value'; expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+        ;;
+      all)
+        choose_plugin tidy3d
+        choose_plugin photonforge
+        choose_plugin flexcompute-rf
+        choose_plugin flow360
+        ;;
+      tidy3d|photonforge|flow360)
+        choose_plugin "$item"
+        ;;
+      flexcompute-rf|flex-rf)
+        choose_plugin flexcompute-rf
+        ;;
+      *)
+        die "unknown plugin selection '$item'; expected all, tidy3d, photonforge, flexcompute-rf, flow360, or a comma-separated list such as tidy3d,photonforge"
+        ;;
+    esac
+  done
+  read -r -a SELECTED_PLUGINS <<<"$chosen"
 }
 
 parse_args() {
@@ -107,11 +157,11 @@ parse_args() {
       --client)
         [[ $# -ge 2 ]] || die "--client requires a value"
         case "$2" in
-          prompt|auto|codex|claude|copilot|cursor|none)
+          prompt|auto|codex|claude|copilot|cursor|opencode|none)
             CLIENT_MODE="$2"
             ;;
           *)
-            die "unknown client '$2'; expected prompt, auto, codex, claude, copilot, cursor, or none"
+            die "unknown client '$2'; expected prompt, auto, codex, claude, copilot, cursor, opencode, or none"
             ;;
         esac
         shift 2
@@ -220,13 +270,10 @@ EOF
 }
 
 print_intro() {
-  if plugin_selected ling-photon; then
-    section "安装灵算光子助手"
-    return
-  fi
   section "Flexcompute plugin setup"
   cat <<'EOF'
-This installs Tidy3D, PhotonForge, and Flex RF for your AI coding tool.
+This installs Flexcompute plugins for your AI coding tool: Tidy3D, PhotonForge,
+Flex RF, and Flow360 by default, or the plugins that you choose with --plugin.
 If uvx is missing, you will be asked before uv is installed.
 EOF
 
@@ -239,7 +286,7 @@ select_client_mode() {
   fi
 
   if [[ ! -r /dev/tty || ! -w /dev/tty ]]; then
-    die "no interactive terminal available; pass --client auto, --client codex, --client claude, --client copilot, --client cursor, or --client none"
+    die "no interactive terminal available; pass --client auto, --client codex, --client claude, --client copilot, --client cursor, --client opencode, or --client none"
   fi
 
   section "Choose your AI coding tool"
@@ -251,6 +298,7 @@ select_client_mode() {
     "Claude Code" \
     "GitHub Copilot CLI" \
     "Cursor" \
+    "OpenCode" \
     "Skip client setup"; do
     case "$REPLY" in
       1)
@@ -274,16 +322,20 @@ select_client_mode() {
         break
         ;;
       6)
+        CLIENT_MODE="opencode"
+        break
+        ;;
+      7)
         CLIENT_MODE="none"
         break
         ;;
       *)
-        printf 'Please enter 1, 2, 3, 4, 5, or 6.\n' > /dev/tty
+        printf 'Please enter 1, 2, 3, 4, 5, 6, or 7.\n' > /dev/tty
         ;;
     esac
   done < /dev/tty
   if [[ "$CLIENT_MODE" == "prompt" ]]; then
-    die "no selection made; pass --client auto, --client codex, --client claude, --client copilot, --client cursor, or --client none"
+    die "no selection made; pass --client auto, --client codex, --client claude, --client copilot, --client cursor, --client opencode, or --client none"
   fi
   ok "selected ${choice}"
 }
@@ -300,47 +352,73 @@ plugin_selected() {
 
 check_tidy3d_mcp() {
   section "Checking the Tidy3D MCP command"
-  if help_output="$(capture_no_color uvx --from 'tidy3d-mcp>=0.16.7' tidy3d-mcp --help 2>&1)"; then
-    ok "tidy3d-mcp >=0.16.7 starts through uvx"
+  if help_output="$(capture_no_color uvx --from 'tidy3d-mcp>=0.16.13' tidy3d-mcp --help 2>&1)"; then
+    ok "tidy3d-mcp >=0.16.13 starts through uvx"
     return
   fi
 
   printf '%s\n' "$help_output" >&2
-  die "tidy3d-mcp >=0.16.7 did not start through uvx"
+  die "tidy3d-mcp >=0.16.13 did not start through uvx"
 }
 
+# Keep these floors in step with plugins/photonforge/mcp/tidy3d-mcp.yaml and
+# plugins/flexcompute-rf/mcp/tidy3d-mcp.yaml. One check with the highest selected floor covers both.
 check_product_docs_mcp() {
   section "Checking the product documentation MCP command"
-  if help_output="$(capture_no_color uvx --from 'tidy3d-mcp>=0.16.5' tidy3d-mcp --help 2>&1)"; then
-    ok "tidy3d-mcp starts through uvx"
+  local floor='0.16.5'
+  if plugin_selected flexcompute-rf; then
+    floor='0.16.11'
+  fi
+  if help_output="$(capture_no_color uvx --from "tidy3d-mcp>=${floor}" tidy3d-mcp --help 2>&1)"; then
+    ok "tidy3d-mcp >=${floor} starts through uvx"
     return
   fi
 
   printf '%s\n' "$help_output" >&2
-  die "tidy3d-mcp did not start through uvx"
+  die "tidy3d-mcp >=${floor} did not start through uvx"
+}
+
+# Keep these arguments in step with plugins/flow360/mcp/flow360.yaml.
+check_flow360_mcp() {
+  section "Checking the Flow360 MCP command"
+  if help_output="$(capture_no_color uvx --from 'flow360-mcp>=0.1.0' flow360-mcp --help 2>&1)"; then
+    ok "flow360-mcp starts through uvx"
+  else
+    printf '%s\n' "$help_output" >&2
+    die "flow360-mcp did not start through uvx"
+  fi
+
+  # Without a key, flow360-mcp serves only a tool that tells the agent how to set one.
+  if [[ -n "${FLOW360_APIKEY:-}" || -n "${SIMCLOUD_APIKEY:-}" ]] || grep -qs '^[[:space:]]*apikey[[:space:]]*=' "$HOME/.flow360/config.toml"; then
+    ok "Flow360 API key found"
+  else
+    warn "no Flow360 API key found; the Flow360 MCP tools work after you run 'flow360 login' (or 'uvx flow360 login' without the Flow360 client)"
+  fi
 }
 
 check_mcps() {
-  if plugin_selected tidy3d && [[ "$CLIENT_MODE" != codex ]]; then
+  if plugin_selected tidy3d; then
     check_tidy3d_mcp
   fi
-  if plugin_selected photonforge || plugin_selected flex-rf; then
+  if plugin_selected photonforge || plugin_selected flexcompute-rf; then
     check_product_docs_mcp
+  fi
+  if plugin_selected flow360; then
+    check_flow360_mcp
   fi
 }
 
 client_marketplace_installed() {
   local client="$1"
-  local marketplace_name="${2:-$MARKETPLACE_NAME}"
   local marketplaces
   marketplaces="$(capture_no_color "$client" plugin marketplace list 2>/dev/null)" || return 1
-  grep -Eq "(^|[[:space:]])${marketplace_name}($|[[:space:]])" <<<"$marketplaces"
+  grep -Eq "(^|[[:space:]])${MARKETPLACE_NAME}($|[[:space:]])" <<<"$marketplaces"
 }
 
 client_plugin_state() {
   local client="$1"
   local plugin="$2"
-  local selector="${plugin}@${3:-$MARKETPLACE_NAME}"
+  local selector="${plugin}@${MARKETPLACE_NAME}"
 
   case "$client" in
     codex)
@@ -417,51 +495,95 @@ install_codex() {
 
   section "Configuring Codex"
 
-  local plugin market source package_dir wheel mcp_project
+  if client_marketplace_installed codex; then
+    ok "Codex marketplace '${MARKETPLACE_NAME}' is already configured"
+    # The upgrade refreshes Codex's copy of the marketplace and updates the plugins installed from it.
+    # Codex refuses it for a local folder: "not configured as a Git marketplace".
+    if ! marketplace_is_local_folder; then
+      run_or_warn "could not refresh the Codex marketplace '${MARKETPLACE_NAME}'; installed plugins keep their current versions. Run 'codex plugin marketplace upgrade ${MARKETPLACE_NAME}' later." \
+        codex plugin marketplace upgrade "$MARKETPLACE_NAME"
+    fi
+  else
+    run_or_print codex plugin marketplace add "$MARKETPLACE_SOURCE"
+  fi
+
   for plugin in "${SELECTED_PLUGINS[@]}"; do
-    market=$MARKETPLACE_NAME
-    source=$MARKETPLACE_SOURCE
-    if [[ "$plugin" == tidy3d || "$plugin" == ling-photon ]]; then
-      plugin=ling-photon
-      if [[ "$(client_plugin_state codex ling-photon lingcompute)" == enabled ]]; then
-        die "Disable the retired ling-photon@lingcompute plugin before installing the production plugin."
-      fi
-      market=lingcompute-prod
-      source=${LING_CODEX_MARKETPLACE_SOURCE:-}
-      if [[ -z "$source" ]]; then
-        [[ -n "${BASH_SOURCE[0]:-}" ]] || die "Run the installer from the local Ling marketplace or set LING_CODEX_MARKETPLACE_SOURCE."
-        source=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-      fi
-      if [[ -d "$source" ]]; then
-        package_dir="$source/codex/tidy3d"
-        wheel="$package_dir/wheels/tidy3d_mcp-0.16.13+ling.1-py3-none-any.whl"
-        mcp_project=${LING_MCP_PROJECT:-"$source/../flexagent/tidy3d-mcp"}
-        if [[ -n "${LING_MCP_PROJECT:-}" || -d "$mcp_project" ]]; then
-          run_or_print uv build --wheel --out-dir "$package_dir/wheels" "$mcp_project"
-        fi
-        [[ -f "$wheel" ]] || die "Missing $wheel. Set LING_MCP_PROJECT to Ling's ai/flexagent/tidy3d-mcp directory or use a prepared marketplace."
-      fi
-    fi
-    if ! client_marketplace_installed codex "$market"; then
-      run_or_print codex plugin marketplace add "$source"
-    fi
-    case "$(client_plugin_state codex "$plugin" "$market")" in
+    case "$(client_plugin_state codex "$plugin")" in
       enabled)
-        ok "Codex plugin ${plugin}@${market} is already installed and enabled"
+        ok "Codex plugin ${plugin}@${MARKETPLACE_NAME} is already installed and enabled"
         continue
         ;;
       installed)
-        die "Codex plugin ${plugin}@${market} is installed but not enabled. Codex does not expose an enable command; remove and re-add this plugin manually, then rerun this installer."
+        die "Codex plugin ${plugin}@${MARKETPLACE_NAME} is installed but not enabled. Codex does not expose an enable command; remove and re-add this plugin manually, then rerun this installer."
         ;;
       missing)
         ;;
       *)
-        die "could not determine Codex plugin state for ${plugin}@${market}"
+        die "could not determine Codex plugin state for ${plugin}@${MARKETPLACE_NAME}"
         ;;
     esac
 
-    run_or_print codex plugin add "${plugin}@${market}"
+    run_or_print codex plugin add "${plugin}@${MARKETPLACE_NAME}"
   done
+
+  if plugin_selected tidy3d; then
+    write_codex_autodesign_rules
+  fi
+}
+
+# Recording an autodesign budget approves paid Tidy3D cloud jobs. The skill asks the user in the
+# chat; this Codex rule makes Codex ask too, before the command runs. A plugin cannot ship Codex
+# rules, so the installer writes them. They are the rules of the Tidy3D devbox image.
+write_codex_autodesign_rules() {
+  local rules_dir="${CODEX_HOME:-$HOME/.codex}/rules"
+  local rules_file="${rules_dir}/flexcompute-autodesign.rules"
+  printf '+ write %q\n' "$rules_file"
+  mkdir -p "$rules_dir"
+  cat > "$rules_file" <<'RULES'
+# Written by the Flexcompute plugin installer and rewritten on every run.
+# Recording an autodesign cloud budget is the user's one consent to paid
+# Tidy3D jobs, so Codex asks before it runs.
+prefix_rule(
+    pattern = ["uv", "run", "--isolated", "--no-env-file", "--project", ".", "python", "-B", ["scripts/orchestrate.py", "orchestrate.py"], "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = [
+        "uv run --isolated --no-env-file --project . python -B scripts/orchestrate.py approve-budget --run-id r1 --experiments 2 --exploration-per-experiment 1 --confirm-total-cloud-jobs 4",
+        "uv run --isolated --no-env-file --project . python -B orchestrate.py approve-budget --run-id r1 --experiments 2 --exploration-per-experiment 1 --confirm-total-cloud-jobs 4",
+    ],
+    not_match = [
+        "uv run --isolated --no-env-file --project . python -B scripts/orchestrate.py log 1 --run-id r1",
+        "uv run --isolated --no-env-file --project . python -B orchestrate.py log 1 --run-id r1",
+    ],
+)
+prefix_rule(
+    pattern = ["uv", "run", "--project", ".", "python", "orchestrate.py", "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = ["uv run --project . python orchestrate.py approve-budget --run-id r1"],
+)
+prefix_rule(
+    pattern = [["python", "python3"], ["scripts/orchestrate.py", "orchestrate.py"], "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = ["python3 orchestrate.py approve-budget --run-id r1", "python3 scripts/orchestrate.py approve-budget --run-id r1"],
+)
+prefix_rule(
+    pattern = [["python", "python3"], "-B", ["scripts/orchestrate.py", "orchestrate.py"], "approve-budget"],
+    decision = "prompt",
+    justification = "Recording an autodesign budget approves paid Tidy3D cloud jobs; the user confirms it.",
+    match = ["python -B orchestrate.py approve-budget --run-id r1", "python -B scripts/orchestrate.py approve-budget --run-id r1"],
+)
+RULES
+  ok "Codex asks before an autodesign budget is recorded (${rules_file})"
+}
+
+# An installed plugin keeps its version until it is updated. The update installs the marketplace's
+# newest version, or says that the plugin already has it. Claude Code loads it at its next start.
+update_claude_plugin() {
+  local selector="$1@${MARKETPLACE_NAME}"
+  run_or_warn "could not update Claude plugin ${selector}; it keeps its current version. Run 'claude plugin update ${selector}' later." \
+    claude plugin update "$selector"
 }
 
 install_claude() {
@@ -473,6 +595,10 @@ install_claude() {
 
   if client_marketplace_installed claude; then
     ok "Claude marketplace '${MARKETPLACE_NAME}' is already configured"
+    # Claude Code does not refresh this marketplace by itself. Without the refresh, the plugin updates
+    # below find no newer version.
+    run_or_warn "could not refresh the Claude marketplace '${MARKETPLACE_NAME}'; installed plugins keep their current versions. Run 'claude plugin marketplace update ${MARKETPLACE_NAME}' later." \
+      claude plugin marketplace update "$MARKETPLACE_NAME"
   else
     run_or_print claude plugin marketplace add "$MARKETPLACE_SOURCE"
   fi
@@ -481,6 +607,8 @@ install_claude() {
     warn "node is not available to inspect Claude plugin state; installing selected Claude plugins without a state precheck"
     for plugin in "${SELECTED_PLUGINS[@]}"; do
       run_or_print claude plugin install "${plugin}@${MARKETPLACE_NAME}"
+      # For a plugin that was already installed, the install changes nothing; the update does.
+      update_claude_plugin "$plugin"
     done
     return 0
   fi
@@ -489,10 +617,12 @@ install_claude() {
     case "$(client_plugin_state claude "$plugin")" in
       enabled)
         ok "Claude plugin ${plugin}@${MARKETPLACE_NAME} is already installed and enabled"
+        update_claude_plugin "$plugin"
         ;;
       installed)
         warn "Claude plugin ${plugin}@${MARKETPLACE_NAME} is installed but disabled; enabling"
         run_or_print claude plugin enable "${plugin}@${MARKETPLACE_NAME}"
+        update_claude_plugin "$plugin"
         ;;
       missing)
         run_or_print claude plugin install "${plugin}@${MARKETPLACE_NAME}"
@@ -504,9 +634,28 @@ install_claude() {
   done
 }
 
+# GitHub Copilot CLI prints its version on the first line: "GitHub Copilot CLI 1.0.116." (1.0 and newer) or
+# "0.0.394" (older). Other programs are named copilot too. VS Code and its Copilot Chat extension can put a
+# launcher on PATH that only offers to install GitHub Copilot CLI and prints no version; it can wait for a y/N
+# answer, so it gets no input here. AWS Copilot CLI prints "copilot version: v1.34.0".
+copilot_cli_works() {
+  local version_output
+  local version_pattern='^(GitHub Copilot CLI )?[0-9]+\.[0-9]+\.[0-9]+'
+  version_output="$(capture_no_color copilot --version </dev/null 2>/dev/null)" || return 1
+  [[ "${version_output%%$'\n'*}" =~ $version_pattern ]]
+}
+
 install_copilot() {
-  if ! command -v copilot >/dev/null 2>&1; then
+  local copilot_path
+  copilot_path="$(command -v copilot 2>/dev/null)" || copilot_path=""
+  if [[ -z "$copilot_path" ]]; then
     [[ "$CLIENT_MODE" == "copilot" ]] && die "GitHub Copilot CLI not found; install GitHub Copilot CLI or choose --client auto"
+    return 0
+  fi
+  if ! copilot_cli_works; then
+    local not_cli="${copilot_path} is not GitHub Copilot CLI: 'copilot --version' printed no GitHub Copilot CLI version"
+    [[ "$CLIENT_MODE" == "copilot" ]] && die "${not_cli}. Install GitHub Copilot CLI or choose --client auto"
+    ok "GitHub Copilot CLI skipped: ${not_cli}"
     return 0
   fi
 
@@ -514,6 +663,10 @@ install_copilot() {
 
   if client_marketplace_installed copilot; then
     ok "Copilot marketplace '${MARKETPLACE_NAME}' is already configured"
+    # Refreshes Copilot's catalog of the marketplace, the list of plugins it offers. The plugin updates
+    # below read each plugin's source themselves.
+    run_or_warn "could not refresh the Copilot marketplace '${MARKETPLACE_NAME}'. Run 'copilot plugin marketplace update ${MARKETPLACE_NAME}' later." \
+      copilot plugin marketplace update "$MARKETPLACE_NAME"
   else
     run_or_print copilot plugin marketplace add "$MARKETPLACE_SOURCE"
   fi
@@ -522,6 +675,8 @@ install_copilot() {
     case "$(client_plugin_state copilot "$plugin")" in
       installed|enabled)
         ok "Copilot plugin ${plugin}@${MARKETPLACE_NAME} is already installed"
+        run_or_warn "could not update Copilot plugin ${plugin}@${MARKETPLACE_NAME}; it keeps its current version. Run 'copilot plugin update ${plugin}@${MARKETPLACE_NAME}' later." \
+          copilot plugin update "${plugin}@${MARKETPLACE_NAME}"
         ;;
       missing)
         run_or_print copilot plugin install "${plugin}@${MARKETPLACE_NAME}"
@@ -550,6 +705,15 @@ cursor_add_plugin_source() {
   esac
 }
 
+# The installer only prints Cursor's /add-plugin command, so in auto mode it looks for signs of Cursor and runs
+# nothing: in WSL, the cursor command of Windows Cursor downloads Cursor's WSL server before it answers.
+# ~/.cursor holds the settings of the Cursor editor and of the Cursor CLI (cursor-agent); ~/.cursor-server is
+# the server that a Cursor window uses on a WSL or remote machine.
+cursor_found() {
+  command -v cursor >/dev/null 2>&1 || command -v cursor-agent >/dev/null 2>&1 \
+    || [[ -d "$HOME/.cursor" || -d "$HOME/.cursor-server" ]]
+}
+
 install_cursor() {
   section "Configuring Cursor"
   local source
@@ -561,6 +725,124 @@ Cursor installs plugins from inside Cursor Agent chat. Open Cursor and run:
 
 Then select or enable these plugins when Cursor prompts: ${SELECTED_PLUGINS[*]}.
 EOF
+}
+
+# OpenCode 2.x prints "opencode v2.4.5" on the first line of `opencode --version`.
+# Older 1.x installs print bare semver (e.g. "1.3.9") and do not support V2 native plugins.
+# OpenCode 2.0.x used Skill.Info.fields.location instead of Skill.Info.fields.path, and 3.x is
+# unproven, so require OpenCode 2.1 or newer within 2.x.
+OPENCODE_VERSION_ERROR=""
+opencode_v2_works() {
+  local opencode_path="$1"
+  local version_output first_line major minor
+  local v2_pattern='^opencode[[:space:]]+v?([0-9]+)\.([0-9]+)\.[0-9]+([-.+][0-9A-Za-z.-]+)?[[:space:]]*$'
+  local v1_pattern='^v?[01]\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?[[:space:]]*$'
+  OPENCODE_VERSION_ERROR=""
+  if ! version_output="$(capture_no_color opencode --version </dev/null 2>/dev/null)"; then
+    OPENCODE_VERSION_ERROR="${opencode_path} is not OpenCode 2.x: 'opencode --version' failed"
+    return 1
+  fi
+  first_line="${version_output%%$'\n'*}"
+  first_line="${first_line%$'\r'}"
+  if [[ "$first_line" =~ $v2_pattern ]]; then
+    major=$((10#${BASH_REMATCH[1]}))
+    minor=$((10#${BASH_REMATCH[2]}))
+    if (( major != 2 || minor < 1 )); then
+      OPENCODE_VERSION_ERROR="${opencode_path} is OpenCode ${first_line}; OpenCode 2.1 or newer (2.x) is required"
+      return 1
+    fi
+    return 0
+  fi
+  if [[ "$first_line" =~ $v1_pattern ]]; then
+    OPENCODE_VERSION_ERROR="${opencode_path} is OpenCode ${first_line}; OpenCode 2.1 or newer (2.x) is required"
+    return 1
+  fi
+  OPENCODE_VERSION_ERROR="${opencode_path} is not OpenCode 2.x: 'opencode --version' printed no OpenCode version"
+  return 1
+}
+
+opencode_percent_encode_path() {
+  local encoded="$1"
+  encoded="${encoded//\%/%25}"
+  encoded="${encoded//#/%23}"
+  encoded="${encoded//\?/%3F}"
+  printf '%s\n' "$encoded"
+}
+
+opencode_plugin_spec() {
+  local plugin="$1"
+  local source="$MARKETPLACE_SOURCE"
+  local base abs_path normalized
+
+  case "$source" in
+    github:*|git+*|git://*|*@*:*)
+      base="$source"
+      ;;
+    https://*|http://*|ssh://*|file://*)
+      base="git+${source}"
+      ;;
+    /*|./*|../*)
+      abs_path="$source"
+      if [[ -d "$source" ]]; then
+        abs_path="$(cd "$source" && pwd)"
+      fi
+      abs_path="${abs_path%/}"
+      abs_path="$(opencode_percent_encode_path "$abs_path")"
+      base="git+file://${abs_path}"
+      ;;
+    [A-Za-z]:/*|[A-Za-z]:\\*)
+      normalized="${source//\\//}"
+      normalized="${normalized%/}"
+      normalized="$(opencode_percent_encode_path "$normalized")"
+      base="git+file:///${normalized}"
+      ;;
+    */*/*)
+      if [[ -d "$source" ]]; then
+        abs_path="$(cd "$source" && pwd)"
+        abs_path="${abs_path%/}"
+        abs_path="$(opencode_percent_encode_path "$abs_path")"
+        base="git+file://${abs_path}"
+      else
+        base="$source"
+      fi
+      ;;
+    */*)
+      base="github:${source}"
+      ;;
+    *)
+      base="$source"
+      ;;
+  esac
+
+  if [[ "$base" == *"#"* ]]; then
+    printf '%s::path:opencode/%s\n' "$base" "$plugin"
+  else
+    printf '%s#main::path:opencode/%s\n' "$base" "$plugin"
+  fi
+}
+
+install_opencode() {
+  local opencode_path
+  opencode_path="$(command -v opencode 2>/dev/null)" || opencode_path=""
+  if [[ -z "$opencode_path" ]]; then
+    [[ "$CLIENT_MODE" == "opencode" ]] && die "OpenCode CLI not found; install OpenCode 2.1 or newer (2.x) or choose --client auto"
+    return 0
+  fi
+  if ! opencode_v2_works "$opencode_path"; then
+    [[ "$CLIENT_MODE" == "opencode" ]] && die "${OPENCODE_VERSION_ERROR}. Install OpenCode 2.1 or newer (2.x) or choose --client auto"
+    ok "OpenCode skipped: ${OPENCODE_VERSION_ERROR}"
+    return 0
+  fi
+  if [[ "$MARKETPLACE_SOURCE" == *"::path:"* ]]; then
+    die "FLEXCOMPUTE_MARKETPLACE_SOURCE must name a marketplace repository, not a '::path:' plugin subpath: ${MARKETPLACE_SOURCE}"
+  fi
+
+  section "Configuring OpenCode"
+  local plugin spec
+  for plugin in "${SELECTED_PLUGINS[@]}"; do
+    spec="$(opencode_plugin_spec "$plugin")"
+    run_or_print opencode plugin add "$spec"
+  done
 }
 
 configure_clients() {
@@ -581,11 +863,17 @@ configure_clients() {
     cursor)
       install_cursor
       ;;
+    opencode)
+      install_opencode
+      ;;
     auto)
       install_codex
       install_claude
       install_copilot
-      install_cursor
+      install_opencode
+      if cursor_found; then
+        install_cursor
+      fi
       ;;
   esac
 }
@@ -602,6 +890,8 @@ Claude Code can also reload in-session with:
 Codex users can run /plugins in a new session to confirm the installed plugins.
 
 Cursor users can rerun /add-plugin in Agent chat after updates.
+
+OpenCode users can run opencode reload (or restart OpenCode) and opencode plugin list to confirm installed plugins.
 EOF
 }
 
@@ -611,11 +901,8 @@ main() {
   print_intro
 
   ensure_uvx
-  select_client_mode
-  if plugin_selected ling-photon && [[ "$CLIENT_MODE" != codex ]]; then
-    die "ling-photon requires --client codex"
-  fi
   check_mcps
+  select_client_mode
   configure_clients
   print_reload_guidance
 

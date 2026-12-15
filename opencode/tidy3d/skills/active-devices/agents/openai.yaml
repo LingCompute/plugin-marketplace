@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tidy3D Active Devices"
+  short_description: "Heaters, modulators and photodetectors in Tidy3D"
+  default_prompt: "Use $active-devices to build and analyze this active photonic device with Tidy3D."

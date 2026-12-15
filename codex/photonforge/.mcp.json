@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "tidy3d": {
+    "photonforge": {
       "command": "uvx",
       "args": [
         "--from",

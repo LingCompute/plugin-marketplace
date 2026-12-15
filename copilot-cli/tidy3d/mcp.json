@@ -6,7 +6,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "tidy3d-mcp>=0.16.7",
+        "tidy3d-mcp>=0.16.13",
         "tidy3d-mcp"
       ]
     }

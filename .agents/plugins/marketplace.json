@@ -1,10 +1,11 @@
 {
-  "name": "lingcompute-prod",
+  "name": "flexcompute",
   "owner": {
-    "name": "灵算"
+    "name": "Flexcompute",
+    "email": "support@flexcompute.com"
   },
   "interface": {
-    "displayName": "灵算插件",
+    "displayName": "Flexcompute Plugins",
     "category": "Productivity",
     "capabilities": [
       "Interactive",
@@ -13,7 +14,43 @@
   },
   "plugins": [
     {
-      "name": "ling-photon",
+      "name": "flexcompute-rf",
+      "source": {
+        "source": "local",
+        "path": "./codex/flexcompute-rf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "flow360",
+      "source": {
+        "source": "local",
+        "path": "./codex/flow360"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "photonforge",
+      "source": {
+        "source": "local",
+        "path": "./codex/photonforge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "tidy3d",
       "source": {
         "source": "local",
         "path": "./codex/tidy3d"

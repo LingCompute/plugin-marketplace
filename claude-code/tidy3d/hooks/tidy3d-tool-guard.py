@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""PreToolUse guard: a Tidy3D MCP tool name typed into Bash is redirected to the real tool.
+"""PreToolUse guard: a Tidy3D MCP tool name typed into Bash is redirected to the real tool, and
+recording an autodesign budget waits for the user's confirmation.
 
 Smaller models occasionally read a deferred-tool lookup that returns no text as "the tool does not
 exist", then run the tool name as a shell command or import a client module that was never shipped.
@@ -9,6 +10,21 @@ passes through untouched.
 Deliberately conservative about *where* it matches. Blocking a command the model was allowed to run
 is worse than missing one it was not: a mention inside a comment, a grep pattern, an echoed string
 or a heredoc body is discussion, not execution, so only an execution or import position counts.
+
+Recording an autodesign budget (`orchestrate.py approve-budget`) approves paid cloud jobs. The skill
+asks the user in the chat first; this guard also asks Claude Code to confirm the command, so a
+skipped chat question cannot approve a budget. Here the opposite trade-off holds: a confirmation
+the user did not need costs one click, a missed one costs FlexCredits, so the whole command is read,
+quotes included.
+
+Cursor runs the same script as a `beforeShellExecution` hook. Its input names that event and
+carries the shell command at the top level, and its answer is a flat `permission` object. Cursor
+enforces "ask" there, but not in `preToolUse`, so the Claude Code answer above would not protect a
+Cursor user. Only the budget question applies to Cursor: the tool-name correction describes Claude
+Code's ToolSearch flow. Cursor's matcher already limits the hook to commands that mention
+`approve-budget`, and the hook answers "ask" for every one of them, never "allow": other spellings
+still record a budget (a renamed copy of the script, the script run through `python -c`), and
+Cursor's documentation does not say whether "allow" also skips the user's own approval.
 
 Kept to syntax an old interpreter accepts. The installer guarantees `uv`, not a particular Python,
 and a guard that fails to start silently removes the safeguard on every Bash call.
@@ -28,6 +44,12 @@ FAKE_CLIENT_IMPORT = re.compile(
     r"(?:^|[;&|(`]|\$\(|\bimport\s+|\bfrom\s+)\s*tidy3d_mcp_client\b"
 )
 FAKE_HELPER_CALL = re.compile(r"(?:^|[;&|(`=]|\$\()\s*call_mcp_tool\s*\(")
+
+BUDGET_APPROVAL = re.compile(r"orchestrate\.py['\"]?\s+['\"]?approve-budget\b")
+BUDGET_RUN_ID = re.compile(r"--run-id(?:=|\s+)['\"]?([^\s'\"]+)")
+BUDGET_TOTAL = re.compile(r"--confirm-total-cloud-jobs(?:=|\s+)['\"]?(\d+)")
+# The `hook_event_name` Cursor sends to a shell hook; Claude Code sends "PreToolUse".
+CURSOR_SHELL_EVENT = "beforeShellExecution"
 
 HEREDOC_START = re.compile(r"<<-?\s*['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?")
 PYTHON_INLINE_CODE = re.compile(
@@ -96,17 +118,67 @@ def verdict(command: str) -> Optional[str]:
     return None
 
 
+def budget_confirmation(command: str) -> Optional[str]:
+    """Return the reason to show when a command records an autodesign budget, or None."""
+    if not BUDGET_APPROVAL.search(command):
+        return None
+    run_id = BUDGET_RUN_ID.search(command)
+    total = BUDGET_TOTAL.search(command)
+    budget = "the cloud budget"
+    if run_id:
+        budget += " of autodesign run {0}".format(run_id.group(1))
+    if total:
+        budget += ": up to {0} cloud jobs".format(total.group(1))
+    return (
+        "Tidy3D: this records {0}, which approves paid Tidy3D cloud jobs. Allow it only if you "
+        "agreed to these numbers in the chat."
+    ).format(budget)
+
+
+def cursor_shell_decision(command: str) -> dict:
+    """Return Cursor's `beforeShellExecution` answer: always "ask", naming the budget if it can."""
+    reason = budget_confirmation(command)
+    if reason is None:
+        reason = (
+            "Tidy3D: this command may record an autodesign budget, which approves paid Tidy3D "
+            "cloud jobs. Allow it only if it records no budget, or if you agreed to the budget "
+            "in the chat."
+        )
+    return {
+        "permission": "ask",
+        "user_message": reason,
+        "agent_message": (
+            "Recording an autodesign budget needs the user's confirmation in Cursor. If this "
+            "command did not run, stop and ask the user; never record the budget another way."
+        ),
+    }
+
+
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
         return 0
-    command = (payload.get("tool_input") or {}).get("command", "")
-    message = verdict(command if isinstance(command, str) else "")
-    if message is None:
+    if isinstance(payload, dict) and payload.get("hook_event_name") == CURSOR_SHELL_EVENT:
+        command = payload.get("command", "")
+        command = command if isinstance(command, str) else ""
+        sys.stdout.write(json.dumps(cursor_shell_decision(command)) + "\n")
         return 0
-    sys.stderr.write(message + "\n")
-    return 2
+    command = (payload.get("tool_input") or {}).get("command", "")
+    command = command if isinstance(command, str) else ""
+    message = verdict(command)
+    if message is not None:
+        sys.stderr.write(message + "\n")
+        return 2
+    reason = budget_confirmation(command)
+    if reason is not None:
+        decision = {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "ask",
+            "permissionDecisionReason": reason,
+        }
+        sys.stdout.write(json.dumps({"hookSpecificOutput": decision}) + "\n")
+    return 0
 
 
 if __name__ == "__main__":

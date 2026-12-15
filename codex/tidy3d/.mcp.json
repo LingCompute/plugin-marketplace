@@ -1,19 +1,11 @@
 {
   "mcpServers": {
-    "ling-photon": {
+    "tidy3d": {
       "command": "uvx",
       "args": [
         "--from",
-        "./wheels/tidy3d_mcp-0.16.13+ling.1-py3-none-any.whl",
-        "tidy3d-mcp",
-        "--ling-prod"
-      ],
-      "cwd": ".",
-      "env": {
-        "TIDY3D_MCP_REMOTE_URL": "https://flexagent.lingcompute.com/mcp"
-      },
-      "env_vars": [
-        "LING_PROD_API_KEY"
+        "tidy3d-mcp>=0.16.13",
+        "tidy3d-mcp"
       ]
     }
   }

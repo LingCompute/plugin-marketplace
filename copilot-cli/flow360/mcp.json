@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "flow360": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "flow360-mcp>=0.1.0",
+        "flow360-mcp"
+      ]
+    }
+  }
+}

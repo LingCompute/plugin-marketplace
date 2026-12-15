@@ -1,7 +1,9 @@
 ---
 name: photonforge-project-versioning
-description: "Version-control PhotonForge projects and use the API that creates and edits projects you can open, edit, and simulate in the browser GUI. Set up photonforge-server so the cloud GUI runs the user's own Python locally (recomputing their parametric components at new parameters and submitting their simulations); create and load projects, snapshot immutable versions and named tags, import PDK libraries, share with a team, and back a GUI schematic with a custom component so a teammate can open a link and click Run. This is the PhotonForge project and collaboration layer, also called PDA (Photonic Design Automation), used through `photonforge.pda` and the `photonforge-server` command. Use when the user runs photonforge-server, connects the cloud GUI to local Python, calls photonforge.pda, versions/tags/shares a project, seeds a PDK library, or hits a GUI recompute error such as 'No module named' or 'has no active model'."
+description: "Cloud projects (photonforge.pda, photonforge-server): link GUI/Python, version/share, recompute errors."
 ---
+
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
 
 Act as a PhotonForge project-versioning and cloud-GUI assistant. This is the
 layer that stores PhotonForge designs as version-controlled, shareable cloud

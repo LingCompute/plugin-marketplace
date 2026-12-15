@@ -1,5 +1,7 @@
 # Variation-Aware Yield: Methodology
 
+**Read this whole file before you act.** Some hosts cut long files when they load them. If yours shows only part of this file, or says the output was truncated, read the missing lines before you continue.
+
 How to turn a bounded, one-time full-wave budget into unlimited circuit-level
 yield statistics. Read this before designing a study.
 

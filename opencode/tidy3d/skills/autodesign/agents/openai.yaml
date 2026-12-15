@@ -1,0 +1,7 @@
+interface:
+  display_name: "Autonomous Design"
+  short_description: "Budgeted autonomous Tidy3D design loops"
+  default_prompt: "Use $autodesign to set up a bounded autonomous photonic-design loop."
+
+policy:
+  allow_implicit_invocation: true
