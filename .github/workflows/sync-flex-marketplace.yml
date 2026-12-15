@@ -8,7 +8,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  pull-requests: read
 
 concurrency:
   group: sync-flex-marketplace
@@ -31,21 +31,38 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/sync-flex-marketplace.sh
 
-      - name: Open draft pull request
+      - name: Report missing GitHub App configuration
+        if: github.event_name == 'workflow_dispatch' && vars.FLEX_SYNC_APP_CLIENT_ID == ''
+        run: echo "::warning::FLEX_SYNC_APP_CLIENT_ID is missing. Automatic PR creation is not configured."
+
+      # Manual runs can verify the installation even when Flex has no new commits.
+      - name: Create a GitHub App token for this repository
+        id: app
+        if: steps.prepare.outputs.branch != '' || (github.event_name == 'workflow_dispatch' && vars.FLEX_SYNC_APP_CLIENT_ID != '')
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.FLEX_SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.FLEX_SYNC_APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+
+      - name: Open draft pull request as the GitHub App
         if: steps.prepare.outputs.branch != ''
         env:
-          # Use a repository-scoped PR writer where organization policy restricts github.token.
-          GH_TOKEN: ${{ secrets.FLEX_SYNC_PR_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           BRANCH: ${{ steps.prepare.outputs.branch }}
           REVISION: ${{ steps.prepare.outputs.revision }}
         run: |
           set -euo pipefail
-          if ! url=$(gh api "repos/$GITHUB_REPOSITORY/pulls" --method POST \
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pulls" --method POST \
             -f base=main -f head="$BRANCH" -F draft=true \
             -f title="chore: sync Flex marketplace at ${REVISION:0:12}" \
-            -F body=@"$RUNNER_TEMP/sync-pr.md" --jq '.html_url'); then
-            echo "::error::PR creation failed. Check the repository's FLEX_SYNC_PR_TOKEN (Pull requests: write) and rerun."
-            echo "[Open the PR manually]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1)" >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+            -F body=@"$RUNNER_TEMP/sync-pr.md" --jq '.html_url')
           echo "Draft PR: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report how to recover the prepared branch
+        if: failure() && steps.prepare.outputs.branch != ''
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+        run: |
+          echo "::error::Check the GitHub App installation, Pull requests write permission, FLEX_SYNC_APP_CLIENT_ID and FLEX_SYNC_APP_PRIVATE_KEY, then rerun."
+          echo "[Open the PR manually]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1)" >> "$GITHUB_STEP_SUMMARY"
