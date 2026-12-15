@@ -364,12 +364,12 @@ function Install-Codex {
             }
             if (Test-Path -LiteralPath $source -PathType Container) {
                 $wheels = Join-Path $source "codex/tidy3d/wheels"
-                $mcpProject = Join-Path $source "../flexagent/tidy3d-mcp"
-                if (Test-Path -LiteralPath $mcpProject -PathType Container) {
+                $mcpProject = if ($env:LING_MCP_PROJECT) { $env:LING_MCP_PROJECT } else { Join-Path $source "../flexagent/tidy3d-mcp" }
+                if ($env:LING_MCP_PROJECT -or (Test-Path -LiteralPath $mcpProject -PathType Container)) {
                     Invoke-CommandOrPrint @("uv", "build", "--wheel", "--out-dir", $wheels, $mcpProject)
                 }
                 if (-not (Test-Path -LiteralPath (Join-Path $wheels "tidy3d_mcp-0.16.13+ling.1-py3-none-any.whl") -PathType Leaf)) {
-                    Stop-Bootstrap "Ling marketplace is missing the bundled MCP wheel in $wheels"
+                    Stop-Bootstrap "Missing MCP wheel in $wheels. Set LING_MCP_PROJECT to Ling's ai/flexagent/tidy3d-mcp directory or use a prepared marketplace."
                 }
             }
         }

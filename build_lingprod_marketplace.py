@@ -22,7 +22,7 @@ def build(output: Path) -> None:
         plugin = market / plugin_path
         tracked = subprocess.check_output(["git", "ls-files", "-z", "--", plugin_path.as_posix()], cwd=root)
         if not tracked:
-            raise RuntimeError("Build from the Ling source checkout")
+            raise RuntimeError("Build from a Git checkout of LingCompute/plugin-marketplace")
         for name in tracked.split(b"\0"):
             if not name:
                 continue
@@ -35,10 +35,11 @@ def build(output: Path) -> None:
         (market / market_path).parent.mkdir(parents=True)
         shutil.copyfile(root / market_path, market / market_path)
 
+        mcp_project = Path(os.environ.get("LING_MCP_PROJECT") or root.parent / "flexagent/tidy3d-mcp")
+        if not (mcp_project / "pyproject.toml").is_file():
+            raise FileNotFoundError("Set LING_MCP_PROJECT to Ling's ai/flexagent/tidy3d-mcp directory")
         wheels = plugin / "wheels"
-        subprocess.run(
-            ["uv", "build", "--wheel", "--out-dir", str(wheels), str(root.parent / "flexagent/tidy3d-mcp")], check=True
-        )
+        subprocess.run(["uv", "build", "--wheel", "--out-dir", str(wheels), str(mcp_project)], check=True)
         (wheel,) = wheels.glob("tidy3d_mcp-*.whl")
         config = json.loads((plugin / ".mcp.json").read_text(encoding="utf-8"))
         if config["mcpServers"]["ling-photon"]["args"][1] != f"./wheels/{wheel.name}":

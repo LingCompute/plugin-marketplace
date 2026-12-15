@@ -26,7 +26,7 @@ Options:
 Examples:
   curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash
   curl -LsSf https://raw.githubusercontent.com/flexcompute/plugin-marketplace/main/install.sh | bash -s -- --install-uv
-  bash ai/plugin-marketplace/install.sh --client codex --plugin ling-photon
+  bash ./install.sh --client codex --plugin ling-photon
 EOF
 }
 
@@ -417,7 +417,7 @@ install_codex() {
 
   section "Configuring Codex"
 
-  local plugin market source package_dir wheel
+  local plugin market source package_dir wheel mcp_project
   for plugin in "${SELECTED_PLUGINS[@]}"; do
     market=$MARKETPLACE_NAME
     source=$MARKETPLACE_SOURCE
@@ -435,10 +435,11 @@ install_codex() {
       if [[ -d "$source" ]]; then
         package_dir="$source/codex/tidy3d"
         wheel="$package_dir/wheels/tidy3d_mcp-0.16.13+ling.1-py3-none-any.whl"
-        if [[ -d "$source/../flexagent/tidy3d-mcp" ]]; then
-          run_or_print uv build --wheel --out-dir "$package_dir/wheels" "$source/../flexagent/tidy3d-mcp"
+        mcp_project=${LING_MCP_PROJECT:-"$source/../flexagent/tidy3d-mcp"}
+        if [[ -n "${LING_MCP_PROJECT:-}" || -d "$mcp_project" ]]; then
+          run_or_print uv build --wheel --out-dir "$package_dir/wheels" "$mcp_project"
         fi
-        [[ -f "$wheel" ]] || die "Ling marketplace is missing the bundled MCP wheel: $wheel"
+        [[ -f "$wheel" ]] || die "Missing $wheel. Set LING_MCP_PROJECT to Ling's ai/flexagent/tidy3d-mcp directory or use a prepared marketplace."
       fi
     fi
     if ! client_marketplace_installed codex "$market"; then

@@ -1,10 +1,12 @@
-# Flexcompute Plugins
+# LingCompute Plugin Marketplace
 
-[Tidy3D](https://docs.flexcompute.com/projects/tidy3d/en/latest/), [PhotonForge](https://docs.flexcompute.com/projects/photonforge/en/latest/), and [Flex RF](https://docs.flexcompute.com/rf/latest) for your AI coding assistant.
+本仓库维护灵算光子助手 `ling-photon@lingcompute-prod` 的 Codex 市场清单、技能和安装器。MCP 客户端和 VS Code 扩展由 Ling 仓库构建。源码不包含 MCP wheel，直接将 GitHub 仓库添加到 Codex 无法启动生产插件。
 
 ## 灵算生产环境
 
-从 [FlexAgent 安装包构建记录](https://github.com/flexcompute/ling/actions/workflows/frontend_flexagent-plugin.yml) 打开与发布修订一致的成功运行，下载名为 `ling-photon-<完整提交 SHA>` 的 artifact。解压下载的 ZIP 和其中的 `ling-photon.tar.gz`，保留 `marketplace` 目录。VS Code 在 **Extensions: Install from VSIX…** 中选择对应系统和架构的 VSIX，再运行 **Tidy3D: Set Up Tidy3D Agent Plugin**，选择 Codex 和该市场目录。安装过旧版的用户应先在当前 Codex 配置中停用 `ling-photon@lingcompute`。
+### 使用安装包
+
+有 Ling 仓库访问权限的用户可从 [FlexAgent 安装包构建记录](https://github.com/flexcompute/ling/actions/workflows/frontend_flexagent-plugin.yml) 打开与发布修订一致的成功运行，下载名为 `ling-photon-<完整提交 SHA>` 的 artifact。解压下载的 ZIP 和其中的 `ling-photon.tar.gz`，保留 `marketplace` 目录。VS Code 在 **Extensions: Install from VSIX…** 中选择对应系统和架构的 VSIX，再运行 **Tidy3D: Set Up Tidy3D Agent Plugin**，选择 Codex 和该市场目录。安装过旧版的用户应先在当前 Codex 配置中停用 `ling-photon@lingcompute`。
 
 仅使用 Codex 时，从解压目录运行：
 
@@ -13,13 +15,29 @@ codex plugin marketplace add ./marketplace
 codex plugin add ling-photon@lingcompute-prod
 ```
 
-在源码工作树中，也可执行 `bash ai/plugin-marketplace/install.sh --client codex --plugin ling-photon` 或 PowerShell 的 `./ai/plugin-marketplace/install.ps1 -Client codex -Plugin ling-photon`。安装器使用 uv 构建与插件清单匹配的 MCP wheel。
+### 从源码安装
 
-生产市场中的插件名是 `ling-photon@lingcompute-prod`。从 Ling 源码构建一份用于内部分发的市场，在已经配置国内生成模型的 Codex 宿主安装。以下命令在仓库根目录执行，适用于 Bash 和 PowerShell。选择一个新的输出目录，安装后保留该目录供 Codex 更新市场。
+在 Ling 仓库根目录运行 `git submodule update --init -- ai/plugin-marketplace`，然后进入 `ai/plugin-marketplace`。安装器和构建脚本默认使用相邻的 `../flexagent/tidy3d-mcp`，可以跳过下方设置环境变量的步骤。
+
+如果单独克隆本仓库，在本仓库根目录设置 `LING_MCP_PROJECT`，指向本机 Ling 仓库的 `ai/flexagent/tidy3d-mcp`。以下两种方式任选其一，需要安装 [uv](https://docs.astral.sh/uv/) 和 Codex CLI。
+
+```bash
+export LING_MCP_PROJECT=/path/to/ling/ai/flexagent/tidy3d-mcp
+bash ./install.sh --client codex --plugin ling-photon
+```
+
+```powershell
+$env:LING_MCP_PROJECT = 'C:\path\to\ling\ai\flexagent\tidy3d-mcp'
+./install.ps1 -Client codex -Plugin ling-photon
+```
+
+### 构建分发包
+
+在本仓库根目录执行以下命令。单独克隆时也需设置上面的 `LING_MCP_PROJECT`。选择一个新的输出目录，安装后保留该目录供 Codex 更新市场。
 
 ```sh
-uv run --no-project ai/plugin-marketplace/build_lingprod_marketplace.py ai/plugin-marketplace/dist/lingprod
-codex plugin marketplace add ./ai/plugin-marketplace/dist/lingprod
+uv run --no-project build_lingprod_marketplace.py dist/lingprod
+codex plugin marketplace add ./dist/lingprod
 codex plugin add ling-photon@lingcompute-prod
 ```
 
@@ -42,7 +60,9 @@ wire_api = "responses"
 
 生产发布时核对宿主实际的模型请求目的地，并在该端点不可用时验证问答会停止或只重试北京端点。发布配置应限制模型流量的出站目的地。仅安装插件无法决定宿主的推理地域。
 
-## Why This Exists
+## Upstream Flexcompute plugins
+
+The following instructions cover the upstream [Flexcompute marketplace](https://github.com/flexcompute/plugin-marketplace). For Ling Photon, use the installation steps above.
 
 Instead of pasting docs, setup notes, [Tidy3D notebooks](https://github.com/flexcompute/tidy3d-notebooks), and simulation workflow context into every chat, install these plugins once. Your agent can retrieve semantically indexed Flexcompute guidance, including notebooks that capture real workflows, and use the right [Tidy3D](https://docs.flexcompute.com/projects/tidy3d/en/latest/), [PhotonForge](https://docs.flexcompute.com/projects/photonforge/en/latest/), or [Flex RF](https://docs.flexcompute.com/rf/latest) approach while it writes, debugs, or reviews code.
 
