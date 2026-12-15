@@ -9,10 +9,6 @@
         "--ling-prod"
       ],
       "cwd": ".",
-      "env_vars": [
-        "TIDY3D_BASE_DIR",
-        "XDG_CONFIG_HOME"
-      ],
       "env": {
         "TIDY3D_MCP_REMOTE_URL": "https://flexagent.lingcompute.com/mcp"
       }

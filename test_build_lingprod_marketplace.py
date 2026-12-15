@@ -23,7 +23,7 @@ class ProductionMarketplaceTest(unittest.TestCase):
             server = json.loads((plugin / ".mcp.json").read_text())["mcpServers"]["ling-photon"]
             (wheel,) = (plugin / "wheels").glob("tidy3d_mcp-*.whl")
             self.assertEqual(server["args"], ["--from", f"./wheels/{wheel.name}", "tidy3d-mcp", "--ling-prod"])
-            self.assertEqual(server["env_vars"], ["TIDY3D_BASE_DIR", "XDG_CONFIG_HOME"])
+            self.assertNotIn("env_vars", server)
             self.assertEqual(server["env"], {"TIDY3D_MCP_REMOTE_URL": "https://flexagent.lingcompute.com/mcp"})
             with self.assertRaises(FileExistsError):
                 build(output)
