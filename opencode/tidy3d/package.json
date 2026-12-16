@@ -1,6 +1,6 @@
 {
   "name": "@lingcompute/opencode-ling-photon",
-  "version": "0.5.2",
+  "version": "0.5.4",
   "description": "Tidy3D simulation, API, and documentation guidance for AI coding agents.",
   "type": "module",
   "exports": {
