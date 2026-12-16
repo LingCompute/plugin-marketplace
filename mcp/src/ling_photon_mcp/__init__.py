@@ -10,10 +10,7 @@ from tidy3d_mcp import server
 from tidy3d_mcp.remote import RemoteAvailability, RemoteOutageNoticeProvider, bounded_http_client
 
 ENDPOINT = "https://flexagent.lingcompute.com/mcp"
-MISSING_KEY = (
-    "请按 https://github.com/LingCompute/plugin-marketplace#开始使用 在 cn 环境运行 tidy3d configure，"
-    "然后重启编程助手。请勿在对话中发送密钥。本地预览仍可使用。"
-)
+PUBLIC_ENDPOINT = f"{ENDPOINT}/public"
 REJECTED = "灵算生产网关拒绝了凭证，请检查 Tidy3D 的 cn 配置中的 API Key 并重启编程助手。"
 UNAVAILABLE = "灵算文档服务暂时不可用，请稍后重试。"
 
@@ -21,12 +18,13 @@ UNAVAILABLE = "灵算文档服务暂时不可用，请稍后重试。"
 class GatewayStatus(RemoteAvailability):
     """Expose only a fixed diagnostic to the local client."""
 
-    def __init__(self):
+    def __init__(self, *, authenticated: bool):
         super().__init__()
+        self.authenticated = authenticated
         self.rejected = False
 
     async def check_response(self, response):
-        if response.status_code in (401, 403):
+        if self.authenticated and response.status_code in (401, 403):
             self.rejected = True
             raise RuntimeError(REJECTED)
         if response.is_redirect or response.is_error:
@@ -60,28 +58,28 @@ def create_server():
         raise ValueError("Ling Photon requires " + ENDPOINT)
     key = cn_api_key()
     server.configure_bridge(*server._resolve_requested_bridge(None, None))
-    settings = dict(name="Tidy3D", instructions=server.PRODUCT_INSTRUCTIONS["tidy3d"])
-    if key:
-        status = GatewayStatus()
-        transport = StreamableHttpTransport(
-            ENDPOINT,
-            auth=BearerAuth(token=key),
-            headers={"User-Agent": server.PRODUCT_USER_AGENTS["tidy3d"]},
-            httpx_client_factory=status.http_client,
+    status = GatewayStatus(authenticated=bool(key))
+    transport = StreamableHttpTransport(
+        ENDPOINT if key else PUBLIC_ENDPOINT,
+        auth=BearerAuth(token=key) if key else None,
+        headers={"User-Agent": server.PRODUCT_USER_AGENTS["tidy3d"]},
+        httpx_client_factory=status.http_client,
+    )
+    app = server.create_proxy(
+        ProxyClient(transport),
+        availability=status,
+        name="Tidy3D",
+        instructions=server.PRODUCT_INSTRUCTIONS["tidy3d"],
+    )
+    tools = server.PRODUCT_REMOTE_TOOL_NAMES["tidy3d"]
+    app.add_provider(
+        RemoteOutageNoticeProvider(
+            status,
+            product_label="Tidy3D",
+            documentation_tools=tools.documentation,
+            feedback_tool=tools.feedback if key else None,
         )
-        app = server.create_proxy(ProxyClient(transport), availability=status, **settings)
-        tools = server.PRODUCT_REMOTE_TOOL_NAMES["tidy3d"]
-        app.add_provider(RemoteOutageNoticeProvider(
-            status, product_label="Tidy3D", documentation_tools=tools.documentation,
-            feedback_tool=tools.feedback,
-        ))
-    else:
-        app = server.create_local_server(**settings)
-
-        @app.tool(description=MISSING_KEY)
-        def flexcompute_api_key_missing() -> str:
-            return MISSING_KEY
-
+    )
     server._add_editor_tools(app, "tidy3d")
     return app
 
