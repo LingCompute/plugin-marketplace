@@ -42,7 +42,7 @@ def build(output: Path) -> None:
         subprocess.run(["uv", "build", "--wheel", "--out-dir", str(wheels), str(mcp_project)], check=True)
         (wheel,) = wheels.glob("tidy3d_mcp-*.whl")
         # VS Code validates the bundled wheel before registering a local marketplace.
-        expected = "tidy3d_mcp-0.16.13+ling.2-py3-none-any.whl"
+        expected = "tidy3d_mcp-0.16.13+ling.3-py3-none-any.whl"
         if wheel.name != expected:
             raise ValueError(f"Expected {expected}, got {wheel.name}")
         manifest = plugin / ".mcp.json"

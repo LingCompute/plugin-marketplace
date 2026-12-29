@@ -55,7 +55,17 @@ curl -fsSL https://raw.githubusercontent.com/LingCompute/plugin-marketplace/main
 
 ## 开始使用
 
-灵算文档检索和云仿真共用 Tidy3D Python SDK 的 `cn` 配置。已在该配置中保存灵算 API Key 的用户可以直接重启编程助手。
+**检索文档和本地预览无需 API Key。** 未配置灵算账号时，插件会匿名连接灵算文档服务，支持搜索和读取文档。
+
+重启编程助手，打开项目并新建对话。可以先试试下面的提问。
+
+> 查一下 Tidy3D 的 ModeSource 文档，给我一个激励硅波导基模的最小示例。
+
+> 检查当前脚本的边界条件和网格设置，只在本地验证，先不要提交云仿真。
+
+### 配置反馈和云仿真
+
+提交产品反馈和运行云仿真需要灵算 API Key。反馈只在你同意保存内容后提交。已在 Tidy3D Python SDK 的 `cn` 配置中保存 API Key 的用户可以直接重启编程助手。
 
 首次使用时，在已安装 Tidy3D 2.12 的终端运行以下命令，按提示输入灵算 API Key。请勿将密钥粘贴到对话中。
 
@@ -75,13 +85,7 @@ $env:TIDY3D_WEB__API_ENDPOINT = "https://tidy3d-api.lingcompute.com"
 tidy3d configure
 ```
 
-插件只读取 SDK 配置目录下 `profiles/cn.toml` 的 `[web].apikey`。默认目录为 `~/.config/tidy3d`。若自定义了 `TIDY3D_BASE_DIR` 或 `XDG_CONFIG_HOME`，请让编程助手使用相同的环境。未配置时仍可使用本地预览。
-
-重启编程助手，打开项目并新建对话。可以先试试下面的提问。
-
-> 查一下 Tidy3D 的 ModeSource 文档，给我一个激励硅波导基模的最小示例。
-
-> 检查当前脚本的边界条件和网格设置，只在本地验证，先不要提交云仿真。
+插件只读取 SDK 配置目录下 `profiles/cn.toml` 的 `[web].apikey`。默认目录为 `~/.config/tidy3d`。若自定义了 `TIDY3D_BASE_DIR` 或 `XDG_CONFIG_HOME`，请让编程助手使用相同的环境。配置后重启编程助手。若网关拒绝已有的 Key，请检查并更新配置。
 
 ### 使用灵算云仿真
 
